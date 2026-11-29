@@ -1,6 +1,6 @@
 """Sonido del auto que pasa de largo (gancho del reel de talleres): estéreo, de izquierda a derecha.
 
-Motor real (BigSoundBank, CC0): bsb_2996 (auto que pasa) + bsb_0534 «AC Cobra Engine» (tirones y acelerón),
+Motor real (BigSoundBank, CC0): bsb_2996 «Car Passing 50km/h #12» (auto que pasa) + bsb_0534 «AC Cobra Engine» (tirones y acelerón),
 más dos explosiones del escape («¡PUF!») hechas con código. El paneo sigue la posición del auto en pantalla
 (misma curva que autoX de src/reel_talleres_gancho.jsx).
 -> public/sfx_talleres/auto_gancho.wav        Uso (desde estudio/):  python -I sonido_gancho_talleres.py
