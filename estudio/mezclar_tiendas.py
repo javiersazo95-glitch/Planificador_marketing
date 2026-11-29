@@ -4,7 +4,7 @@ Video mudo de Remotion (out/tiendas/tiendas_mudo.mp4) + música + efectos + voz 
 -> out/tiendas/tiendas_audio.mp4 -> cierre L2 oficial con la línea para tiendas -> out/tiendas/tiendas_final.mp4
 
 Las voces van en public/voz_tiendas/l1..l6.mp3. Los inicios = VOZ de src/reel_tiendas_b.jsx.
-Uso (desde estudio/):  python -I mezclar_tiendas.py
+Uso (desde estudio/):  python -I sonido_gancho_tiendas.py  y  python -I mezclar_tiendas.py
 """
 import subprocess
 import sys
@@ -17,22 +17,21 @@ SFX = SKILL / "plantillas/sfx"
 MUSICA = Path(r"C:\Users\SMK GAMING\Downloads\Repuestop\Edicion\redes\musica\pixabay_the-mountain_upbeat-corporate_576594.mp3")
 OUT = AQUI / "out" / "tiendas"
 VOZ_DIR = AQUI / "public" / "voz_tiendas"
-TOTAL = 22.6                                   # = TT.total
-VOZ_INICIOS = [0.4, 4.1, 7.8, 11.4, 15.3, 18.6]   # = VOZ
+TOTAL = 21.7                                   # = TT.total
+VOZ_INICIOS = [0.45, 3.2, 6.9, 10.5, 14.4, 17.7]  # = VOZ
 LINEA_CIERRE = "Registro gratis para tiendas"  # «1 mes gratis» solo si el equipo confirma el Fundador
-CANALES = "mono"                               # "stereo" si hay sonidos con paneo
-PISTAS = []                                    # (archivo, segundo, dB): sonidos extra que bajan un poco con la voz
+CANALES = "stereo"                             # "stereo" porque hay sonidos con paneo
+PISTAS = [(AQUI / "public" / "sfx_tiendas" / "gancho.wav", 0.0, -2)]  # (archivo, segundo, dB); sonido_gancho_tiendas.py
 
-# (efecto, segundo, dB)
+# (efecto, segundo, dB). En el gancho la mosca y la caja van aparte (pista estéreo).
 EFECTOS = [
-    ("pop", 0.15, -8),
-    ("papel", 0.87, -16), ("papel", 1.6, -16), ("papel", 2.33, -16), ("papel", 3.07, -16),
-    ("ding", 3.85, -9), ("pop", 4.6, -7),
-    ("zoom", 7.55, -13), ("deslizar", 9.45, -15), ("sello", 11.72, -10),
-    ("whoosh_auto", 12.72, -16), ("pop", 13.35, -9),
-    ("zoom_salida", 14.95, -13), ("vibrar", 15.13, -10), ("ding", 15.25, -10),
-    ("deslizar", 16.47, -12), ("sello", 17.1, -10),
-    ("papel", 18.6, -14), ("pop", 19.2, -8), ("pop", 19.42, -8), ("sting", 19.1, -16),
+    ("zoom", 1.55, -9), ("sello", 1.62, -13),
+    ("ding", 2.95, -9), ("pop", 3.7, -7),
+    ("zoom", 6.65, -13), ("deslizar", 8.55, -15), ("sello", 10.82, -10),
+    ("whoosh_auto", 11.82, -16), ("pop", 12.45, -9),
+    ("zoom_salida", 14.05, -13), ("vibrar", 14.23, -10), ("ding", 14.35, -10),
+    ("deslizar", 15.57, -12), ("sello", 16.2, -10),
+    ("papel", 17.7, -14), ("pop", 18.3, -8), ("pop", 18.52, -8), ("sting", 18.2, -16),
 ]
 
 
@@ -84,7 +83,7 @@ def cierre(reel, salida):
     cr.video_cierre(LINEA_CIERRE, 5.6, mudo, con_capas=True)
     final = cr.TMP / "cierre_tiendas_registro.mp4"
     cr.audio_cierre(mudo, [], 2.75, 5.6, final)
-    cr.unir(reel, TOTAL, final, salida)
+    cr.unir(reel, TOTAL, final, salida, canales=2 if CANALES == "stereo" else 1)
 
 
 if __name__ == "__main__":

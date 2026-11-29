@@ -9,9 +9,9 @@ import {
 } from './reel_tiendas.jsx';
 
 // Tiempos del reel (segundos). Se ajustan cuando estén las voces.
-export const TT = { laptop: 7.6, excelB: 9.4, publica: 11.3, telefono: 12.75, pedido: 15.0, final: 18.4, total: 22.6 };
+export const TT = { laptop: 6.7, excelB: 8.5, publica: 10.4, telefono: 11.85, pedido: 14.1, final: 17.5, total: 21.7 };
 // Voz (Cristian Cornejo, ElevenLabs): inicio de cada frase en segundos. Se usa en mezclar_tiendas.py.
-export const VOZ = [0.4, 4.1, 7.8, 11.4, 15.3, 18.6];
+export const VOZ = [0.45, 3.2, 6.9, 10.5, 14.4, 17.7];
 
 /* Cuaderno que se cierra: la mitad derecha gira sobre el lomo y queda la tapa roja arriba */
 const CuadernoCierra = ({ cx, cy, t }) => {

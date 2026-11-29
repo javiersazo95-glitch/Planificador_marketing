@@ -327,7 +327,7 @@ const Titular = ({ e, azul, children }) => (
 );
 
 /* ---------------- Escena 1 + 2 ---------------- */
-export const T_ESC = { total: 7.6, vende: 1.9, idea: 3.9, logo: 4.6 };
+export const T_ESC = { total: 6.7, vende: 1.6, idea: 3.0, logo: 3.7 };
 export const EscenaMeson = () => {
   const f = useCurrentFrame();
   const idea = S(T_ESC.idea), vende = S(T_ESC.vende);
