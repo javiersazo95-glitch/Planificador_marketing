@@ -9,7 +9,9 @@ import {
 } from './reel_tiendas.jsx';
 
 // Tiempos del reel (segundos). Se ajustan cuando estén las voces.
-export const TT = { laptop: 10.4, excelB: 12.9, publica: 15.4, telefono: 18.0, pedido: 20.4, final: 25.2, total: 29.6 };
+export const TT = { laptop: 7.6, excelB: 9.4, publica: 11.3, telefono: 12.75, pedido: 15.0, final: 18.4, total: 22.6 };
+// Voz (Cristian Cornejo, ElevenLabs): inicio de cada frase en segundos. Se usa en mezclar_tiendas.py.
+export const VOZ = [0.4, 4.1, 7.8, 11.4, 15.3, 18.6];
 
 /* Cuaderno que se cierra: la mitad derecha gira sobre el lomo y queda la tapa roja arriba */
 const CuadernoCierra = ({ cx, cy, t }) => {
@@ -79,11 +81,11 @@ export const EscenaPanel = () => {
   const sube = spring({ frame: f, fps: FPS, config: { damping: 15, stiffness: 110 } });
   const W = 960, H = 600, z = 1.32;
   const fB = S(TT.excelB - TT.laptop), fC = S(TT.publica - TT.laptop), fT = S(TT.telefono - TT.laptop);
-  const pB = tw(f, fB + 18, fB + 66);
-  const pC = tw(f, fC + 20, fC + 70);
+  const pB = tw(f, fB + 8, fB + 52);
+  const pC = tw(f, fC + 10, fC + 60);
   const tel = f >= fT ? spring({ frame: f - fT, fps: FPS, config: { damping: 15, stiffness: 120 } }) : 0;
-  const sello = f >= fC + 30 ? spring({ frame: f - fC - 30, fps: FPS, config: { damping: 10, stiffness: 160 } }) * (1 - tw(f, fT - 4, fT + 6)) : 0;
-  const selloTel = f >= fT + 22 ? spring({ frame: f - fT - 22, fps: FPS, config: { damping: 10, stiffness: 160 } }) : 0;
+  const sello = f >= fC + 12 ? spring({ frame: f - fC - 12, fps: FPS, config: { damping: 10, stiffness: 160 } }) * (1 - tw(f, fT - 4, fT + 6)) : 0;
+  const selloTel = f >= fT + 18 ? spring({ frame: f - fT - 18, fps: FPS, config: { damping: 10, stiffness: 160 } }) : 0;
   return (
     <AbsoluteFill>
       <Local desenfoque={16} />
@@ -119,8 +121,8 @@ export const EscenaPedido = () => {
   const g = f / FPS + TT.pedido;
   const fF = S(TT.final - TT.pedido);
   // 5: suena el celular, lo mira y sonríe; desliza la caja hacia adelante y aparece «Listo para retirar»
-  const vibra = f > 4 && f < 34 ? Math.sin(f * 2.2) * 4 : 0;
-  const alcanza = tw(f, 34, 50), desliza = tw(f, 52, 76), suelta = tw(f, 96, 112);
+  const vibra = f > 4 && f < 28 ? Math.sin(f * 2.2) * 4 : 0;
+  const alcanza = tw(f, 28, 42), desliza = tw(f, 44, 64), suelta = tw(f, 80, 94);
   const sobreCaja = { c: [-262, -236], m: [-318, -40], mano: 'plana' };
   const cajaAdelante = { c: [-230, -232], m: [-210, -40], mano: 'plana' };
   // 6: cierra el cuaderno (mano izquierda) y levanta el pulgar (mano derecha)
@@ -128,18 +130,18 @@ export const EscenaPedido = () => {
   const pulgarSube = tw(f, fF + 24, fF + 40);
   const pulgar = { c: [-196, -250], m: [-158, -440], mano: 'pulgar' };
   let brazoDer = interpBrazo(POSE.apoya, sobreCaja, alcanza);
-  if (f >= 52) brazoDer = interpBrazo(sobreCaja, cajaAdelante, desliza);
-  if (f >= 96) brazoDer = interpBrazo(cajaAdelante, POSE.apoya, suelta);
+  if (f >= 44) brazoDer = interpBrazo(sobreCaja, cajaAdelante, desliza);
+  if (f >= 80) brazoDer = interpBrazo(cajaAdelante, POSE.apoya, suelta);
   if (f >= fF + 24) brazoDer = interpBrazo(POSE.apoya, pulgar, pulgarSube);
   const cuadernoLevanta = { c: [150, -224], m: [96, -40], rot: -20 };
   let brazoIzq = POSE.descansa;
   if (f >= fF && f < fF + 30) brazoIzq = interpBrazo(POSE.cuaderno, cuadernoLevanta, Math.sin(clamp01((f - fF) / 26) * Math.PI));
   const cajaX = lerp(CAJA0, CAJA1, desliza);
-  let mira = f < 96 ? [-0.7, 0.8] : f < fF + 6 ? [0, 0] : f < fF + 24 ? [0.4, 0.8] : [0, 0];
-  const parp = [60, 130, 200].some((b) => f >= b && f < b + 5) ? 1 : 0;
-  const p = { animo: f < 14 ? 0.5 : 1, habla: 0, mirada: mira, cabeza: f < 96 ? -4 : 0, brazoDer, brazoIzq, parpadeo: parp };
-  const aviso = f >= 6 ? spring({ frame: f - 6, fps: FPS, config: { damping: 11, stiffness: 160 } }) * (1 - tw(f, 84, 92)) : 0;
-  const listo = f >= 80 ? spring({ frame: f - 80, fps: FPS, config: { damping: 10, stiffness: 160 } }) * (1 - tw(f, fF - 6, fF)) : 0;
+  let mira = f < 80 ? [-0.7, 0.8] : f < fF + 6 ? [0, 0] : f < fF + 24 ? [0.4, 0.8] : [0, 0];
+  const parp = [50, 120, 170].some((b) => f >= b && f < b + 5) ? 1 : 0;
+  const p = { animo: f < 14 ? 0.5 : 1, habla: 0, mirada: mira, cabeza: f < 80 ? -4 : 0, brazoDer, brazoIzq, parpadeo: parp };
+  const aviso = f >= 6 ? spring({ frame: f - 6, fps: FPS, config: { damping: 11, stiffness: 160 } }) * (1 - tw(f, 56, 62)) : 0;
+  const listo = f >= 62 ? spring({ frame: f - 62, fps: FPS, config: { damping: 10, stiffness: 160 } }) * (1 - tw(f, fF - 6, fF)) : 0;
   const web = f >= fF + 30 ? spring({ frame: f - fF - 30, fps: FPS, config: { damping: 12, stiffness: 150 } }) : 0;
   const esPulgar = brazoDer.mano === 'pulgar';
   return (
@@ -152,7 +154,7 @@ export const EscenaPedido = () => {
           {f < fF ? <Cuaderno cx={690} cy={MESON_Y + 6} vuelta={0} /> : <CuadernoCierra cx={690} cy={MESON_Y + 6} t={cierra} />}
           <Lapiz x={860} y={MESON_Y + 50} />
           <g transform={`translate(${vibra},0)`}><CelularMesa x={395} y={MESON_Y + 30} /></g>
-          {f > 4 && f < 34 ? (
+          {f > 4 && f < 28 ? (
             <g stroke={C.amarillo} strokeWidth={6} strokeLinecap="round" fill="none" opacity={0.5 + 0.5 * Math.sin(f / 2)}>
               <path d={`M318 ${MESON_Y + 10} q-14 -14 0 -30`} /><path d={`M472 ${MESON_Y + 10} q14 -14 0 -30`} />
             </g>

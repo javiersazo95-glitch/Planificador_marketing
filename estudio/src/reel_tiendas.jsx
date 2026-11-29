@@ -283,12 +283,12 @@ const Globo = ({ texto, e }) => (
 );
 
 /* ---------------- Escena 1 + 2 ---------------- */
-export const T_ESC = { total: 10.4, idea: 5.0, logo: 5.7 };
+export const T_ESC = { total: 7.6, idea: 3.9, logo: 4.6 };
 export const EscenaMeson = () => {
   const f = useCurrentFrame();
   const idea = S(T_ESC.idea);
   // páginas: 4 vueltas mientras busca
-  const vueltas = [34, 62, 90, 118];
+  const vueltas = [26, 48, 70, 92];
   let vuelta = 0, manoSube = 0;
   vueltas.forEach((v) => {
     const t = (f - v) / 14;
@@ -299,17 +299,17 @@ export const EscenaMeson = () => {
   const brazoDer = interpBrazo(POSE.oreja, POSE.apoya, baja);
   const brazoIzq = f < idea ? interpBrazo(POSE.cuaderno, POSE.cuadernoArriba, manoSube) : interpBrazo(POSE.cuaderno, POSE.descansa, tw(f, idea, idea + 12));
   // mirada: al cuaderno mientras busca, a cámara con la idea
-  const mira = f < 22 ? [0.2, 0.2] : f < idea ? [0.35, 0.9] : [0, 0];
-  const cabeza = f < idea ? lerp(-7, -4, tw(f, 20, 30)) + Math.sin(Math.max(0, f - 120) / 3) * (f > 120 && f < idea - 6 ? 4 : 0) : lerp(-4, 0, tw(f, idea, idea + 10));
+  const mira = f < 18 ? [0.2, 0.2] : f < idea ? [0.35, 0.9] : [0, 0];
+  const cabeza = f < idea ? lerp(-7, -4, tw(f, 16, 26)) + Math.sin(Math.max(0, f - 96) / 3) * (f > 96 && f < idea - 6 ? 4 : 0) : lerp(-4, 0, tw(f, idea, idea + 10));
   const animo = tw(f, idea, idea + 14);
-  const parp = [70, 200, 270].some((b) => f >= b && f < b + 5) ? 1 : 0;
-  const nubeOp = f < idea ? tw(f, 100, 116) : 1 - tw(f, idea, idea + 12);
+  const parp = [55, 160, 210].some((b) => f >= b && f < b + 5) ? 1 : 0;
+  const nubeOp = f < idea ? tw(f, 80, 94) : 1 - tw(f, idea, idea + 12);
   const bulbo = f >= idea ? spring({ frame: f - idea - 2, fps: FPS, config: { damping: 8, stiffness: 180 } }) : 0;
   const bulboSale = 1 - tw(f, idea + 50, idea + 62);
   const pill = spring({ frame: f - 3, fps: FPS, config: { damping: 14 } }) * (1 - tw(f, idea - 6, idea + 2));
-  const globo = f < 16 ? 0 : spring({ frame: f - 16, fps: FPS, config: { damping: 12, stiffness: 170 } }) * (1 - tw(f, 96, 104));
+  const globo = f < 12 ? 0 : spring({ frame: f - 12, fps: FPS, config: { damping: 12, stiffness: 170 } }) * (1 - tw(f, 76, 84));
   const logo = spring({ frame: f - S(T_ESC.logo), fps: FPS, config: { damping: 11, stiffness: 150 } });
-  const p = { animo, habla: f > 108 && f < idea - 8 ? 0.8 : 0, mirada: mira, cabeza, brazoDer, brazoIzq, parpadeo: parp };
+  const p = { animo, habla: f > 86 && f < idea - 8 ? 0.8 : 0, mirada: mira, cabeza, brazoDer, brazoIzq, parpadeo: parp };
   return (
     <AbsoluteFill>
       <Local />
