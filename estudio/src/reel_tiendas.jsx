@@ -295,7 +295,7 @@ const Mosca = ({ f }) => {
   );
 };
 // Flecha de ventas que sube detrás del repuestero (dibujo, sin cifras).
-const Flecha = ({ t }) => {
+export const Flecha = ({ t }) => {
   if (t <= 0) return null;
   const camino = 'M70 1090 L300 900 L430 975 L690 720 L790 790 L960 520';
   const punta = clamp01((t - 0.82) / 0.18);

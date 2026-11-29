@@ -18,9 +18,9 @@ const autoX = (f) => (f < 34
   : f < 54 ? interpolate(f, [34, 54], [430, 570])
     : interpolate(f, [54, 88], [570, 1720], { extrapolateRight: 'clamp', easing: Easing.in(Easing.quad) }));
 
-const Fachada = () => (
+export const Fachada = ({ sinCielo }) => (
   <g>
-    <rect width={1080} height={1920} fill="#BFE3FF" />
+    {sinCielo ? null : <rect width={1080} height={1920} fill="#BFE3FF" />}
     {/* edificio */}
     <rect x={30} y={410} width={1020} height={640} fill="#E9EDF4" />
     <rect x={10} y={396} width={1060} height={30} rx={8} fill={C.gris} />
@@ -55,7 +55,7 @@ const Fachada = () => (
 );
 
 // piernas y zapatos del mecánico de pie (el torso es el mismo del interior)
-const Piernas = () => (
+export const Piernas = () => (
   <g>
     <path d="M-114 20 L-4 20 L-14 400 L-92 400 Z" fill="#0F4EC2" />
     <path d="M114 20 L4 20 L14 400 L92 400 Z" fill="#0F4EC2" />
@@ -68,7 +68,7 @@ const Piernas = () => (
 );
 
 // conductor visto de lado en la ventana delantera, con la cabeza baja mirando el celular (no ve el taller)
-const Conductor = () => (
+export const Conductor = () => (
   <g>
     <path d="M-30 -198 L-30 -266 L66 -266 Q80 -266 90 -250 L130 -198 Z" fill="#D4E8FA" />
     <path d="M-14 -198 C-14 -222 4 -230 20 -228 C36 -226 46 -214 46 -198 Z" fill="#2F8F4E" />
@@ -85,7 +85,7 @@ const Conductor = () => (
   </g>
 );
 
-const Ruedas = ({ giro }) => (
+export const Ruedas = ({ giro }) => (
   <g>
     {[-195, 190].map((x) => (
       <g key={x} transform={`rotate(${giro} ${x} -58)`}>

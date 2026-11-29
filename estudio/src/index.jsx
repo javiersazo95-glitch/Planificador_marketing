@@ -12,6 +12,7 @@ import { ReelPatenteProd, PATENTE_PROD_FRAMES } from './reel_patente_prod.jsx';
 import { EscenaNico, NICO_FRAMES } from './escena_nico.jsx';
 import { EscenaMeson, ESCENA_MESON_FRAMES } from './reel_tiendas.jsx';
 import { ReelTiendas, REEL_TIENDAS_FRAMES } from './reel_tiendas_b.jsx';
+import { PortadaTiendas, PortadaTalleres } from './portadas_reels.jsx';
 import { EscenaTaller, ESCENA_TALLER_FRAMES } from './reel_talleres.jsx';
 import { registerRoot, Composition, Still, AbsoluteFill, Sequence, Img, staticFile, useCurrentFrame, interpolate } from 'remotion';
 
@@ -82,6 +83,8 @@ const Raiz = () => (
     <Still id="ElencoR1" component={LaminaPersonajes} width={1920} height={1480} />
     <Composition id="ReelR1" component={ReelR1} width={1080} height={1920} fps={FPS} durationInFrames={R1_FRAMES} />
     <Composition id="TiendasMeson" component={EscenaMeson} width={1080} height={1920} fps={FPS} durationInFrames={ESCENA_MESON_FRAMES} />
+    <Composition id="PortadaTiendas" component={PortadaTiendas} width={1080} height={1920} fps={FPS} durationInFrames={1} />
+    <Composition id="PortadaTalleres" component={PortadaTalleres} width={1080} height={1920} fps={FPS} durationInFrames={1} />
     <Composition id="ReelTiendas" component={ReelTiendas} width={1080} height={1920} fps={FPS} durationInFrames={REEL_TIENDAS_FRAMES} />
     <Composition id="ReelTalleres" component={ReelTalleres} width={1080} height={1920} fps={FPS} durationInFrames={REEL_TALLERES_FRAMES} />
     <Composition id="TallerEscena" component={EscenaTaller} width={1080} height={1920} fps={FPS} durationInFrames={ESCENA_TALLER_FRAMES} />
