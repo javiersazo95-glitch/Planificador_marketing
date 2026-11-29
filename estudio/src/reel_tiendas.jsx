@@ -242,7 +242,7 @@ export const BrazosRepuestero = ({ frame, p }) => {
   const manoDer = bd.mano === 'oreja'
     ? <ManoOreja x={bd.m[0]} y={bd.m[1]} rot={ang(bd.c, bd.m) + 90} />
     : bd.mano === 'nada' ? null : <ManoPlana x={bd.m[0]} y={bd.m[1]} pulgar={1} />;
-  const manoIzq = <ManoPlana x={bi.m[0]} y={bi.m[1]} pulgar={-1} rot={bi.rot || 0} />;
+  const manoIzq = bi.mano === 'indice' ? <ManoIndice x={bi.m[0]} y={bi.m[1]} rot={6} /> : <ManoPlana x={bi.m[0]} y={bi.m[1]} pulgar={-1} rot={bi.rot || 0} />;
   return (
     <g transform={`translate(0,${respira * 0.3})`}>
       <Brazo h={HI} c={bi.c} m={bi.m} />
@@ -272,65 +272,116 @@ export const POSE = {
 };
 export const interpBrazo = (a, b, t) => ({ c: mix(a.c, b.c, t), m: mix(a.m, b.m, t), mano: t < 0.92 ? a.mano : b.mano, rot: lerp(a.rot || 0, b.rot || 0, t) });
 
-/* ---------------- Globo de la llamada ---------------- */
-const Globo = ({ texto, e }) => (
-  <div style={{ position: 'absolute', left: 26, top: 400, width: 360, transform: `scale(${e})`, transformOrigin: '85% 100%', opacity: clamp01(e * 1.5) }}>
-    <div style={{ position: 'relative', background: '#fff', borderRadius: 30, padding: '20px 26px', fontFamily: FUENTE, fontWeight: 700, fontSize: 36, color: C.marino, lineHeight: 1.2, boxShadow: '0 10px 0 rgba(27,36,64,0.15)' }}>
-      {texto}
-      <div style={{ position: 'absolute', right: 40, bottom: -26, width: 0, height: 0, borderLeft: '22px solid transparent', borderRight: '22px solid transparent', borderTop: '30px solid #fff' }} />
-    </div>
+/* ---------------- Gancho «¿Tienes tienda de repuestos? ¿Quieres vender más?» ---------------- */
+// Mosca de tienda vacía: revolotea mientras no entra nadie y sale volando cuando aparece la flecha.
+export const moscaXY = (f) => {
+  const huye = Math.max(0, f - T_ESC.vende * FPS);
+  return [190 + f * 8 + Math.sin(f / 5) * 120 + huye * 34, 640 + Math.sin(f / 3.4) * 110 + Math.cos(f / 7) * 50 - huye * 14];
+};
+const Mosca = ({ f }) => {
+  const [x, y] = moscaXY(f);
+  const estela = Array.from({ length: 16 }).map((_, i) => moscaXY(Math.max(0, f - 15 + i)).join(',')).join(' ');
+  const ala = f % 2 ? 22 : -8;
+  return (
+    <g>
+      <polyline points={estela} fill="none" stroke={C.marino} strokeWidth={5} strokeDasharray="4 14" strokeLinecap="round" opacity={0.5 * (1 - tw(f, T_ESC.vende * FPS - 4, T_ESC.vende * FPS + 4))} />
+      <g transform={`translate(${x},${y})`}>
+        <ellipse cx={-10} cy={-18} rx={13} ry={22} fill="#fff" stroke={C.gris} strokeWidth={3} transform={`rotate(${-30 + ala} -4 -6)`} />
+        <ellipse cx={12} cy={-18} rx={13} ry={22} fill="#fff" stroke={C.gris} strokeWidth={3} transform={`rotate(${30 - ala} 6 -6)`} />
+        <ellipse cx={0} cy={0} rx={24} ry={17} fill="#1B1F2A" />
+        <circle cx={22} cy={-4} r={11} fill="#1B1F2A" /><circle cx={26} cy={-7} r={4} fill="#E5483A" />
+      </g>
+    </g>
+  );
+};
+// Flecha de ventas que sube detrás del repuestero (dibujo, sin cifras).
+const Flecha = ({ t }) => {
+  if (t <= 0) return null;
+  const camino = 'M70 1090 L300 900 L430 975 L690 720 L790 790 L960 520';
+  const punta = clamp01((t - 0.82) / 0.18);
+  return (
+    <g>
+      {[0, 1, 2, 3, 4].map((i) => {
+        const alto = (130 + i * 105) * clamp01(t * 2.2 - i * 0.22);
+        return <rect key={i} x={55 + i * 205} y={MESON_Y - alto} width={150} height={alto + 20} rx={16} fill="#7FB2FF" stroke="#fff" strokeWidth={8} />;
+      })}
+      <path d={camino} fill="none" stroke="#fff" strokeWidth={62} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={`${t} 1`} />
+      <path d={camino} fill="none" stroke="#22A861" strokeWidth={38} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={`${t} 1`} />
+      <g transform={`translate(960,520) rotate(32) scale(${punta})`}><path d="M0 -92 L68 28 L-68 28Z" fill="#22A861" stroke="#fff" strokeWidth={13} strokeLinejoin="round" /></g>
+    </g>
+  );
+};
+// Mano que apunta hacia arriba: índice estirado, tres dedos doblados y pulgar cruzado (hacia el cuerpo).
+const ManoIndice = ({ x, y, rot = 0 }) => (
+  <g transform={`translate(${x},${y - 8}) rotate(${rot}) scale(1.26)`}>
+    <rect x={-20} y={-66} width={15} height={62} rx={7.5} fill={PIEL} />
+    {[-5, 6, 17].map((dx, i) => <rect key={dx} x={dx - 1} y={-30 + i * 3} width={12} height={30} rx={6} fill={PIEL} stroke={PIEL_OSC} strokeWidth={1.8} />)}
+    <path d="M-23 -14 C-24 -22 -12 -22 -6 -16 L24 -10 C30 6 24 24 8 28 L-10 28 C-22 22 -26 6 -23 -14Z" fill={PIEL} />
+    <rect x={-24} y={-6} width={36} height={16} rx={8} fill={PIEL} stroke={PIEL_OSC} strokeWidth={2.2} transform="rotate(-10 -6 2)" />
+  </g>
+);
+const Titular = ({ e, azul, children }) => (
+  <div style={{ position: 'absolute', top: 136, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${lerp(1.4, 1, clamp01(e))})`, opacity: clamp01(e * 2) }}>
+    <div style={{ background: azul ? C.azul : C.amarillo, color: azul ? '#fff' : C.marino, fontFamily: FUENTE, fontWeight: 800, textAlign: 'center', lineHeight: 1.08, padding: '18px 50px 24px', borderRadius: 48, border: '7px solid #fff', boxShadow: '0 12px 0 rgba(27,36,64,0.22)' }}>{children}</div>
   </div>
 );
 
 /* ---------------- Escena 1 + 2 ---------------- */
-export const T_ESC = { total: 7.6, idea: 3.9, logo: 4.6 };
+export const T_ESC = { total: 7.6, vende: 1.9, idea: 3.9, logo: 4.6 };
 export const EscenaMeson = () => {
   const f = useCurrentFrame();
-  const idea = S(T_ESC.idea);
-  // páginas: 4 vueltas mientras busca
-  const vueltas = [26, 48, 70, 92];
-  let vuelta = 0, manoSube = 0;
-  vueltas.forEach((v) => {
-    const t = (f - v) / 14;
-    if (t > 0 && t < 1) { vuelta = t; manoSube = Math.sin(t * Math.PI); }
-  });
-  // brazo derecho: oreja -> apoya el celular (al tener la idea)
-  const baja = tw(f, idea - 4, idea + 12);
-  const brazoDer = interpBrazo(POSE.oreja, POSE.apoya, baja);
-  const brazoIzq = f < idea ? interpBrazo(POSE.cuaderno, POSE.cuadernoArriba, manoSube) : interpBrazo(POSE.cuaderno, POSE.descansa, tw(f, idea, idea + 12));
-  // mirada: al cuaderno mientras busca, a cámara con la idea
-  const mira = f < 18 ? [0.2, 0.2] : f < idea ? [0.35, 0.9] : [0, 0];
-  const cabeza = f < idea ? lerp(-7, -4, tw(f, 16, 26)) + Math.sin(Math.max(0, f - 96) / 3) * (f > 96 && f < idea - 6 ? 4 : 0) : lerp(-4, 0, tw(f, idea, idea + 10));
-  const animo = tw(f, idea, idea + 14);
-  const parp = [55, 160, 210].some((b) => f >= b && f < b + 5) ? 1 : 0;
-  const nubeOp = f < idea ? tw(f, 80, 94) : 1 - tw(f, idea, idea + 12);
+  const idea = S(T_ESC.idea), vende = S(T_ESC.vende);
+  const sube = tw(f, vende - 2, vende + 10); // se anima y apunta a la flecha
+  const baja = tw(f, idea - 2, idea + 12);
+  const reposo = { ...POSE.descansa, mano: 'plana' };
+  const apunta = { c: [212, -262], m: [226, -432], mano: 'indice' };
+  const brazoIzq = f < idea - 2 ? interpBrazo(reposo, apunta, sube) : interpBrazo(apunta, reposo, baja);
+  brazoIzq.mano = sube > 0.55 && baja < 0.35 ? 'indice' : 'plana';
+  const brazoDer = POSE.apoya;
+  // antes: aburrido siguiendo la mosca; después: mira a cámara
+  const [bx, by] = moscaXY(f);
+  const sigue = [Math.max(-1, Math.min(1, (bx - 540) / 320)), Math.max(-1, Math.min(1, (by - 520) / 260))];
+  const mira = f < vende ? sigue : [0, 0];
+  const cabeza = f < vende ? sigue[0] * 7 : lerp(7, 0, sube);
+  const animo = f < vende ? 0.18 : sube;
+  // párpados caídos de aburrimiento antes de la flecha
+  const parp = [160, 210].some((b) => f >= b && f < b + 5) ? 1 : f < vende ? 0.38 : 0;
   const bulbo = f >= idea ? spring({ frame: f - idea - 2, fps: FPS, config: { damping: 8, stiffness: 180 } }) : 0;
   const bulboSale = 1 - tw(f, idea + 50, idea + 62);
-  const pill = spring({ frame: f - 3, fps: FPS, config: { damping: 14 } }) * (1 - tw(f, idea - 6, idea + 2));
-  const globo = f < 12 ? 0 : spring({ frame: f - 12, fps: FPS, config: { damping: 12, stiffness: 170 } }) * (1 - tw(f, 76, 84));
+  const flecha = tw(f, vende, vende + 30);
+  const flechaSale = 1 - tw(f, idea - 4, idea + 8);
+  const t1 = spring({ frame: f + 12, fps: FPS, config: { damping: 13, stiffness: 190 } });
+  const t2 = spring({ frame: f - vende, fps: FPS, config: { damping: 11, stiffness: 190 } });
+  const golpe = f < vende ? 0 : spring({ frame: f - vende, fps: FPS, config: { damping: 9, stiffness: 160 } });
+  const zoom = f < idea ? lerp(1, 1.05, tw(f, 0, vende)) + golpe * 0.07 : lerp(1.12, 1, baja);
   const logo = spring({ frame: f - S(T_ESC.logo), fps: FPS, config: { damping: 11, stiffness: 150 } });
-  const p = { animo, habla: f > 86 && f < idea - 8 ? 0.8 : 0, mirada: mira, cabeza, brazoDer, brazoIzq, parpadeo: parp };
+  const p = { animo, habla: 0, mirada: mira, cabeza, brazoDer, brazoIzq, parpadeo: parp };
   return (
     <AbsoluteFill>
-      <Local />
-      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
-        <g transform={`translate(540,${CINTURA_Y}) scale(${ESCALA})`}>
-          <Repuestero frame={f} p={p} />
-          <g transform={`translate(170,${-760})`}><Nube frame={f} opacidad={nubeOp} /></g>
-          <g transform="translate(200,-760)" opacity={bulboSale}><Ampolleta escala={bulbo} /></g>
-        </g>
-        <Meson>
-          <CajaFiltro x={70} y={MESON_Y + 2} />
-          <Cuaderno cx={690} cy={MESON_Y + 6} vuelta={vuelta} />
-          <Lapiz x={860} y={MESON_Y + 50} />
-          {f >= idea + 11 ? <CelularMesa x={395} y={MESON_Y + 30} /> : null}
-        </Meson>
-        <g transform={`translate(540,${CINTURA_Y}) scale(${ESCALA})`}><BrazosRepuestero frame={f} p={p} /></g>
-      </svg>
-      <Globo texto="¿Tiene pastillas de freno para un Yaris 2015?" e={globo} />
-      <div style={{ position: 'absolute', top: 250, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `translateY(${(1 - clamp01(pill)) * -80}px)`, opacity: clamp01(pill) }}>
-        <div style={{ background: C.amarillo, color: C.marino, fontFamily: FUENTE, fontWeight: 800, fontSize: 64, padding: '18px 40px', borderRadius: 999, boxShadow: '0 8px 0 rgba(0,0,0,0.15)' }}>¿Tienes repuestera?</div>
-      </div>
+      <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: '540px 430px' }}>
+        <Local />
+        <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+          <rect width={1080} height={1920} fill="#EEF4FD" opacity={0.8 * sube * flechaSale} />
+          <g opacity={flechaSale}><Flecha t={flecha} /></g>
+          <g transform={`translate(540,${CINTURA_Y}) scale(${ESCALA})`}>
+            <Repuestero frame={f} p={p} />
+            <g transform="translate(200,-760)" opacity={bulboSale}><Ampolleta escala={bulbo} /></g>
+          </g>
+          <Meson>
+            <CajaFiltro x={70} y={MESON_Y + 2} />
+            <Cuaderno cx={690} cy={MESON_Y + 6} vuelta={0} />
+            <Lapiz x={860} y={MESON_Y + 50} />
+            <CelularMesa x={395} y={MESON_Y + 30} />
+          </Meson>
+          <g transform={`translate(540,${CINTURA_Y}) scale(${ESCALA})`}><BrazosRepuestero frame={f} p={p} /></g>
+          {f < vende + 24 ? <Mosca f={f} /> : null}
+        </svg>
+      </AbsoluteFill>
+      {f < vende ? (
+        <Titular e={t1}><div style={{ fontSize: 62 }}>¿Tienes una tienda</div><div style={{ fontSize: 76 }}>de repuestos?</div></Titular>
+      ) : f < idea ? (
+        <Titular e={t2} azul><div style={{ fontSize: 60 }}>¿Quieres</div><div style={{ fontSize: 96, color: C.amarillo }}>vender más?</div></Titular>
+      ) : null}
       {f >= S(T_ESC.logo) ? (
         <div style={{ position: 'absolute', top: 245, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${logo})` }}>
           <div style={{ background: '#fff', borderRadius: 40, padding: '22px 44px', display: 'flex', alignItems: 'center', gap: 22, boxShadow: '0 14px 0 rgba(15,78,194,0.25)', border: `6px solid ${C.azul}` }}>
@@ -339,11 +390,9 @@ export const EscenaMeson = () => {
           </div>
         </div>
       ) : null}
-      {f < idea ? (
-        <Subtitulo palabras={[['¿Tu', 0], ['catálogo', 1], ['vive', 0], ['en', 0], ['un', 0], ['cuaderno?', 1]]} desde={8} />
-      ) : (
+      {f >= idea ? (
         <Subtitulo palabras={[['Te', 0], ['presento', 0], ['Repuestop,', 1], ['el', 0], ['marketplace', 0], ['de', 0], ['repuestos', 0], ['de', 0], ['Chile', 1]]} desde={idea + 4} />
-      )}
+      ) : null}
     </AbsoluteFill>
   );
 };
