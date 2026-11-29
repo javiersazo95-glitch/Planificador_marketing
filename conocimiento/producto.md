@@ -48,6 +48,7 @@ Empresa: COREBIT SpA. Contacto: contacto@repuestop.cl.
   buscador de talleres.
 - **No decir «gratis» al diagnosticar fallas:** según los análisis del repo, el Diagnóstico se paga con Monedas (400 Monedas = $20.000
   por 30 días). Confirmar con el equipo antes de mencionar costos o regalos (Fundador de talleres).
+- **Verificado el 29-nov en los términos legales (letras D, F y H) y aprobado por el equipo para el reel de talleres:** Servicio Diagnóstico $20.000 con IVA por 30 días (buscador, citas en línea y diagnósticos de fallas); solo talleres acreditados diagnostican; primer período gratis solo para los primeros 100 talleres acreditados; un período extra por cada 25 compradores con el código del taller y correo verificado, o por cada 10 encargos registrados y no cancelados.
 
 ## Marca
 **Paleta oficial de redes (decisión 13-nov):** azul #0F4EC2, azul noche #1B2440, gris #3B4A5E, amarillo #F8C805

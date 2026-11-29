@@ -1,4 +1,4 @@
-// REEL TALLERES — escenas 3 a 9 (3 registro y especialidades, 4 perfil para compartir, 5 fallas, 6 cita, 7 repuestos, 8 promo 1 mes gratis, 9 cierre) y reel completo. Las escenas 1 y 2 (gancho v2 aprobado el 29-nov) están en reel_talleres.jsx.
+// REEL TALLERES — escenas 3 a 10 (3 registro y especialidades, 4 perfil para compartir, 5 fallas, 6 cita, 7 repuestos, 8 precio y primer mes gratis, 9 otro mes gratis, 10 cierre) y reel completo. Las escenas 1 y 2 (gancho v2 aprobado el 29-nov) están en reel_talleres.jsx.
 import React from 'react';
 import { AbsoluteFill, Sequence, OffthreadVideo, Img, staticFile, useCurrentFrame, spring } from 'remotion';
 import { C, FUENTE, lerp, clamp01, Subtitulo, Persona } from './prueba_patente.jsx';
@@ -8,9 +8,9 @@ import { ManoPulgar } from './reel_tiendas_b.jsx';
 import { Taller, Banco, Tornillo, LlaveMesa, Mecanico, BrazosMecanico, POSE, EscenaTaller } from './reel_talleres.jsx';
 
 // Tiempos del reel (segundos). Se ajustan cuando estén las voces.
-export const TK = { registro: 7.6, perfil: 11.8, falla: 15.8, cita: 20.8, compra: 24.8, promo: 28.6, final: 34.0, total: 38.4 };
+export const TK = { registro: 7.6, perfil: 11.8, falla: 15.8, cita: 20.8, compra: 24.8, precio: 28.6, promo: 35.4, final: 40.8, total: 45.2 };
 // Inicio de cada frase de voz (Cristian Cornejo). Se usa en mezclar_talleres.py.
-export const VOZ_TALLER = [0.3, 4.1, 7.9, 12.1, 16.1, 21.0, 25.0, 28.8, 34.2];
+export const VOZ_TALLER = [0.3, 4.1, 7.9, 12.1, 16.1, 21.0, 25.0, 28.8, 35.6, 41.0];
 
 const CITAS = { MAR: '10:00 Frenos', LUN: '9:30 Aceite', JUE: '11:00 Luces', VIE: '16:00 Correa', 'MIÉ': '12:00 Motor' };
 const ORDEN = ['MAR', 'LUN', 'JUE', 'VIE', 'MIÉ'];
@@ -131,6 +131,7 @@ export const EscenaFalla = () => {
   const sello = f >= 6 ? spring({ frame: f - 6, fps: FPS, config: { damping: 10, stiffness: 160 } }) * (1 - tw(f, 50, 56)) : 0;
   const sello2 = f >= 56 ? spring({ frame: f - 56, fps: FPS, config: { damping: 10, stiffness: 160 } }) * (1 - tw(f, 100, 106)) : 0;
   const sello3 = f >= 106 ? spring({ frame: f - 106, fps: FPS, config: { damping: 10, stiffness: 160 } }) : 0;
+  const exclusivo = f >= 20 ? spring({ frame: f - 20, fps: FPS, config: { damping: 10, stiffness: 150 } }) : 0;
   const tarjeta = { position: 'absolute', left: 50, width: 980, borderRadius: 30, overflow: 'hidden', background: '#fff', boxShadow: '0 40px 90px rgba(0,0,0,0.55)', border: '5px solid #fff' };
   return (
     <AbsoluteFill>
@@ -154,7 +155,8 @@ export const EscenaFalla = () => {
       {sello > 0 ? <Sello e={sello} texto="🚗 Un conductor publicó su falla" top={190} color="#E5483A" rot={-2} /> : null}
       {sello2 > 0 ? <Sello e={sello2} texto="🔧 Tú escribes tu diagnóstico" top={190} color={C.azul} rot={-2} /> : null}
       {sello3 > 0 ? <Sello e={sello3} texto="✓ Le llega al conductor" top={190} rot={-2} /> : null}
-      <Subtitulo palabras={[['Ves', 0], ['las', 0], ['fallas', 1], ['que', 0], ['publican', 0], ['los', 0], ['conductores,', 0], ['das', 0], ['tu', 0], ['diagnóstico', 1], ['y', 0], ['ganas', 0], ['clientes', 1]]} desde={4} />
+      {exclusivo > 0 ? <Sello e={exclusivo} texto="🔒 Exclusivo para talleres" top={1290} color={C.marino} rot={-2} /> : null}
+      <Subtitulo palabras={[['Solo', 1], ['los', 0], ['talleres', 1], ['acreditados', 1], ['pueden', 0], ['diagnosticar', 0], ['las', 0], ['fallas', 1], ['que', 0], ['publican', 0], ['los', 0], ['conductores', 0]]} desde={4} />
     </AbsoluteFill>
   );
 };
@@ -237,7 +239,50 @@ export const EscenaCompra = () => {
   );
 };
 
-/* ---------------- Escena 8: promoción de 1 mes gratis (términos legales de repuestop.cl, letras D y H) ---------------- */
+/* ---------------- Escena 8: precio del servicio y primer mes gratis (términos legales de repuestop.cl, letra D) ---------------- */
+const INCLUYE = [['🔎', 'Apareces en el buscador'], ['📅', 'Recibes citas en línea'], ['🔧', 'Diagnosticas las fallas']];
+export const EscenaPrecio = () => {
+  const f = useCurrentFrame();
+  const sube = spring({ frame: f, fps: FPS, config: { damping: 13, stiffness: 120 } });
+  const gratis = f >= 96 ? spring({ frame: f - 96, fps: FPS, config: { damping: 10, stiffness: 150 } }) : 0;
+  const regalo = 1 + Math.sin(f / 4) * 0.06;
+  return (
+    <AbsoluteFill>
+      <Fondo />
+      <div style={{ position: 'absolute', left: 110, top: 230, width: 860, transform: `translateY(${(1 - sube) * 1500}px)`, background: '#fff', borderRadius: 44, overflow: 'hidden', boxShadow: '0 40px 90px rgba(0,0,0,0.5)' }}>
+        <div style={{ background: C.azul, color: '#fff', fontFamily: FUENTE, fontWeight: 800, fontSize: 42, textAlign: 'center', padding: '22px 20px' }}>Servicio Diagnóstico para talleres</div>
+        <div style={{ textAlign: 'center', fontFamily: FUENTE, color: C.marino, paddingTop: 18 }}>
+          <span style={{ fontWeight: 800, fontSize: 140, letterSpacing: -4 }}>$20.000</span>
+          <span style={{ fontWeight: 700, fontSize: 48, color: C.gris }}> al mes</span>
+          <div style={{ fontWeight: 600, fontSize: 28, color: C.gris, marginTop: -8 }}>IVA incluido · por 30 días</div>
+        </div>
+        <div style={{ padding: '26px 60px 38px' }}>
+          {INCLUYE.map(([icono, texto], i) => {
+            const e = f >= 20 + i * 14 ? spring({ frame: f - 20 - i * 14, fps: FPS, config: { damping: 12, stiffness: 160 } }) : 0;
+            return (
+              <div key={texto} style={{ display: 'flex', alignItems: 'center', gap: 22, marginTop: 18, opacity: clamp01(e * 1.4), transform: `translateX(${(1 - e) * 120}px)` }}>
+                <div style={{ fontSize: 48 }}>{icono}</div>
+                <div style={{ fontFamily: FUENTE, fontWeight: 700, fontSize: 40, color: C.marino }}>{texto}</div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      {gratis > 0 ? (
+        <div style={{ position: 'absolute', left: 90, top: 1010, width: 900, transform: `scale(${gratis}) rotate(-2deg)`, background: C.amarillo, borderRadius: 36, padding: '24px 30px', display: 'flex', alignItems: 'center', gap: 22, boxSizing: 'border-box', boxShadow: '0 24px 60px rgba(0,0,0,0.45)' }}>
+          <div style={{ fontSize: 100, transform: `scale(${regalo}) rotate(${Math.sin(f / 5) * 6}deg)` }}>🎁</div>
+          <div>
+            <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 62, color: C.marino, lineHeight: 1.05 }}>PRIMER MES GRATIS</div>
+            <div style={{ fontFamily: FUENTE, fontWeight: 700, fontSize: 32, color: C.marino, marginTop: 8 }}>para los primeros 100 talleres acreditados</div>
+          </div>
+        </div>
+      ) : null}
+      <Subtitulo palabras={[['Cuesta', 0], ['$20.000', 1], ['al', 0], ['mes,', 0], ['y', 0], ['los', 0], ['primeros', 1], ['100', 1], ['talleres', 0], ['tienen', 0], ['el', 0], ['primer', 1], ['mes', 1], ['gratis', 1]]} desde={4} />
+    </AbsoluteFill>
+  );
+};
+
+/* ---------------- Escena 9: otro mes gratis (términos legales de repuestop.cl, letras D y H) ---------------- */
 export const EscenaPromo = () => {
   const f = useCurrentFrame();
   const baja = spring({ frame: f, fps: FPS, config: { damping: 13, stiffness: 120 } });
@@ -264,8 +309,8 @@ export const EscenaPromo = () => {
       <div style={{ position: 'absolute', left: 110, top: 190, width: 860, transform: `translateY(${(1 - baja) * -500}px)`, background: C.amarillo, borderRadius: 34, padding: '20px 30px', display: 'flex', alignItems: 'center', gap: 22, boxSizing: 'border-box', boxShadow: '0 20px 50px rgba(0,0,0,0.35)' }}>
         <div style={{ fontSize: 96, transform: `scale(${regalo}) rotate(${Math.sin(f / 5) * 6}deg)` }}>🎁</div>
         <div>
-          <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 64, color: C.marino, lineHeight: 1 }}>1 MES GRATIS</div>
-          <div style={{ fontFamily: FUENTE, fontWeight: 700, fontSize: 32, color: C.marino, marginTop: 6 }}>de agendamiento para tu taller</div>
+          <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 64, color: C.marino, lineHeight: 1 }}>+1 MES GRATIS</div>
+          <div style={{ fontFamily: FUENTE, fontWeight: 700, fontSize: 32, color: C.marino, marginTop: 6 }}>súmalo a tu servicio Diagnóstico</div>
         </div>
       </div>
       {qr > 0 ? (
@@ -278,16 +323,16 @@ export const EscenaPromo = () => {
           {fila('👥', 'Invita 25 clientes con tu código', n25, 25, f >= 86)}
           <div style={{ display: 'flex', justifyContent: 'center', margin: '12px 0' }}><div style={{ background: C.marino, color: '#fff', fontFamily: FUENTE, fontWeight: 800, fontSize: 34, padding: '4px 26px', borderRadius: 999 }}>o</div></div>
           {fila('📦', 'Haz 10 encargos de repuestos', n10, 10, f >= 126)}
-          <div style={{ fontFamily: FUENTE, fontWeight: 600, fontSize: 22, color: '#E3E8F0', marginTop: 14, textAlign: 'center' }}>Clientes registrados con correo verificado. Condiciones en repuestop.cl</div>
+          <div style={{ fontFamily: FUENTE, fontWeight: 600, fontSize: 22, color: '#E3E8F0', marginTop: 14, textAlign: 'center' }}>Clientes con correo verificado y encargos no cancelados. Condiciones en repuestop.cl</div>
         </div>
       ) : null}
       {f >= 128 ? <Confeti frame={f - 128} /> : null}
-      <Subtitulo palabras={[['Y', 0], ['si', 0], ['invitas', 0], ['a', 0], ['25', 1], ['clientes', 0], ['o', 0], ['haces', 0], ['10', 1], ['encargos,', 0], ['ganas', 0], ['un', 0], ['mes', 1], ['de', 0], ['agendamiento', 0], ['gratis', 1]]} desde={4} />
+      <Subtitulo palabras={[['Y', 0], ['si', 0], ['invitas', 0], ['a', 0], ['25', 1], ['clientes', 0], ['o', 0], ['haces', 0], ['10', 1], ['encargos,', 0], ['sumas', 0], ['otro', 1], ['mes', 1], ['gratis', 1]]} desde={4} />
     </AbsoluteFill>
   );
 };
 
-/* ---------------- Escena 9: entra un cliente, pulgar arriba y la dirección ---------------- */
+/* ---------------- Escena 10: entra un cliente, pulgar arriba y la dirección ---------------- */
 export const EscenaFinal = () => {
   const f = useCurrentFrame();
   const camina = tw(f, 0, 40);
@@ -334,7 +379,8 @@ export const ReelTalleres = () => (
     <Sequence from={S(TK.perfil)} durationInFrames={S(TK.falla) - S(TK.perfil)}><EscenaPerfil /></Sequence>
     <Sequence from={S(TK.falla)} durationInFrames={S(TK.cita) - S(TK.falla)}><EscenaFalla /></Sequence>
     <Sequence from={S(TK.cita)} durationInFrames={S(TK.compra) - S(TK.cita)}><EscenaCita /></Sequence>
-    <Sequence from={S(TK.compra)} durationInFrames={S(TK.promo) - S(TK.compra)}><EscenaCompra /></Sequence>
+    <Sequence from={S(TK.compra)} durationInFrames={S(TK.precio) - S(TK.compra)}><EscenaCompra /></Sequence>
+    <Sequence from={S(TK.precio)} durationInFrames={S(TK.promo) - S(TK.precio)}><EscenaPrecio /></Sequence>
     <Sequence from={S(TK.promo)} durationInFrames={S(TK.final) - S(TK.promo)}><EscenaPromo /></Sequence>
     <Sequence from={S(TK.final)} durationInFrames={S(TK.total) - S(TK.final)}><EscenaFinal /></Sequence>
   </AbsoluteFill>
