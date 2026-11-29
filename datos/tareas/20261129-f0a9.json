@@ -3,12 +3,12 @@
   "creada": "2026-11-29T01:24:04.390Z",
   "fecha": "2026-12-03",
   "tipo": "reel",
-  "titulo": "Reel N2-A tiendas animado: tu catalogo vive en un cuaderno (estilo reel patente, 34 s)",
+  "titulo": "Reel N2-A tiendas animado: «¿Quieres vender más?» (con beneficios y Programa Fundador)",
   "red": "tiktok,instagram,facebook",
   "publico": "tiendas",
-  "estado": "aprobada",
+  "estado": "lista",
   "archivos": [],
-  "notas": "Remotion estilo reel_patente; voz Fer; reemplaza a N2 mientras no haya dueno a camara. datos/planes/serie-negocios-reels.md",
+  "notas": "v2 con voz lista el 29-nov, sin publicar, en revisión. Drive contenido/2026-11-28-reel-tiendas-animado/final/reel_tiendas_cuaderno_v2.mp4",
   "resultado": null,
   "historial": [
     {
@@ -22,6 +22,10 @@
     {
       "fecha": "2026-11-29",
       "estado": "aprobada"
+    },
+    {
+      "fecha": "2026-11-29",
+      "estado": "lista"
     }
   ]
 }
