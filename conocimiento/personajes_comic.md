@@ -63,7 +63,21 @@ El 27-nov eligió la versión **sin pantallas** y pidió que en la mano (vista d
 Rechazó la v2 («parece 2 manos en una», pulgar muy grande, mano chica) y pidió buscar referencias. En revisión `cap1_escena_celular_v3.png`: mano en una sola silueta más grande, pulgar corto y puño recto de la manga.
 `cap1_escena_celular_v3.png` **aprobada** el 27-nov. Sigue el POV de Seba usando la app: POV 1 escribe la falla; POV 2 le llega el diagnóstico («¡Ya me llegó un diagnóstico!»).
 POV 1 **aprobado** el 27-nov: `cap1_pov1_falla.png` (`estudio/src/comic/pov.jsx`; pantalla real `public/comic/pov_falla.jpg`; el teclado es dibujado; fondo desenfocado; pose de dos pulgares tomada de una referencia).
-POV 2 en revisión: `cap1_pov2_diagnostico.png`.
+POV 2 **aprobado** el 29-nov: `cap1_pov2_diagnostico.png`. Con eso quedan aprobados todos los dibujos; sigue la etapa de voces.
 
 **Orden final del capítulo 1** (archivos en Drive `.../escenas/`): 1 `cap1_escena1_v4` · 2 `cap1_escena2` · 3 `cap1_escena3_v2` · 4 `cap1_escena_celular_v3` · 5 `cap1_pov1_falla` · 6 `cap1_pov2_diagnostico` · 7 `cap1_escena4_v9` · 8 cierre L2 (`estudio/public/cierre_L2.mp4`). La imagen `cap1_escena_app*` con tarjetas quedó fuera. Después: voces, movimiento y montaje (subtítulos y música).
+
+## Voces del capítulo 1 (propuesta del 29-nov)
+
+| Orden | Personaje | Voz (ElevenLabs) | Frase | Estado |
+|---|---|---|---|---|
+| 1 | Cuñado | Cristian Cornejo | «Eso es el alternador.» (el globo dice «Es el alternador.»: igualarlo) | Grabada (R1) |
+| 2 | Seba | Ignacio | «Ya cambié… tres.» | Grabada (R1) |
+| 3 | Cata | Catalina (chilena) | «Cuenta la falla en RepuesTop antes de comprar otro repuesto.» | Por generar |
+| 4 | Seba | Ignacio | «Voy a contar lo que le pasa.» | Por generar |
+| 6 | Seba | Ignacio | «¡Ya me llegó un diagnóstico!» | Por generar |
+| 7 | Don Lucho | Hombre mayor (por elegir) | «Vamos a revisarlo con calma.» | Por generar |
+| 7 | Cuñado | Cristian Cornejo | «Yo dije que podía ser eléctrico.» (en R1 empieza con «…Bueno,»: revisar al escuchar) | Grabada (R1) |
+
+El POV 5 va sin voz (sonido de teclado). Cierre L2 ya tiene voz. Sin narrador. Copias en Drive `contenido/2026-11-26-reel-comic-cap1/voces/`.
 
