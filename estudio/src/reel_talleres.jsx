@@ -4,6 +4,7 @@ import React from 'react';
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, spring } from 'remotion';
 import { C, FUENTE, lerp, clamp01, Nube, Ampolleta, Subtitulo } from './prueba_patente.jsx';
 import { FPS, S, PIEL, PIEL_OSC, tw, mix, ang, MESON_Y, CINTURA_Y, ESCALA, ManoPlana, interpBrazo } from './reel_tiendas.jsx';
+import { EscenaCalle, SUB_GANCHO } from './reel_talleres_gancho.jsx';
 
 const MAMELUCO = '#0F4EC2', MAMELUCO_OSC = '#0B3C99', PELO = '#2A1E16';
 const METAL = '#9AA6BA', METAL_OSC = '#6F7C92';
@@ -218,7 +219,7 @@ export const POSE = {
 };
 
 /* ---------------- Escenas 1 y 2 ---------------- */
-export const T_TALLER = { total: 7.1, idea: 3.6, logo: 4.35 };
+export const T_TALLER = { total: 7.1, calle: 3.3, idea: 3.6, logo: 4.35 };
 export const EscenaTaller = () => {
   const f = useCurrentFrame();
   const idea = S(T_TALLER.idea);
@@ -240,10 +241,10 @@ export const EscenaTaller = () => {
   const nubeOp = f < idea ? tw(f, 84, 98) : 1 - tw(f, idea, idea + 12);
   const bulbo = f >= idea ? spring({ frame: f - idea - 2, fps: FPS, config: { damping: 8, stiffness: 180 } }) : 0;
   const bulboSale = 1 - tw(f, idea + 50, idea + 62);
-  const pill = spring({ frame: f - 1, fps: FPS, config: { damping: 14 } }) * (1 - tw(f, idea - 6, idea + 2));
   const logo = spring({ frame: f - S(T_TALLER.logo), fps: FPS, config: { damping: 11, stiffness: 150 } });
   const p = { animo, habla: 0, mirada: mira, cabeza, brazoDer, brazoIzq, parpadeo: parp };
   const llaveEnMesa = brazoDer.mano !== 'llave';
+  if (f < S(T_TALLER.calle)) return <EscenaCalle />; // gancho: el auto que pasa de largo
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: '560px 620px' }}>
@@ -261,9 +262,6 @@ export const EscenaTaller = () => {
         <g transform={`translate(540,${CINTURA_Y}) scale(${ESCALA})`}><BrazosMecanico frame={f} p={p} /></g>
       </svg>
       </AbsoluteFill>
-      <div style={{ position: 'absolute', top: 250, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `translateY(${(1 - clamp01(pill)) * -80}px)`, opacity: clamp01(pill) }}>
-        <div style={{ background: C.amarillo, color: C.marino, fontFamily: FUENTE, fontWeight: 800, fontSize: 64, padding: '18px 40px', borderRadius: 999, boxShadow: '0 8px 0 rgba(0,0,0,0.15)' }}>Mecánico: ¿te encuentran?</div>
-      </div>
       {f >= S(T_TALLER.logo) ? (
         <div style={{ position: 'absolute', top: 245, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${logo})` }}>
           <div style={{ background: '#fff', borderRadius: 40, padding: '22px 44px', display: 'flex', alignItems: 'center', gap: 22, boxShadow: '0 14px 0 rgba(15,78,194,0.25)', border: `6px solid ${C.azul}` }}>
@@ -273,7 +271,7 @@ export const EscenaTaller = () => {
         </div>
       ) : null}
       {f < idea ? (
-        <Subtitulo palabras={[['Mecánico,', 1], ['si', 0], ['alguien', 0], ['de', 0], ['tu', 0], ['comuna', 1], ['busca', 0], ['taller', 1], ['hoy,', 0], ['¿te', 0], ['encuentra', 1], ['a', 1], ['ti?', 1]]} desde={6} />
+        <Subtitulo palabras={SUB_GANCHO} desde={6} />
       ) : (
         <Subtitulo palabras={[['Te', 0], ['presento', 0], ['Repuestop:', 1], ['los', 0], ['conductores', 0], ['buscan', 0], ['taller', 1], ['en', 0], ['su', 0], ['comuna', 1]]} desde={idea + 4} />
       )}
