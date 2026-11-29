@@ -1,4 +1,4 @@
-// REEL TALLERES — escenas 3 a 6 y reel completo. Las escenas 1 y 2 (gancho v2 aprobado el 29-nov) están en reel_talleres.jsx.
+// REEL TALLERES — escenas 3 a 7 (3 registro, 4 fallas y diagnóstico, 5 cita, 6 repuestos, 7 cierre) y reel completo. Las escenas 1 y 2 (gancho v2 aprobado el 29-nov) están en reel_talleres.jsx.
 import React from 'react';
 import { AbsoluteFill, Sequence, OffthreadVideo, Img, staticFile, useCurrentFrame, spring } from 'remotion';
 import { C, FUENTE, lerp, clamp01, Subtitulo, Persona } from './prueba_patente.jsx';
@@ -8,9 +8,9 @@ import { ManoPulgar } from './reel_tiendas_b.jsx';
 import { Taller, Banco, Tornillo, LlaveMesa, Mecanico, BrazosMecanico, POSE, EscenaTaller } from './reel_talleres.jsx';
 
 // Tiempos del reel (segundos). Se ajustan cuando estén las voces.
-export const TK = { registro: 7.6, cita: 11.6, compra: 15.6, final: 19.4, total: 23.8 };
+export const TK = { registro: 7.6, falla: 11.6, cita: 16.0, compra: 20.0, final: 23.8, total: 28.2 };
 // Inicio de cada frase de voz (Cristian Cornejo). Se usa en mezclar_talleres.py.
-export const VOZ_TALLER = [0.3, 4.1, 7.9, 11.9, 15.8, 19.6];
+export const VOZ_TALLER = [0.3, 4.1, 7.9, 11.9, 16.2, 20.2, 24.0];
 
 const CITAS = { MAR: '10:00 Frenos', LUN: '9:30 Aceite', JUE: '11:00 Luces', VIE: '16:00 Correa', 'MIÉ': '12:00 Motor' };
 const ORDEN = ['MAR', 'LUN', 'JUE', 'VIE', 'MIÉ'];
@@ -83,7 +83,73 @@ export const EscenaRegistro = () => {
   );
 };
 
-/* ---------------- Escena 4: llega una cita, la confirma y la agenda de la pared se llena ---------------- */
+/* ---------------- Escena 4: un conductor publica una falla, el mecánico da su diagnóstico ---------------- */
+const DIAG = 'Revisa pastillas y discos de freno. Te puedo atender esta semana.';
+export const EscenaFalla = () => {
+  const f = useCurrentFrame();
+  const vibra = f > 2 && f < 20 ? Math.sin(f * 2.2) * 4 : 0;
+  const sobreTel = { c: [-200, -196], m: [-50, -14], mano: 'plana' };
+  const telArriba = { c: [-196, -214], m: [-50, -44], mano: 'plana' };
+  // lee la falla, piensa, y escribe la respuesta tocando el celular (tres toques) y la envía
+  let brazoDer = interpBrazo(POSE.plana, sobreTel, tw(f, 30, 42));
+  [46, 58, 70, 88].forEach((g0) => { if (f >= g0 && f < g0 + 10) brazoDer = interpBrazo(sobreTel, telArriba, Math.sin(((f - g0) / 10) * Math.PI)); });
+  if (f >= 104) brazoDer = interpBrazo(sobreTel, POSE.plana, tw(f, 104, 116));
+  const mira = f < 6 ? [0, 0] : f < 30 ? [0.15, -0.9] : f < 96 ? [-0.2, 0.9] : [0, 0];
+  const cabeza = f < 30 ? lerp(0, 3, tw(f, 6, 14)) : f < 96 ? lerp(3, -3, tw(f, 30, 40)) : lerp(-3, 0, tw(f, 96, 106));
+  const animo = f < 26 ? 0.45 : f < 92 ? 0.6 : lerp(0.6, 1, tw(f, 92, 102));
+  const parp = [22, 80].some((b) => f >= b && f < b + 5) ? 1 : 0;
+  const p = { animo, habla: 0, mirada: mira, cabeza, brazoDer, brazoIzq: POSE.descansa, parpadeo: parp };
+  const tarjeta = f >= 4 ? spring({ frame: f - 4, fps: FPS, config: { damping: 12, stiffness: 150 } }) : 0;
+  const resp = f >= 40 ? spring({ frame: f - 40, fps: FPS, config: { damping: 13, stiffness: 140 } }) : 0;
+  const letras = Math.round(DIAG.length * clamp01((f - 46) / 38));
+  const enviado = f >= 92;
+  const pulsa = f >= 88 && f < 96 ? 0.92 : 1;
+  const tarjetaBase = { width: 840, background: '#fff', borderRadius: 30, padding: '20px 28px', boxShadow: '0 20px 50px rgba(0,0,0,0.28)', boxSizing: 'border-box' };
+  return (
+    <AbsoluteFill>
+      <Taller frame={f + 200} />
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+        <g transform={`translate(540,${CINTURA_Y}) scale(${ESCALA})`}><Mecanico frame={f + 200} p={p} /></g>
+        <Banco>
+          <Tornillo x={760} y={MESON_Y + 14} />
+          <LlaveMesa x={330} y={MESON_Y + 40} />
+          <g transform={`translate(${vibra},0)`}><CelularMesa x={TEL_X} y={MESON_Y + 32} /></g>
+          {f > 2 && f < 20 ? (
+            <g stroke={C.amarillo} strokeWidth={6} strokeLinecap="round" fill="none" opacity={0.5 + 0.5 * Math.sin(f / 2)}>
+              <path d={`M${TEL_X - 78} ${MESON_Y + 12} q-14 -14 0 -30`} /><path d={`M${TEL_X + 78} ${MESON_Y + 12} q14 -14 0 -30`} />
+            </g>
+          ) : null}
+        </Banco>
+        <g transform={`translate(540,${CINTURA_Y}) scale(${ESCALA})`}><BrazosMecanico frame={f + 200} p={p} /></g>
+      </svg>
+      {tarjeta > 0 ? (
+        <div style={{ position: 'absolute', top: 150, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${tarjeta})`, opacity: clamp01(tarjeta * 1.4) }}>
+          <div style={{ ...tarjetaBase, display: 'flex', gap: 22, alignItems: 'center' }}>
+            <div style={{ width: 84, height: 84, borderRadius: 22, background: '#E5483A', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 46 }}>🚗</div>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 24, color: '#E5483A', letterSpacing: 1 }}>FALLA PUBLICADA EN TU COMUNA</div>
+              <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 38, color: C.marino }}>«Me suena un chirrido al frenar»</div>
+            </div>
+          </div>
+        </div>
+      ) : null}
+      {resp > 0 ? (
+        <div style={{ position: 'absolute', top: 318, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `translateY(${(1 - resp) * -40}px)`, opacity: clamp01(resp * 1.4) }}>
+          <div style={{ ...tarjetaBase, border: `5px solid ${C.azul}`, display: 'flex', gap: 18, alignItems: 'center' }}>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 24, color: C.azul, letterSpacing: 1 }}>TU DIAGNÓSTICO</div>
+              <div style={{ fontFamily: FUENTE, fontWeight: 700, fontSize: 28, color: C.marino, minHeight: 72 }}>{DIAG.slice(0, Math.max(0, letras))}</div>
+            </div>
+            <div style={{ transform: `scale(${pulsa})`, background: enviado ? '#1FA463' : C.azul, color: '#fff', fontFamily: FUENTE, fontWeight: 800, fontSize: 28, padding: '14px 20px', borderRadius: 16 }}>{enviado ? '✓ Enviado' : 'Enviar'}</div>
+          </div>
+        </div>
+      ) : null}
+      <Subtitulo palabras={[['Ves', 0], ['las', 0], ['fallas', 1], ['que', 0], ['publican', 0], ['los', 0], ['conductores,', 0], ['das', 0], ['tu', 0], ['diagnóstico', 1], ['y', 0], ['ganas', 0], ['clientes', 1]]} desde={4} />
+    </AbsoluteFill>
+  );
+};
+
+/* ---------------- Escena 5: llega una cita, la confirma y la agenda de la pared se llena ---------------- */
 const TEL_X = 480; // celular sobre el banco (pantalla)
 export const EscenaCita = () => {
   const f = useCurrentFrame();
@@ -141,7 +207,7 @@ export const EscenaCita = () => {
   );
 };
 
-/* ---------------- Escena 5: compra los repuestos por patente (grabación real) ---------------- */
+/* ---------------- Escena 6: compra los repuestos por patente (grabación real) ---------------- */
 export const EscenaCompra = () => {
   const f = useCurrentFrame();
   const sube = spring({ frame: f, fps: FPS, config: { damping: 15, stiffness: 110 } });
@@ -162,7 +228,7 @@ export const EscenaCompra = () => {
   );
 };
 
-/* ---------------- Escena 6: entra un cliente, pulgar arriba y la dirección ---------------- */
+/* ---------------- Escena 7: entra un cliente, pulgar arriba y la dirección ---------------- */
 export const EscenaFinal = () => {
   const f = useCurrentFrame();
   const camina = tw(f, 0, 40);
@@ -205,7 +271,8 @@ export const EscenaFinal = () => {
 export const ReelTalleres = () => (
   <AbsoluteFill style={{ background: C.marino }}>
     <Sequence from={0} durationInFrames={S(TK.registro) + 2}><EscenaTaller /></Sequence>
-    <Sequence from={S(TK.registro)} durationInFrames={S(TK.cita) - S(TK.registro)}><EscenaRegistro /></Sequence>
+    <Sequence from={S(TK.registro)} durationInFrames={S(TK.falla) - S(TK.registro)}><EscenaRegistro /></Sequence>
+    <Sequence from={S(TK.falla)} durationInFrames={S(TK.cita) - S(TK.falla)}><EscenaFalla /></Sequence>
     <Sequence from={S(TK.cita)} durationInFrames={S(TK.compra) - S(TK.cita)}><EscenaCita /></Sequence>
     <Sequence from={S(TK.compra)} durationInFrames={S(TK.final) - S(TK.compra)}><EscenaCompra /></Sequence>
     <Sequence from={S(TK.final)} durationInFrames={S(TK.total) - S(TK.final)}><EscenaFinal /></Sequence>

@@ -85,11 +85,12 @@ En producción `/talleres` muestra 0 talleres publicados: por eso el cierre invi
 |---|---|---|
 | 1 | Gancho v2: parte en primer plano, golpecitos con la llave desde el cuadro 0 y mirada a cámara; la cámara se abre y muestra la pizarra «AGENDA» con LUN a VIE en blanco (brilla cuando la mira); mira el portón; nube gris. Cartel «Mecánico: ¿agenda vacía?» | «Mecánico, ¿tus clientes llegan solo por recomendación?» |
 | 2 | Deja la llave, ampolleta y logo | «Te presento Repuestop, donde los conductores buscan taller en su comuna.» |
-| 3 | Celular: página real de registro (repuestop.cl/taller/registro) | «Registras tu taller gratis y muestras tus servicios y tu horario.» |
-| 4 | Celular: agenda del taller (dev, taller de prueba) con la cita por confirmar | «El conductor agenda desde tu perfil, y tú confirmas la hora.» |
-| 5 | Celular: búsqueda de repuestos por patente | «Y compras los repuestos para tus trabajos en el mismo lugar.» |
-| 6 | De vuelta al taller: entra un cliente (el personaje del reel de patente), el mecánico levanta el pulgar; repuestop.cl/taller/registro | «Registrar tu taller es gratis. Sé de los primeros de tu comuna.» |
-Cierre L2 con la línea «Registro gratis para talleres». Sin hablar de Diagnóstico ni costos (pendiente de confirmar).
+| 3 | Celular con la captura real de registro (se marcan «gratis» y «te encuentran en tu comuna») + tarjeta dibujada «Tu perfil de taller» | «Registras tu taller gratis y muestras tus servicios y tu horario.» |
+| 4 | Taller: llega «Falla publicada en tu comuna: Me suena un chirrido al frenar»; el mecánico escribe su diagnóstico y lo envía | «Ves las fallas que publican los conductores, das tu diagnóstico y ganas clientes.» |
+| 5 | Llega «Nueva hora · Martes 10:00 · Frenos», la confirma y la pizarra AGENDA se llena | «El conductor agenda desde tu perfil, y tú confirmas la hora.» |
+| 6 | Celular: grabación real de la búsqueda por patente | «Y compras los repuestos para tus trabajos en el mismo lugar.» |
+| 7 | Entra un cliente (personaje del reel de patente), pulgar arriba, confeti; repuestop.cl/taller/registro | «Registrar tu taller es gratis. Sé de los primeros de tu comuna.» |
+Cierre L2 con la línea «Registro gratis para talleres». El diagnóstico se muestra (pedido del equipo, 29-nov) pero sin decir «gratis» ni costos: se paga con Monedas.
 
 ### N3 · Talleres · «Frases que todo mecánico ha escuchado» (meme, 15 s)
 **Objetivo:** alcance entre mecánicos. **Red:** TikTok, Reels, Facebook (grupos de mecánicos).
