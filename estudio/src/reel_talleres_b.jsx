@@ -39,44 +39,38 @@ const Resalta = ({ x, y, w, h, t }) => (
   <div style={{ position: 'absolute', left: x - 6, top: y - 6, width: (w + 12) * clamp01(t), height: h + 12, border: `5px solid ${C.amarillo}`, borderRadius: 14, background: 'rgba(248,200,5,0.18)', opacity: t > 0 ? 1 : 0 }} />
 );
 
+
+// Captura real dentro del celular (todas las capturas móviles tienen la proporción de la pantalla)
+const Pantalla = ({ src, op = 1, y = 0 }) => (
+  <Img src={staticFile(src)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', opacity: op, transform: `translateY(${y}px)` }} />
+);
+const Ejemplo = ({ top, left }) => (
+  <div style={{ position: 'absolute', top, left, background: 'rgba(255,255,255,0.92)', color: C.gris, fontFamily: FUENTE, fontWeight: 700, fontSize: 24, padding: '6px 16px', borderRadius: 999 }}>Taller de ejemplo</div>
+);
+
 /* ---------------- Escena 3: la página real de registro de talleres ---------------- */
 export const EscenaRegistro = () => {
   const f = useCurrentFrame();
   const sube = spring({ frame: f, fps: FPS, config: { damping: 15, stiffness: 110 } });
-  const gratis = tw(f, 14, 26) * (1 - tw(f, 58, 64));
-  const comuna = tw(f, 60, 72);
-  const tarjeta = f >= 62 ? spring({ frame: f - 62, fps: FPS, config: { damping: 14, stiffness: 120 } }) : 0;
-  const sello = f >= 18 ? spring({ frame: f - 18, fps: FPS, config: { damping: 10, stiffness: 160 } }) : 0;
-  const ESP = ['Frenos', 'Suspensión', 'Motor', 'Electricidad', 'Mantención', 'Aire acond.'];
-  const elegidas = [0, 1, 3, 4];
+  const gratis = tw(f, 14, 26) * (1 - tw(f, 40, 46));
+  const cambio = tw(f, 46, 56);
+  const precios = tw(f, 66, 80);
+  const sello = f >= 18 ? spring({ frame: f - 18, fps: FPS, config: { damping: 10, stiffness: 160 } }) * (1 - tw(f, 50, 56)) : 0;
+  const sello2 = f >= 70 ? spring({ frame: f - 70, fps: FPS, config: { damping: 10, stiffness: 160 } }) : 0;
   return (
     <AbsoluteFill>
       <Fondo />
       <div style={{ position: 'absolute', inset: 0, transform: `translateY(${(1 - sube) * 1500}px)` }}>
-        <Telefono left={130} top={330} rot={-3}>
-          <Img src={staticFile('taller_registro.png')} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} />
+        <Telefono left={290} top={330} rot={-2}>
+          <Pantalla src="taller_registro.png" />
           <Resalta x={36} y={700} w={404} h={40} t={gratis} />
-          <Resalta x={36} y={462} w={404} h={50} t={comuna} />
+          <Pantalla src="talleres/perfil_servicios.jpg" op={cambio} />
+          {precios > 0 ? <Resalta x={268} y={92} w={150} h={548} t={precios} /> : null}
         </Telefono>
       </div>
-      {tarjeta > 0 ? (
-        <div style={{ position: 'absolute', left: 430, top: 800, width: 610, transform: `translateX(${(1 - tarjeta) * 700}px) rotate(2deg)`, background: '#fff', borderRadius: 34, padding: '26px 30px', boxShadow: '0 30px 70px rgba(0,0,0,0.4)', border: `5px solid ${C.azul}`, boxSizing: 'border-box' }}>
-          <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 34, color: C.azul }}>Tus especialidades</div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 16 }}>
-            {ESP.map((e, i) => {
-              const k = elegidas.indexOf(i);
-              const on = k >= 0 && f >= 72 + k * 7;
-              return <div key={e} style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 27, padding: '10px 18px', borderRadius: 999, background: on ? C.azul : '#EEF2F8', color: on ? '#fff' : C.gris, transform: `scale(${on && f < 72 + k * 7 + 5 ? 1.12 : 1})` }}>{on ? '✓ ' : ''}{e}</div>;
-            })}
-          </div>
-          <div style={{ display: 'flex', gap: 14, alignItems: 'center', marginTop: 18, opacity: tw(f, 100, 110) }}>
-            <div style={{ fontSize: 34 }}>🕘</div>
-            <div style={{ fontFamily: FUENTE, fontWeight: 700, fontSize: 27, color: C.marino }}>Horario: lunes a sábado, 9:00 a 18:00</div>
-          </div>
-        </div>
-      ) : null}
       {sello > 0 ? <Sello e={sello} texto="✓ Registro gratis" top={200} rot={-2} /> : null}
-      <Subtitulo palabras={[['Registras', 0], ['tu', 0], ['taller', 0], ['gratis', 1], ['y', 0], ['eliges', 0], ['tus', 0], ['especialidades,', 1], ['servicios', 1], ['y', 0], ['horario', 1]]} desde={6} />
+      {sello2 > 0 ? <Sello e={sello2} texto="Tus servicios con precio" top={200} color={C.azul} rot={-2} /> : null}
+      <Subtitulo palabras={[['Registras', 0], ['tu', 0], ['taller', 0], ['gratis', 1], ['y', 0], ['publicas', 0], ['tus', 0], ['servicios', 1], ['con', 0], ['sus', 0], ['precios', 1]]} desde={6} />
     </AbsoluteFill>
   );
 };
@@ -85,37 +79,40 @@ export const EscenaRegistro = () => {
 const REDES = [['WhatsApp', '#25D366', '💬'], ['Instagram', '#D6297B', '📷'], ['Facebook', '#1877F2', '👍']];
 export const EscenaPerfil = () => {
   const f = useCurrentFrame();
-  const sube = spring({ frame: f, fps: FPS, config: { damping: 15, stiffness: 110 } });
-  const pulsa = f >= 44 && f < 52 ? 0.93 : 1;
-  const sello = f >= 86 ? spring({ frame: f - 86, fps: FPS, config: { damping: 10, stiffness: 160 } }) : 0;
-  const chip = (t) => <div key={t} style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 26, padding: '8px 16px', borderRadius: 999, background: '#E8F0FF', color: C.azul }}>{t}</div>;
+  const tarjeta = spring({ frame: f, fps: FPS, config: { damping: 13, stiffness: 140 } }) * (1 - tw(f, 34, 42));
+  const sube = f >= 34 ? spring({ frame: f - 34, fps: FPS, config: { damping: 15, stiffness: 110 } }) : 0;
+  const anillo = f >= 58 && f < 78 ? (f - 58) / 20 : 0;
+  const sello = f >= 6 ? spring({ frame: f - 6, fps: FPS, config: { damping: 10, stiffness: 160 } }) * (1 - tw(f, 36, 42)) : 0;
+  const sello2 = f >= 90 ? spring({ frame: f - 90, fps: FPS, config: { damping: 10, stiffness: 160 } }) : 0;
   return (
     <AbsoluteFill>
       <Fondo />
-      <div style={{ position: 'absolute', left: 130, top: 300, width: 820, transform: `translateY(${(1 - sube) * 1500}px)`, background: '#fff', borderRadius: 40, overflow: 'hidden', boxShadow: '0 40px 90px rgba(0,0,0,0.45)' }}>
-        <div style={{ height: 150, background: `linear-gradient(120deg, ${C.azul}, ${C.marino})` }} />
-        <div style={{ padding: '0 40px 36px' }}>
-          <div style={{ width: 150, height: 150, borderRadius: 999, background: C.amarillo, border: '8px solid #fff', marginTop: -80, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 72 }}>🔧</div>
-          <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 52, color: C.marino, marginTop: 10 }}>Tu Taller</div>
-          <div style={{ fontFamily: FUENTE, fontWeight: 600, fontSize: 30, color: C.gris }}>📍 Tu comuna · Lun a Sáb 9:00 a 18:00</div>
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 18 }}>{['Frenos', 'Suspensión', 'Electricidad', 'Mantención'].map(chip)}</div>
-          <div style={{ display: 'flex', gap: 16, marginTop: 28 }}>
-            <div style={{ flex: 1, textAlign: 'center', background: C.azul, color: '#fff', fontFamily: FUENTE, fontWeight: 800, fontSize: 32, padding: '20px 0', borderRadius: 20 }}>📅 Agendar hora</div>
-            <div style={{ flex: 1, textAlign: 'center', border: `4px solid ${C.azul}`, color: C.azul, fontFamily: FUENTE, fontWeight: 800, fontSize: 30, padding: '16px 0', borderRadius: 20, transform: `scale(${pulsa})`, background: f >= 44 ? '#E8F0FF' : '#fff' }}>↗ Compartir perfil</div>
-          </div>
+      {tarjeta > 0.01 ? (
+        <div style={{ position: 'absolute', left: 120, top: 640, width: 840, transform: `scale(${tarjeta})`, borderRadius: 30, overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,0.45)', border: `6px solid ${C.amarillo}` }}>
+          <Img src={staticFile('talleres/dir_card.png')} style={{ width: '100%', display: 'block' }} />
         </div>
-      </div>
+      ) : null}
+      {sello > 0 ? <Sello e={sello} texto="Te encuentran en el buscador" top={430} color={C.azul} rot={-2} /> : null}
+      {f >= 34 ? (
+        <div style={{ position: 'absolute', inset: 0, transform: `translateY(${(1 - sube) * 1500}px)` }}>
+          <Telefono left={110} top={330} rot={-2}>
+            <Pantalla src="talleres/perfil_top.jpg" />
+            {anillo > 0 ? <div style={{ position: 'absolute', left: 384 - 40 * (1 + anillo), top: 108 - 40 * (1 + anillo), width: 80 * (1 + anillo), height: 80 * (1 + anillo), borderRadius: 999, border: `6px solid ${C.amarillo}`, opacity: 1 - anillo }} /> : null}
+          </Telefono>
+          <Ejemplo top={1372} left={250} />
+        </div>
+      ) : null}
       {REDES.map(([nombre, color, icono], i) => {
-        const e = f >= 52 + i * 6 ? spring({ frame: f - 52 - i * 6, fps: FPS, config: { damping: 11, stiffness: 170 } }) : 0;
+        const e = f >= 66 + i * 6 ? spring({ frame: f - 66 - i * 6, fps: FPS, config: { damping: 11, stiffness: 170 } }) : 0;
         if (e <= 0) return null;
         return (
-          <div key={nombre} style={{ position: 'absolute', left: 150 + i * 270, top: 1150, width: 240, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translateY(${(1 - e) * 120}px) scale(${e})` }}>
-            <div style={{ width: 120, height: 120, borderRadius: 34, background: color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 60, boxShadow: '0 14px 30px rgba(0,0,0,0.35)' }}>{icono}</div>
+          <div key={nombre} style={{ position: 'absolute', left: 690, top: 560 + i * 230, width: 260, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translateX(${(1 - e) * 200}px) scale(${e})` }}>
+            <div style={{ width: 130, height: 130, borderRadius: 36, background: color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 64, boxShadow: '0 14px 30px rgba(0,0,0,0.35)' }}>{icono}</div>
             <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 30, color: '#fff', marginTop: 10 }}>{nombre}</div>
           </div>
         );
       })}
-      {sello > 0 ? <Sello e={sello} texto="Tu vitrina en internet" top={190} color={C.azul} rot={-2} /> : null}
+      {sello2 > 0 ? <Sello e={sello2} texto="Tu vitrina en internet" top={190} color={C.azul} rot={-2} /> : null}
       <Subtitulo palabras={[['Tienes', 0], ['tu', 0], ['propio', 0], ['perfil', 1], ['para', 0], ['compartir', 1], ['en', 0], ['WhatsApp', 0], ['y', 0], ['redes,', 0], ['como', 0], ['tu', 0], ['vitrina', 1]]} desde={4} />
     </AbsoluteFill>
   );
@@ -125,63 +122,27 @@ export const EscenaPerfil = () => {
 const DIAG = 'Revisa pastillas y discos de freno. Te puedo atender esta semana.';
 export const EscenaFalla = () => {
   const f = useCurrentFrame();
-  const vibra = f > 2 && f < 20 ? Math.sin(f * 2.2) * 4 : 0;
-  const sobreTel = { c: [-200, -196], m: [-50, -14], mano: 'plana' };
-  const telArriba = { c: [-196, -214], m: [-50, -44], mano: 'plana' };
-  // lee la falla, piensa, y escribe la respuesta tocando el celular (tres toques) y la envía
-  let brazoDer = interpBrazo(POSE.plana, sobreTel, tw(f, 30, 42));
-  [46, 58, 70, 88].forEach((g0) => { if (f >= g0 && f < g0 + 10) brazoDer = interpBrazo(sobreTel, telArriba, Math.sin(((f - g0) / 10) * Math.PI)); });
-  if (f >= 104) brazoDer = interpBrazo(sobreTel, POSE.plana, tw(f, 104, 116));
-  const mira = f < 6 ? [0, 0] : f < 30 ? [0.15, -0.9] : f < 96 ? [-0.2, 0.9] : [0, 0];
-  const cabeza = f < 30 ? lerp(0, 3, tw(f, 6, 14)) : f < 96 ? lerp(3, -3, tw(f, 30, 40)) : lerp(-3, 0, tw(f, 96, 106));
-  const animo = f < 26 ? 0.45 : f < 92 ? 0.6 : lerp(0.6, 1, tw(f, 92, 102));
-  const parp = [22, 80].some((b) => f >= b && f < b + 5) ? 1 : 0;
-  const p = { animo, habla: 0, mirada: mira, cabeza, brazoDer, brazoIzq: POSE.descansa, parpadeo: parp };
-  const tarjeta = f >= 4 ? spring({ frame: f - 4, fps: FPS, config: { damping: 12, stiffness: 150 } }) : 0;
-  const resp = f >= 40 ? spring({ frame: f - 40, fps: FPS, config: { damping: 13, stiffness: 140 } }) : 0;
-  const letras = Math.round(DIAG.length * clamp01((f - 46) / 38));
-  const enviado = f >= 92;
-  const pulsa = f >= 88 && f < 96 ? 0.92 : 1;
-  const tarjetaBase = { width: 840, background: '#fff', borderRadius: 30, padding: '20px 28px', boxShadow: '0 20px 50px rgba(0,0,0,0.28)', boxSizing: 'border-box' };
+  const sube = spring({ frame: f, fps: FPS, config: { damping: 15, stiffness: 110 } });
+  const desc = tw(f, 16, 30);
+  const diag = f >= 54 ? spring({ frame: f - 54, fps: FPS, config: { damping: 14, stiffness: 120 } }) : 0;
+  const sello = f >= 6 ? spring({ frame: f - 6, fps: FPS, config: { damping: 10, stiffness: 160 } }) * (1 - tw(f, 62, 68)) : 0;
+  const sello2 = f >= 72 ? spring({ frame: f - 72, fps: FPS, config: { damping: 10, stiffness: 160 } }) : 0;
   return (
     <AbsoluteFill>
-      <Taller frame={f + 200} />
-      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
-        <g transform={`translate(540,${CINTURA_Y}) scale(${ESCALA})`}><Mecanico frame={f + 200} p={p} /></g>
-        <Banco>
-          <Tornillo x={760} y={MESON_Y + 14} />
-          <LlaveMesa x={330} y={MESON_Y + 40} />
-          <g transform={`translate(${vibra},0)`}><CelularMesa x={TEL_X} y={MESON_Y + 32} /></g>
-          {f > 2 && f < 20 ? (
-            <g stroke={C.amarillo} strokeWidth={6} strokeLinecap="round" fill="none" opacity={0.5 + 0.5 * Math.sin(f / 2)}>
-              <path d={`M${TEL_X - 78} ${MESON_Y + 12} q-14 -14 0 -30`} /><path d={`M${TEL_X + 78} ${MESON_Y + 12} q14 -14 0 -30`} />
-            </g>
-          ) : null}
-        </Banco>
-        <g transform={`translate(540,${CINTURA_Y}) scale(${ESCALA})`}><BrazosMecanico frame={f + 200} p={p} /></g>
-      </svg>
-      {tarjeta > 0 ? (
-        <div style={{ position: 'absolute', top: 150, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${tarjeta})`, opacity: clamp01(tarjeta * 1.4) }}>
-          <div style={{ ...tarjetaBase, display: 'flex', gap: 22, alignItems: 'center' }}>
-            <div style={{ width: 84, height: 84, borderRadius: 22, background: '#E5483A', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 46 }}>🚗</div>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 24, color: '#E5483A', letterSpacing: 1 }}>FALLA PUBLICADA EN TU COMUNA</div>
-              <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 38, color: C.marino }}>«Me suena un chirrido al frenar»</div>
-            </div>
-          </div>
+      <Fondo />
+      <div style={{ position: 'absolute', inset: 0, transform: `translateY(${(1 - sube) * 1500}px)` }}>
+        <Telefono left={130} top={330} rot={-3}>
+          <Pantalla src="talleres/falla.jpg" />
+          <Resalta x={16} y={556} w={444} h={122} t={desc} />
+        </Telefono>
+      </div>
+      {diag > 0 ? (
+        <div style={{ position: 'absolute', left: 300, top: 1010, width: 740, transform: `translateX(${(1 - diag) * 900}px) rotate(2deg)`, borderRadius: 26, overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,0.5)', border: '5px solid #fff' }}>
+          <Img src={staticFile('talleres/diag_card.png')} style={{ width: '100%', display: 'block' }} />
         </div>
       ) : null}
-      {resp > 0 ? (
-        <div style={{ position: 'absolute', top: 318, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `translateY(${(1 - resp) * -40}px)`, opacity: clamp01(resp * 1.4) }}>
-          <div style={{ ...tarjetaBase, border: `5px solid ${C.azul}`, display: 'flex', gap: 18, alignItems: 'center' }}>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 24, color: C.azul, letterSpacing: 1 }}>TU DIAGNÓSTICO</div>
-              <div style={{ fontFamily: FUENTE, fontWeight: 700, fontSize: 28, color: C.marino, minHeight: 72 }}>{DIAG.slice(0, Math.max(0, letras))}</div>
-            </div>
-            <div style={{ transform: `scale(${pulsa})`, background: enviado ? '#1FA463' : C.azul, color: '#fff', fontFamily: FUENTE, fontWeight: 800, fontSize: 28, padding: '14px 20px', borderRadius: 16 }}>{enviado ? '✓ Enviado' : 'Enviar'}</div>
-          </div>
-        </div>
-      ) : null}
+      {sello > 0 ? <Sello e={sello} texto="🚗 Un conductor publicó su falla" top={190} color="#E5483A" rot={-2} /> : null}
+      {sello2 > 0 ? <Sello e={sello2} texto="✓ Tú le das el diagnóstico" top={190} rot={-2} /> : null}
       <Subtitulo palabras={[['Ves', 0], ['las', 0], ['fallas', 1], ['que', 0], ['publican', 0], ['los', 0], ['conductores,', 0], ['das', 0], ['tu', 0], ['diagnóstico', 1], ['y', 0], ['ganas', 0], ['clientes', 1]]} desde={4} />
     </AbsoluteFill>
   );
@@ -269,40 +230,49 @@ export const EscenaCompra = () => {
 /* ---------------- Escena 8: promoción de 1 mes gratis (términos legales de repuestop.cl, letras D y H) ---------------- */
 export const EscenaPromo = () => {
   const f = useCurrentFrame();
-  const sube = spring({ frame: f, fps: FPS, config: { damping: 13, stiffness: 120 } });
+  const baja = spring({ frame: f, fps: FPS, config: { damping: 13, stiffness: 120 } });
+  const qr = f >= 10 ? spring({ frame: f - 10, fps: FPS, config: { damping: 14, stiffness: 120 } }) : 0;
+  const filas = f >= 24 ? spring({ frame: f - 24, fps: FPS, config: { damping: 14, stiffness: 120 } }) : 0;
   const regalo = 1 + Math.sin(f / 4) * 0.06;
-  const n25 = Math.round(25 * tw(f, 34, 78));
-  const n10 = Math.round(10 * tw(f, 88, 118));
+  const n25 = Math.round(25 * tw(f, 36, 84));
+  const n10 = Math.round(10 * tw(f, 92, 124));
   const fila = (icono, texto, n, total, listo) => (
-    <div style={{ background: '#F3F6FB', borderRadius: 24, padding: '20px 24px', marginTop: 18 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-        <div style={{ fontSize: 46 }}>{icono}</div>
-        <div style={{ flex: 1, fontFamily: FUENTE, fontWeight: 800, fontSize: 34, color: C.marino }}>{texto}</div>
-        <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 36, color: listo ? '#1FA463' : C.azul }}>{listo ? '✓' : `${n}/${total}`}</div>
+    <div style={{ background: '#fff', borderRadius: 24, padding: '16px 22px', boxShadow: '0 12px 30px rgba(0,0,0,0.25)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+        <div style={{ fontSize: 40 }}>{icono}</div>
+        <div style={{ flex: 1, fontFamily: FUENTE, fontWeight: 800, fontSize: 32, color: C.marino }}>{texto}</div>
+        <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 34, color: listo ? '#1FA463' : C.azul }}>{listo ? '✓' : `${n}/${total}`}</div>
       </div>
-      <div style={{ height: 16, borderRadius: 8, background: '#DCE3EE', marginTop: 14, overflow: 'hidden' }}>
-        <div style={{ height: '100%', width: `${(n / total) * 100}%`, background: listo ? '#1FA463' : C.azul, borderRadius: 8 }} />
+      <div style={{ height: 14, borderRadius: 7, background: '#DCE3EE', marginTop: 12, overflow: 'hidden' }}>
+        <div style={{ height: '100%', width: `${(n / total) * 100}%`, background: listo ? '#1FA463' : C.azul }} />
       </div>
     </div>
   );
   return (
     <AbsoluteFill>
       <Fondo />
-      <div style={{ position: 'absolute', left: 110, top: 260, width: 860, transform: `translateY(${(1 - sube) * 1500}px)`, background: '#fff', borderRadius: 44, padding: '36px 40px', boxSizing: 'border-box', boxShadow: '0 40px 90px rgba(0,0,0,0.45)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
-          <div style={{ fontSize: 110, transform: `scale(${regalo}) rotate(${Math.sin(f / 5) * 6}deg)` }}>🎁</div>
-          <div>
-            <div style={{ display: 'inline-block', background: C.amarillo, color: C.marino, fontFamily: FUENTE, fontWeight: 800, fontSize: 64, padding: '6px 26px', borderRadius: 18 }}>1 MES GRATIS</div>
-            <div style={{ fontFamily: FUENTE, fontWeight: 700, fontSize: 32, color: C.gris, marginTop: 8 }}>del servicio para tu taller</div>
-          </div>
+      <div style={{ position: 'absolute', left: 110, top: 190, width: 860, transform: `translateY(${(1 - baja) * -500}px)`, background: C.amarillo, borderRadius: 34, padding: '20px 30px', display: 'flex', alignItems: 'center', gap: 22, boxSizing: 'border-box', boxShadow: '0 20px 50px rgba(0,0,0,0.35)' }}>
+        <div style={{ fontSize: 96, transform: `scale(${regalo}) rotate(${Math.sin(f / 5) * 6}deg)` }}>🎁</div>
+        <div>
+          <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 64, color: C.marino, lineHeight: 1 }}>1 MES GRATIS</div>
+          <div style={{ fontFamily: FUENTE, fontWeight: 700, fontSize: 32, color: C.marino, marginTop: 6 }}>de agendamiento para tu taller</div>
         </div>
-        {fila('👥', 'Invita 25 clientes con tu link', n25, 25, f >= 80)}
-        <div style={{ textAlign: 'center', fontFamily: FUENTE, fontWeight: 800, fontSize: 34, color: C.gris, marginTop: 14 }}>o</div>
-        {fila('📦', 'Haz 10 encargos de repuestos', n10, 10, f >= 120)}
-        <div style={{ fontFamily: FUENTE, fontWeight: 600, fontSize: 22, color: '#7A869A', marginTop: 20, textAlign: 'center' }}>Clientes registrados con correo verificado. Condiciones en repuestop.cl</div>
       </div>
-      {f >= 122 ? <Confeti frame={f - 122} /> : null}
-      <Subtitulo palabras={[['Y', 0], ['si', 0], ['invitas', 0], ['a', 0], ['25', 1], ['clientes', 0], ['con', 0], ['tu', 0], ['link,', 0], ['o', 0], ['haces', 0], ['10', 1], ['encargos,', 0], ['ganas', 0], ['un', 0], ['mes', 1], ['gratis', 1]]} desde={4} />
+      {qr > 0 ? (
+        <div style={{ position: 'absolute', left: 250, top: 430, width: 580, transform: `scale(${qr}) rotate(-2deg)`, background: '#fff', borderRadius: 30, padding: 10, boxShadow: '0 30px 80px rgba(0,0,0,0.45)' }}>
+          <Img src={staticFile('talleres/invitar_qr_blur.png')} style={{ width: '100%', display: 'block', borderRadius: 22 }} />
+        </div>
+      ) : null}
+      {filas > 0 ? (
+        <div style={{ position: 'absolute', left: 110, top: 930, width: 860, opacity: clamp01(filas * 1.4), transform: `translateY(${(1 - filas) * 60}px)` }}>
+          {fila('👥', 'Invita 25 clientes con tu código', n25, 25, f >= 86)}
+          <div style={{ display: 'flex', justifyContent: 'center', margin: '12px 0' }}><div style={{ background: C.marino, color: '#fff', fontFamily: FUENTE, fontWeight: 800, fontSize: 34, padding: '4px 26px', borderRadius: 999 }}>o</div></div>
+          {fila('📦', 'Haz 10 encargos de repuestos', n10, 10, f >= 126)}
+          <div style={{ fontFamily: FUENTE, fontWeight: 600, fontSize: 22, color: '#E3E8F0', marginTop: 14, textAlign: 'center' }}>Clientes registrados con correo verificado. Condiciones en repuestop.cl</div>
+        </div>
+      ) : null}
+      {f >= 128 ? <Confeti frame={f - 128} /> : null}
+      <Subtitulo palabras={[['Y', 0], ['si', 0], ['invitas', 0], ['a', 0], ['25', 1], ['clientes', 0], ['o', 0], ['haces', 0], ['10', 1], ['encargos,', 0], ['ganas', 0], ['un', 0], ['mes', 1], ['de', 0], ['agendamiento', 0], ['gratis', 1]]} desde={4} />
     </AbsoluteFill>
   );
 };

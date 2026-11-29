@@ -83,16 +83,16 @@ Mismo estilo y voz que N2-A (Cristian Cornejo). Personaje nuevo: mecánico con m
 En producción `/talleres` muestra 0 talleres publicados: por eso el cierre invita a ser «de los primeros de tu comuna».
 | # | Escena | Voz |
 |---|---|---|
-| 1 | Gancho v2: parte en primer plano, golpecitos con la llave desde el cuadro 0 y mirada a cámara; la cámara se abre y muestra la pizarra «AGENDA» con LUN a VIE en blanco (brilla cuando la mira); mira el portón; nube gris. Cartel «Mecánico: ¿agenda vacía?» | «Mecánico, ¿tus clientes llegan solo por recomendación?» |
+| 1 | Gancho v3 (29-nov): primer plano, golpecitos con la llave, mirada a cámara, se abre a la pizarra AGENDA vacía. Cartel «Mecánico: ¿te encuentran?» | «Mecánico, si alguien de tu comuna busca taller hoy, ¿te encuentra a ti?» |
 | 2 | Deja la llave, ampolleta y logo | «Te presento Repuestop, donde los conductores buscan taller en su comuna.» |
-| 3 | Celular con la captura real de registro + tarjeta «Tus especialidades» (se marcan Frenos, Suspensión, Electricidad, Mantención) y horario | «Registras tu taller gratis y eliges tus especialidades, servicios y horario.» |
-| 4 | Tarjeta dibujada «Tu Taller» (comuna, horario, especialidades, Agendar hora, Compartir perfil); al compartir salen WhatsApp, Instagram y Facebook; sello «Tu vitrina en internet» | «Tienes tu propio perfil para compartir en WhatsApp y redes, como tu vitrina.» |
-| 5 | Taller: «Falla publicada en tu comuna: Me suena un chirrido al frenar»; escribe su diagnóstico y lo envía | «Ves las fallas que publican los conductores, das tu diagnóstico y ganas clientes.» |
+| 3 | Celular: registro real (se marca «gratis») y pasa a la lista real de servicios con precio del taller de ejemplo | «Registras tu taller gratis y publicas tus servicios con sus precios.» |
+| 4 | Tarjeta real del buscador de talleres («Te encuentran en el buscador») → celular con el perfil real (se marca el botón compartir) → WhatsApp, Instagram, Facebook; etiqueta «Taller de ejemplo» | «Tienes tu propio perfil para compartir en WhatsApp y redes, como tu vitrina.» |
+| 5 | Celular: falla real (Hyundai Accent, ruido al frenar) + bloque real «1 taller ya diagnosticó esta falla» | «Ves las fallas que publican los conductores, das tu diagnóstico y ganas clientes.» |
 | 6 | Llega «Nueva hora · Martes 10:00 · Frenos», la confirma y la pizarra AGENDA se llena | «Tus clientes de siempre también te agendan por Repuestop, y tú solo confirmas.» |
 | 7 | Celular: grabación real de la búsqueda por patente | «Y compras los repuestos para tus trabajos en el mismo lugar.» |
-| 8 | Tarjeta «1 MES GRATIS del servicio para tu taller»: barra 25 clientes con tu link, «o», barra 10 encargos; letra chica «Clientes registrados con correo verificado. Condiciones en repuestop.cl» | «Y si invitas a 25 clientes con tu link, o haces 10 encargos, ganas un mes gratis.» |
+| 8 | Franja «1 MES GRATIS de agendamiento para tu taller» + captura real de Invitar compradores (QR y código desenfocados, son de prueba) + barras 25 clientes «o» 10 encargos | «Y si invitas a 25 clientes o haces 10 encargos, ganas un mes de agendamiento gratis.» |
 | 9 | Entra un cliente, pulgar arriba, confeti; repuestop.cl/taller/registro | «Registrar tu taller es gratis. Sé de los primeros de tu comuna.» |
-Promo verificada el 29-nov en los términos legales de repuestop.cl (Repuestop_Market/src/data/legalTexts.js, letras D y H): un período gratis por cada 10 necesidades de compra registradas y no canceladas, o por cada 25 compradores con el código del taller y correo verificado. Perfil compartible («Compartir mi perfil») y especialidades verificados en el código.
+Capturas de dev (taller de ejemplo «Mecánica Tres Bujías», configurado el 29-nov como mecánica general con 6 servicios) en capturas-tmp/2026-11-29-talleres. La página Invitar compradores dice «Por cada 25 compradores que se registren con tu código, ganas 30 días de agendamiento gratis». Promo verificada el 29-nov en los términos legales de repuestop.cl (Repuestop_Market/src/data/legalTexts.js, letras D y H): un período gratis por cada 10 necesidades de compra registradas y no canceladas, o por cada 25 compradores con el código del taller y correo verificado. Perfil compartible («Compartir mi perfil») y especialidades verificados en el código.
 Cierre L2 con la línea «Registro gratis para talleres». El diagnóstico se muestra (pedido del equipo, 29-nov) pero sin decir «gratis» ni costos: se paga con Monedas.
 
 ### N3 · Talleres · «Frases que todo mecánico ha escuchado» (meme, 15 s)

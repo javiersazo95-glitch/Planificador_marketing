@@ -262,7 +262,7 @@ export const EscenaTaller = () => {
       </svg>
       </AbsoluteFill>
       <div style={{ position: 'absolute', top: 250, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `translateY(${(1 - clamp01(pill)) * -80}px)`, opacity: clamp01(pill) }}>
-        <div style={{ background: C.amarillo, color: C.marino, fontFamily: FUENTE, fontWeight: 800, fontSize: 64, padding: '18px 40px', borderRadius: 999, boxShadow: '0 8px 0 rgba(0,0,0,0.15)' }}>Mecánico: ¿agenda vacía?</div>
+        <div style={{ background: C.amarillo, color: C.marino, fontFamily: FUENTE, fontWeight: 800, fontSize: 64, padding: '18px 40px', borderRadius: 999, boxShadow: '0 8px 0 rgba(0,0,0,0.15)' }}>Mecánico: ¿te encuentran?</div>
       </div>
       {f >= S(T_TALLER.logo) ? (
         <div style={{ position: 'absolute', top: 245, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${logo})` }}>
@@ -273,7 +273,7 @@ export const EscenaTaller = () => {
         </div>
       ) : null}
       {f < idea ? (
-        <Subtitulo palabras={[['Mecánico,', 1], ['¿tus', 0], ['clientes', 0], ['llegan', 0], ['solo', 1], ['por', 1], ['recomendación?', 1]]} desde={6} />
+        <Subtitulo palabras={[['Mecánico,', 1], ['si', 0], ['alguien', 0], ['de', 0], ['tu', 0], ['comuna', 1], ['busca', 0], ['taller', 1], ['hoy,', 0], ['¿te', 0], ['encuentra', 1], ['a', 1], ['ti?', 1]]} desde={6} />
       ) : (
         <Subtitulo palabras={[['Te', 0], ['presento', 0], ['Repuestop:', 1], ['los', 0], ['conductores', 0], ['buscan', 0], ['taller', 1], ['en', 0], ['su', 0], ['comuna', 1]]} desde={idea + 4} />
       )}
