@@ -77,6 +77,20 @@ Voz Fer, una frase por archivo. No necesita personas a cámara.
 Las grabaciones de `capturas-tmp/panel*` son de computador (16:9) y no calzan en el celular.
 **Línea del cierre:** «1 mes gratis para tiendas nuevas» solo si el equipo confirma el Fundador.
 
+
+### N4-A · Talleres · versión animada «¿Los clientes llegan solo por recomendación?» (29-nov, en producción)
+Mismo estilo y voz que N2-A (Cristian Cornejo). Personaje nuevo: mecánico con mameluco azul de marca detrás del banco.
+En producción `/talleres` muestra 0 talleres publicados: por eso el cierre invita a ser «de los primeros de tu comuna».
+| # | Escena | Voz |
+|---|---|---|
+| 1 | Taller vacío: mira el portón, mira el reloj, golpecitos con la llave; nube gris. Cartel «¿Tienes taller?» | «¿Tienes un taller y los clientes llegan solo por recomendación?» |
+| 2 | Deja la llave, ampolleta y logo | «Te presento Repuestop, donde los conductores buscan taller en su comuna.» |
+| 3 | Celular: página real de registro (repuestop.cl/taller/registro) | «Registras tu taller gratis y muestras tus servicios, tus precios y tu horario.» |
+| 4 | Celular: agenda del taller (dev, taller de prueba) con la cita por confirmar | «El conductor agenda desde tu perfil, y tú confirmas la hora.» |
+| 5 | Celular: búsqueda de repuestos por patente | «Y compras los repuestos para tus trabajos en el mismo lugar.» |
+| 6 | De vuelta al taller: entra un cliente (el personaje del reel de patente), el mecánico levanta el pulgar; repuestop.cl/taller/registro | «Registrar tu taller es gratis. Sé de los primeros de tu comuna.» |
+Cierre L2 con la línea «Registro gratis para talleres». Sin hablar de Diagnóstico ni costos (pendiente de confirmar).
+
 ### N3 · Talleres · «Frases que todo mecánico ha escuchado» (meme, 15 s)
 **Objetivo:** alcance entre mecánicos. **Red:** TikTok, Reels, Facebook (grupos de mecánicos).
 | Tiempo | Visual | Texto en pantalla | Audio |
