@@ -78,7 +78,7 @@ Las grabaciones de `capturas-tmp/panel*` son de computador (16:9) y no calzan en
 **Línea del cierre:** «1 mes gratis para tiendas nuevas» solo si el equipo confirma el Fundador.
 
 
-### N4-A · Talleres · versión animada «¿Cuántos pasan de largo?» (29-nov, v2 lista, sin publicar)
+### N4-A · Talleres · versión animada «¿Cuántos pasan de largo?» (29-nov, v2 aprobada, sin publicar)
 Mismo estilo y voz que N2-A (Cristian Cornejo). Personaje nuevo: mecánico con mameluco azul de marca detrás del banco.
 En producción `/talleres` muestra 0 talleres publicados: por eso el cierre invita a ser «de los primeros de tu comuna».
 | # | Escena | Voz |
