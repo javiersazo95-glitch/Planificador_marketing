@@ -85,7 +85,7 @@ En producción `/talleres` muestra 0 talleres publicados: por eso el cierre invi
 |---|---|---|
 | 1 | Gancho v2: parte en primer plano, golpecitos con la llave desde el cuadro 0 y mirada a cámara; la cámara se abre y muestra la pizarra «AGENDA» con LUN a VIE en blanco (brilla cuando la mira); mira el portón; nube gris. Cartel «Mecánico: ¿agenda vacía?» | «Mecánico, ¿tus clientes llegan solo por recomendación?» |
 | 2 | Deja la llave, ampolleta y logo | «Te presento Repuestop, donde los conductores buscan taller en su comuna.» |
-| 3 | Celular: página real de registro (repuestop.cl/taller/registro) | «Registras tu taller gratis y muestras tus servicios, tus precios y tu horario.» |
+| 3 | Celular: página real de registro (repuestop.cl/taller/registro) | «Registras tu taller gratis y muestras tus servicios y tu horario.» |
 | 4 | Celular: agenda del taller (dev, taller de prueba) con la cita por confirmar | «El conductor agenda desde tu perfil, y tú confirmas la hora.» |
 | 5 | Celular: búsqueda de repuestos por patente | «Y compras los repuestos para tus trabajos en el mismo lugar.» |
 | 6 | De vuelta al taller: entra un cliente (el personaje del reel de patente), el mecánico levanta el pulgar; repuestop.cl/taller/registro | «Registrar tu taller es gratis. Sé de los primeros de tu comuna.» |

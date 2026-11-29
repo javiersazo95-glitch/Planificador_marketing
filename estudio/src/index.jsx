@@ -7,6 +7,7 @@ import { ReelPatente, REEL_PATENTE_FRAMES } from './reel_patente.jsx';
 import { LaminaPersonajes } from './lamina_personajes.jsx';
 import { ReelR1, R1_FRAMES } from './reel_r1.jsx';
 import { ReelManual, MANUAL_FRAMES } from './reel_manual.jsx';
+import { ReelTalleres, REEL_TALLERES_FRAMES } from './reel_talleres_b.jsx';
 import { ReelPatenteProd, PATENTE_PROD_FRAMES } from './reel_patente_prod.jsx';
 import { EscenaNico, NICO_FRAMES } from './escena_nico.jsx';
 import { EscenaMeson, ESCENA_MESON_FRAMES } from './reel_tiendas.jsx';
@@ -82,6 +83,7 @@ const Raiz = () => (
     <Composition id="ReelR1" component={ReelR1} width={1080} height={1920} fps={FPS} durationInFrames={R1_FRAMES} />
     <Composition id="TiendasMeson" component={EscenaMeson} width={1080} height={1920} fps={FPS} durationInFrames={ESCENA_MESON_FRAMES} />
     <Composition id="ReelTiendas" component={ReelTiendas} width={1080} height={1920} fps={FPS} durationInFrames={REEL_TIENDAS_FRAMES} />
+    <Composition id="ReelTalleres" component={ReelTalleres} width={1080} height={1920} fps={FPS} durationInFrames={REEL_TALLERES_FRAMES} />
     <Composition id="TallerEscena" component={EscenaTaller} width={1080} height={1920} fps={FPS} durationInFrames={ESCENA_TALLER_FRAMES} />
     <Composition id="EscenaNico" component={EscenaNico} width={1080} height={1920} fps={FPS} durationInFrames={NICO_FRAMES} />
     <Composition id="ReelManual" component={ReelManual} width={1080} height={1920} fps={FPS} durationInFrames={MANUAL_FRAMES} />

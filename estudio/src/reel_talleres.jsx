@@ -38,8 +38,9 @@ const Reloj = ({ frame }) => {
 };
 // Pizarra de la agenda semanal colgada en el tablero: todos los días en blanco (el dolor del gancho)
 const DIAS = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE'];
-const Pizarra = ({ frame }) => {
-  const brillo = clamp01(tw(frame, 22, 30)) * (1 - clamp01(tw(frame, 58, 66)));
+// citas = { MAR: ['10:00 Frenos', t] } con t de 0 a 1 (se escribe de izquierda a derecha); brillo opcional desde afuera
+const Pizarra = ({ frame, citas = {}, brilloExt }) => {
+  const brillo = brilloExt !== undefined ? brilloExt : clamp01(tw(frame, 22, 30)) * (1 - clamp01(tw(frame, 58, 66)));
   const pulso = 0.6 + 0.4 * Math.sin(frame / 3);
   return (
     <g transform="translate(84,380)">
@@ -52,12 +53,18 @@ const Pizarra = ({ frame }) => {
         <g key={d} transform={`translate(0,${126 + i * 62})`}>
           <text x={30} y={10} fontFamily={FUENTE} fontWeight={800} fontSize={30} fill={C.marino}>{d}</text>
           <rect x={112} y={4} width={150} height={4} rx={2} fill="#C7CFDB" />
+          {citas[d] ? (
+            <g>
+              <clipPath id={`cita-${d}`}><rect x={104} y={-30} width={170 * clamp01(citas[d][1])} height={44} /></clipPath>
+              <text x={112} y={0} clipPath={`url(#cita-${d})`} fontFamily={FUENTE} fontWeight={800} fontSize={25} fill={C.azul}>{citas[d][0]}</text>
+            </g>
+          ) : null}
         </g>
       ))}
     </g>
   );
 };
-export const Taller = ({ frame = 0, desenfoque = 0 }) => (
+export const Taller = ({ frame = 0, desenfoque = 0, citas, brillo }) => (
   <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, filter: desenfoque ? `blur(${desenfoque}px)` : undefined }}>
     <rect width={1080} height={1920} fill="#E3E8F0" />
     <rect y={900} width={1080} height={1020} fill="#CBD3DF" />
@@ -72,7 +79,7 @@ export const Taller = ({ frame = 0, desenfoque = 0 }) => (
     {Array.from({ length: 14 }).map((_, i) => Array.from({ length: 10 }).map((__, j) => (
       <circle key={`${i}-${j}`} cx={90 + i * 42} cy={330 + j * 44} r={4} fill="#A9844C" />
     )))}
-    <Pizarra frame={frame} />
+    <Pizarra frame={frame} citas={citas} brilloExt={brillo} />
     <Herramienta tipo="destornillador" x={440} y={470} />
     <Herramienta tipo="destornillador" x={500} y={480} rot={6} />
     <Herramienta tipo="alicate" x={600} y={480} />
@@ -96,7 +103,7 @@ export const Banco = ({ children }) => (
     ))}
   </g>
 );
-const Tornillo = ({ x, y }) => (
+export const Tornillo = ({ x, y }) => (
   <g transform={`translate(${x},${y})`}>
     <rect x={0} y={-10} width={130} height={50} rx={6} fill={C.gris} />
     <rect x={10} y={-50} width={40} height={44} rx={4} fill="#5B6779" />
@@ -105,7 +112,7 @@ const Tornillo = ({ x, y }) => (
   </g>
 );
 // llave acostada sobre el banco (después de dejarla)
-const LlaveMesa = ({ x, y }) => (
+export const LlaveMesa = ({ x, y }) => (
   <g transform={`translate(${x},${y}) skewX(-14)`}>
     <rect x={-70} y={-7} width={130} height={14} rx={7} fill={METAL} />
     <circle cx={66} cy={0} r={18} fill={METAL} /><circle cx={66} cy={0} r={8} fill="#A57B47" />
@@ -203,7 +210,7 @@ export const BrazosMecanico = ({ frame, p }) => {
   );
 };
 
-const POSE = {
+export const POSE = {
   llave: { c: [-176, -206], m: [-128, -30], mano: 'llave' },
   llaveArriba: { c: [-172, -224], m: [-128, -60], mano: 'llave' },
   plana: { c: [-176, -200], m: [-110, -4], mano: 'plana' },

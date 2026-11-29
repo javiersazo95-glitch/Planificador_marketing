@@ -41,7 +41,7 @@ const CuadernoCierra = ({ cx, cy, t }) => {
 };
 
 /* Mano con el pulgar arriba (de frente: dedos doblados con pliegues horizontales y el pulgar encima) */
-const ManoPulgar = ({ x, y, rot = 0 }) => (
+export const ManoPulgar = ({ x, y, rot = 0 }) => (
   <g transform={`translate(${x},${y}) rotate(${rot}) scale(1.25)`}>
     {/* puño: dedos doblados vistos de frente */}
     <rect x={-22} y={-14} width={44} height={44} rx={14} fill={PIEL} />
