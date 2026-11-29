@@ -2,17 +2,18 @@
 // Personaje nuevo: el repuestero, detrás del mesón (solo se ve de la cintura para arriba).
 // Brazos con hombro-codo-muñeca (las poses se interpolan punto a punto) y manos con pulgar.
 import React from 'react';
-import { AbsoluteFill, Img, staticFile, useCurrentFrame, interpolate, spring, Easing } from 'remotion';
+import { AbsoluteFill, Sequence, OffthreadVideo, Img, staticFile, useCurrentFrame, interpolate, spring, Easing } from 'remotion';
 import { C, FUENTE, lerp, clamp01, Nube, Ampolleta, Subtitulo } from './prueba_patente.jsx';
+import { Confeti } from './reel_patente.jsx';
 
-const FPS = 30;
-const S = (x) => Math.round(x * FPS);
-const PIEL = '#F2BE92', PIEL_OSC = '#D99A6C', PELO = '#3E2A1C', CANAS = '#8C8C8C';
+export const FPS = 30;
+export const S = (x) => Math.round(x * FPS);
+export const PIEL = '#F2BE92', PIEL_OSC = '#D99A6C', PELO = '#3E2A1C', CANAS = '#8C8C8C';
 const CAMISA = '#FFFFFF', CAMISA_SOMBRA = '#DDE4EF', DELANTAL = '#1B2440';
 const ease = Easing.bezier(0.45, 0, 0.25, 1);
-const tw = (f, a, b) => interpolate(f, [a, b], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease });
-const mix = (p, q, t) => [lerp(p[0], q[0], t), lerp(p[1], q[1], t)];
-const ang = (p, q) => (Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI;
+export const tw = (f, a, b) => interpolate(f, [a, b], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease });
+export const mix = (p, q, t) => [lerp(p[0], q[0], t), lerp(p[1], q[1], t)];
+export const ang = (p, q) => (Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI;
 
 /* ---------------- Fondo: pared con estanterías + mesón ---------------- */
 const CAJAS = ['#F8C805', '#E5483A', '#FFFFFF', '#7FB2FF', '#F8C805', '#FFFFFF', '#E5483A'];
@@ -55,9 +56,9 @@ export const Local = ({ desenfoque = 0 }) => (
 );
 
 /* Mesón: cubierta vista apenas desde arriba + frente. y0 = borde de atrás de la cubierta. */
-const MESON_Y = 1180;
-const CINTURA_Y = 1220, ESCALA = 1.3;
-const Meson = ({ children }) => (
+export const MESON_Y = 1180;
+export const CINTURA_Y = 1220, ESCALA = 1.3;
+export const Meson = ({ children }) => (
   <g>
     <rect x={-20} y={MESON_Y} width={1120} height={70} fill="#EEF2F8" />
     <rect x={-20} y={MESON_Y + 62} width={1120} height={14} fill="#C9D3E2" />
@@ -70,7 +71,7 @@ const Meson = ({ children }) => (
 );
 
 /* ---------------- Cuaderno sobre el mesón (perspectiva leve) ---------------- */
-const Garabatos = ({ x, y, w, tachado = [] }) => (
+export const Garabatos = ({ x, y, w, tachado = [] }) => (
   <g>
     {[0, 1, 2, 3, 4].map((i) => (
       <g key={i}>
@@ -81,7 +82,7 @@ const Garabatos = ({ x, y, w, tachado = [] }) => (
   </g>
 );
 // t: 0..1 avance de una página que se da vuelta (de derecha a izquierda, sobre el lomo)
-const Cuaderno = ({ cx, cy, vuelta }) => {
+export const Cuaderno = ({ cx, cy, vuelta }) => {
   const W = 150, H = 60; // media hoja
   const sk = -14; // inclinación de perspectiva
   const pag = (lado, contenido) => (
@@ -105,14 +106,14 @@ const Cuaderno = ({ cx, cy, vuelta }) => {
     </g>
   );
 };
-const Lapiz = ({ x, y }) => (
+export const Lapiz = ({ x, y }) => (
   <g transform={`translate(${x},${y}) rotate(-18)`}>
     <rect x={0} y={-6} width={110} height={12} rx={3} fill={C.amarillo} />
     <path d="M110 -6 L130 0 L110 6Z" fill="#F2D8B0" /><path d="M124 -2 L130 0 L124 2Z" fill={C.marino} />
     <rect x={-10} y={-6} width={12} height={12} rx={3} fill="#E5483A" />
   </g>
 );
-const CajaFiltro = ({ x, y }) => (
+export const CajaFiltro = ({ x, y }) => (
   <g transform={`translate(${x},${y})`}>
     <path d="M0 0 L120 0 L140 -18 L20 -18Z" fill="#F7D95A" />
     <rect x={0} y={0} width={120} height={70} fill={C.amarillo} />
@@ -122,7 +123,7 @@ const CajaFiltro = ({ x, y }) => (
   </g>
 );
 
-const CelularMesa = ({ x, y }) => (
+export const CelularMesa = ({ x, y }) => (
   <g transform={`translate(${x},${y}) skewX(-14)`}>
     <rect x={-52} y={-18} width={104} height={36} rx={10} fill="#0B1220" />
     <rect x={-44} y={-12} width={88} height={24} rx={6} fill="#1E2A44" />
@@ -138,7 +139,7 @@ const ManoOreja = ({ x, y, rot }) => (
   </g>
 );
 // Mano plana sobre una superficie (vista de frente): dorso, 4 dedos hacia el espectador y el pulgar hacia el centro del cuerpo.
-const ManoPlana = ({ x, y, rot = 0, pulgar = -1 }) => (
+export const ManoPlana = ({ x, y, rot = 0, pulgar = -1 }) => (
   <g transform={`translate(${x},${y + 6}) rotate(${rot}) scale(1.22)`}>
     {/* dedos */}
     {[-19, -6.5, 6.5, 19].map((dx, i) => (
@@ -240,7 +241,7 @@ export const BrazosRepuestero = ({ frame, p }) => {
   const bd = p.brazoDer, bi = p.brazoIzq;
   const manoDer = bd.mano === 'oreja'
     ? <ManoOreja x={bd.m[0]} y={bd.m[1]} rot={ang(bd.c, bd.m) + 90} />
-    : <ManoPlana x={bd.m[0]} y={bd.m[1]} pulgar={1} />;
+    : bd.mano === 'nada' ? null : <ManoPlana x={bd.m[0]} y={bd.m[1]} pulgar={1} />;
   const manoIzq = <ManoPlana x={bi.m[0]} y={bi.m[1]} pulgar={-1} rot={bi.rot || 0} />;
   return (
     <g transform={`translate(0,${respira * 0.3})`}>
@@ -258,18 +259,18 @@ export const BrazosRepuestero = ({ frame, p }) => {
 };
 
 /* ---------------- Poses (coordenadas relativas a la cintura del personaje) ---------------- */
-const POSE = {
+export const POSE = {
   // celular en la oreja derecha: codo abajo y hacia afuera, antebrazo sube a la oreja
   oreja: { c: [-176, -262], m: [-120, -496], mano: 'oreja' },
   // celular dejado sobre el mesón, mano apoyada al lado
-  apoya: { c: [-172, -206], m: [-150, -4], mano: 'plana' },
+  apoya: { c: [-176, -200], m: [-100, -4], mano: 'plana' },
   // mano izquierda sobre el cuaderno (dando vuelta la página: sube y va hacia el lomo)
   cuaderno: { c: [172, -206], m: [150, -2], rot: -6 },
   cuadernoArriba: { c: [160, -214], m: [100, -26], rot: -18 },
   // mano izquierda descansando sobre el mesón
   descansa: { c: [168, -204], m: [150, 0], rot: 0 },
 };
-const interpBrazo = (a, b, t) => ({ c: mix(a.c, b.c, t), m: mix(a.m, b.m, t), mano: t < 0.92 ? a.mano : b.mano, rot: lerp(a.rot || 0, b.rot || 0, t) });
+export const interpBrazo = (a, b, t) => ({ c: mix(a.c, b.c, t), m: mix(a.m, b.m, t), mano: t < 0.92 ? a.mano : b.mano, rot: lerp(a.rot || 0, b.rot || 0, t) });
 
 /* ---------------- Globo de la llamada ---------------- */
 const Globo = ({ texto, e }) => (
@@ -322,7 +323,7 @@ export const EscenaMeson = () => {
           <CajaFiltro x={70} y={MESON_Y + 2} />
           <Cuaderno cx={690} cy={MESON_Y + 6} vuelta={vuelta} />
           <Lapiz x={860} y={MESON_Y + 50} />
-          {f >= idea + 11 ? <CelularMesa x={262} y={MESON_Y + 26} /> : null}
+          {f >= idea + 11 ? <CelularMesa x={395} y={MESON_Y + 30} /> : null}
         </Meson>
         <g transform={`translate(540,${CINTURA_Y}) scale(${ESCALA})`}><BrazosRepuestero frame={f} p={p} /></g>
       </svg>

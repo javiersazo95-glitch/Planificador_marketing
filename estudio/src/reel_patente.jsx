@@ -139,7 +139,7 @@ const Telefono = () => {
 const Sub = ({ palabras, desde }) => <Subtitulo palabras={palabras} desde={desde} />;
 
 /* ---------------- Escena 6: estacionamiento ---------------- */
-const Confeti = ({ frame }) => {
+export const Confeti = ({ frame }) => {
   const colores = [C.amarillo, C.azul, '#E5483A', '#1FA463', '#fff'];
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
