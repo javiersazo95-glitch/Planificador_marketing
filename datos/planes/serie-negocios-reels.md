@@ -78,7 +78,7 @@ Las grabaciones de `capturas-tmp/panel*` son de computador (16:9) y no calzan en
 **Línea del cierre:** «1 mes gratis para tiendas nuevas» solo si el equipo confirma el Fundador.
 
 
-#### N2-A v2 · con beneficios (29-nov, v2 aprobada, 40,6 s; falta miniatura; sin publicar)
+#### N2-A v2 · con beneficios (29-nov, v2 y portada aprobadas, 40,6 s; sin publicar)
 Pedido del equipo: sumar encargos exclusivos de tiendas, alcance de compradores, inventario digital, perfil compartible y cotizaciones.
 Verificado el 29-nov (solo lectura): solo casas de repuestos verificadas y aprobadas ofertan en encargos (legalTexts.js); botón «Compartir tienda»; cotización formal por chat con PDF. Programa Fundador confirmado vigente por el equipo.
 | # | Escena | Voz |
