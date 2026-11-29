@@ -77,7 +77,7 @@ POV 2 **aprobado** el 29-nov: `cap1_pov2_diagnostico.png`. Con eso quedan aproba
 | 4 | Seba | Ignacio | «Voy a contar lo que le pasa.» | Por generar |
 | 6 | Seba | Ignacio | «¡Ya me llegó un diagnóstico!» | Por generar |
 | 7 | Don Lucho | Hombre mayor (por elegir) | «Vamos a revisarlo con calma.» | Por generar |
-| 7 | Cuñado | Cristian Cornejo | «Yo dije que podía ser eléctrico.» (en R1 empieza con «…Bueno,»: revisar al escuchar) | Grabada (R1) |
+| 7 | Cuñado | Cristian Cornejo | «Yo dije que podía ser eléctrico.» Rehacer (29-nov): la voz gusta, pero la grabación de R1 suena a pregunta; debe cerrar con punto final, sin sonar a que sigue hablando | Por regenerar |
 
 El POV 5 va sin voz (sonido de teclado). Cierre L2 ya tiene voz. Sin narrador. Copias en Drive `contenido/2026-11-26-reel-comic-cap1/voces/`.
 
