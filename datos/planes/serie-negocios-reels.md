@@ -83,7 +83,7 @@ Mismo estilo y voz que N2-A (Cristian Cornejo). Personaje nuevo: mecánico con m
 En producción `/talleres` muestra 0 talleres publicados: por eso el cierre invita a ser «de los primeros de tu comuna».
 | # | Escena | Voz |
 |---|---|---|
-| 1 | Taller vacío: mira el portón, mira el reloj, golpecitos con la llave; nube gris. Cartel «¿Tienes taller?» | «¿Tienes un taller y los clientes llegan solo por recomendación?» |
+| 1 | Gancho v2: parte en primer plano, golpecitos con la llave desde el cuadro 0 y mirada a cámara; la cámara se abre y muestra la pizarra «AGENDA» con LUN a VIE en blanco (brilla cuando la mira); mira el portón; nube gris. Cartel «Mecánico: ¿agenda vacía?» | «Mecánico, ¿tus clientes llegan solo por recomendación?» |
 | 2 | Deja la llave, ampolleta y logo | «Te presento Repuestop, donde los conductores buscan taller en su comuna.» |
 | 3 | Celular: página real de registro (repuestop.cl/taller/registro) | «Registras tu taller gratis y muestras tus servicios, tus precios y tu horario.» |
 | 4 | Celular: agenda del taller (dev, taller de prueba) con la cita por confirmar | «El conductor agenda desde tu perfil, y tú confirmas la hora.» |

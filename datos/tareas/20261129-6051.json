@@ -9,7 +9,13 @@
   "estado": "propuesta",
   "archivos": [],
   "notas": "Escenas 1-2 listas 29-nov; estudio/src/reel_talleres.jsx",
-  "resultado": null,
+  "resultado": {
+    "medido": "2026-11-29",
+    "vistas": 0,
+    "interacciones": 0,
+    "clics": 0,
+    "notas": ""
+  },
   "historial": [
     {
       "fecha": "2026-11-29",

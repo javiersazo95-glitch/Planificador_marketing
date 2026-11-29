@@ -36,6 +36,27 @@ const Reloj = ({ frame }) => {
     </g>
   );
 };
+// Pizarra de la agenda semanal colgada en el tablero: todos los días en blanco (el dolor del gancho)
+const DIAS = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE'];
+const Pizarra = ({ frame }) => {
+  const brillo = clamp01(tw(frame, 22, 30)) * (1 - clamp01(tw(frame, 58, 66)));
+  const pulso = 0.6 + 0.4 * Math.sin(frame / 3);
+  return (
+    <g transform="translate(84,380)">
+      <rect x={-10} y={-10} width={316} height={448} rx={16} fill={C.amarillo} opacity={brillo * pulso} />
+      <rect x={0} y={0} width={296} height={428} rx={10} fill={C.gris} />
+      <rect x={10} y={10} width={276} height={408} rx={6} fill="#FFFFFF" />
+      <text x={148} y={64} textAnchor="middle" fontFamily={FUENTE} fontWeight={800} fontSize={40} fill={C.marino}>AGENDA</text>
+      <rect x={30} y={80} width={236} height={5} rx={2.5} fill={C.azul} />
+      {DIAS.map((d, i) => (
+        <g key={d} transform={`translate(0,${126 + i * 62})`}>
+          <text x={30} y={10} fontFamily={FUENTE} fontWeight={800} fontSize={30} fill={C.marino}>{d}</text>
+          <rect x={112} y={4} width={150} height={4} rx={2} fill="#C7CFDB" />
+        </g>
+      ))}
+    </g>
+  );
+};
 export const Taller = ({ frame = 0, desenfoque = 0 }) => (
   <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, filter: desenfoque ? `blur(${desenfoque}px)` : undefined }}>
     <rect width={1080} height={1920} fill="#E3E8F0" />
@@ -51,13 +72,10 @@ export const Taller = ({ frame = 0, desenfoque = 0 }) => (
     {Array.from({ length: 14 }).map((_, i) => Array.from({ length: 10 }).map((__, j) => (
       <circle key={`${i}-${j}`} cx={90 + i * 42} cy={330 + j * 44} r={4} fill="#A9844C" />
     )))}
-    <Herramienta tipo="llave" x={150} y={480} />
-    <Herramienta tipo="llave" x={220} y={500} rot={8} />
-    <Herramienta tipo="martillo" x={330} y={500} />
+    <Pizarra frame={frame} />
     <Herramienta tipo="destornillador" x={440} y={470} />
     <Herramienta tipo="destornillador" x={500} y={480} rot={6} />
     <Herramienta tipo="alicate" x={600} y={480} />
-    <Reloj frame={frame} />
     {/* neumáticos apilados a la izquierda */}
     <Neumatico x={110} y={1150} /><Neumatico x={110} y={1090} /><Neumatico x={110} y={1030} />
   </svg>
@@ -198,26 +216,30 @@ export const EscenaTaller = () => {
   const f = useCurrentFrame();
   const idea = S(T_TALLER.idea);
   // golpecitos con la llave sobre el banco mientras espera
-  const golpes = [58, 70, 82];
+  // golpecitos desde el cuadro 0: hay movimiento y sonido apenas parte el video
+  const golpes = [2, 13, 24, 66, 77, 88];
   let sube = 0;
   golpes.forEach((g0) => { const t = (f - g0) / 10; if (t > 0 && t < 1) sube = Math.sin(t * Math.PI); });
   let brazoDer = interpBrazo(POSE.llave, POSE.llaveArriba, sube);
   if (f >= idea - 2) brazoDer = interpBrazo(POSE.llave, POSE.plana, tw(f, idea - 2, idea + 10));
   const brazoIzq = POSE.descansa;
-  // mirada: al portón (derecha), luego al reloj (arriba a la derecha), luego a cámara
-  const mira = f < 12 ? [0, 0] : f < 50 ? [0.95, 0.1] : f < idea ? [-0.8, 0.5] : [0, 0];
-  const cabeza = f < 12 ? 0 : f < 50 ? lerp(0, 5, tw(f, 12, 22)) : f < idea ? lerp(5, -4, tw(f, 50, 62)) : lerp(-4, 0, tw(f, idea, idea + 10));
+  // mirada: a cámara (contacto visual), a la agenda vacía (izquierda), al portón (derecha), y a cámara
+  const mira = f < 22 ? [0, 0] : f < 60 ? [-0.95, -0.1] : f < idea ? [0.95, 0.1] : [0, 0];
+  const cabeza = f < 22 ? 0 : f < 60 ? lerp(0, -6, tw(f, 22, 32)) : f < idea ? lerp(-6, 5, tw(f, 60, 72)) : lerp(5, 0, tw(f, idea, idea + 10));
+  // cámara: parte cerca de la cara y se abre para mostrar la agenda vacía
+  const zoom = lerp(1.24, 1, tw(f, 0, 30));
   const animo = f < idea ? 0.25 : tw(f, idea, idea + 14);
-  const parp = [40, 150, 205].some((b) => f >= b && f < b + 5) ? 1 : 0;
+  const parp = [46, 150, 205].some((b) => f >= b && f < b + 5) ? 1 : 0;
   const nubeOp = f < idea ? tw(f, 84, 98) : 1 - tw(f, idea, idea + 12);
   const bulbo = f >= idea ? spring({ frame: f - idea - 2, fps: FPS, config: { damping: 8, stiffness: 180 } }) : 0;
   const bulboSale = 1 - tw(f, idea + 50, idea + 62);
-  const pill = spring({ frame: f - 3, fps: FPS, config: { damping: 14 } }) * (1 - tw(f, idea - 6, idea + 2));
+  const pill = spring({ frame: f - 1, fps: FPS, config: { damping: 14 } }) * (1 - tw(f, idea - 6, idea + 2));
   const logo = spring({ frame: f - S(T_TALLER.logo), fps: FPS, config: { damping: 11, stiffness: 150 } });
   const p = { animo, habla: 0, mirada: mira, cabeza, brazoDer, brazoIzq, parpadeo: parp };
   const llaveEnMesa = brazoDer.mano !== 'llave';
   return (
     <AbsoluteFill>
+      <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: '560px 620px' }}>
       <Taller frame={f} />
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
         <g transform={`translate(540,${CINTURA_Y}) scale(${ESCALA})`}>
@@ -231,8 +253,9 @@ export const EscenaTaller = () => {
         </Banco>
         <g transform={`translate(540,${CINTURA_Y}) scale(${ESCALA})`}><BrazosMecanico frame={f} p={p} /></g>
       </svg>
+      </AbsoluteFill>
       <div style={{ position: 'absolute', top: 250, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `translateY(${(1 - clamp01(pill)) * -80}px)`, opacity: clamp01(pill) }}>
-        <div style={{ background: C.amarillo, color: C.marino, fontFamily: FUENTE, fontWeight: 800, fontSize: 64, padding: '18px 40px', borderRadius: 999, boxShadow: '0 8px 0 rgba(0,0,0,0.15)' }}>¿Tienes taller?</div>
+        <div style={{ background: C.amarillo, color: C.marino, fontFamily: FUENTE, fontWeight: 800, fontSize: 64, padding: '18px 40px', borderRadius: 999, boxShadow: '0 8px 0 rgba(0,0,0,0.15)' }}>Mecánico: ¿agenda vacía?</div>
       </div>
       {f >= S(T_TALLER.logo) ? (
         <div style={{ position: 'absolute', top: 245, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${logo})` }}>
@@ -243,7 +266,7 @@ export const EscenaTaller = () => {
         </div>
       ) : null}
       {f < idea ? (
-        <Subtitulo palabras={[['¿Los', 0], ['clientes', 0], ['llegan', 0], ['solo', 1], ['por', 1], ['recomendación?', 1]]} desde={8} />
+        <Subtitulo palabras={[['Mecánico,', 1], ['¿tus', 0], ['clientes', 0], ['llegan', 0], ['solo', 1], ['por', 1], ['recomendación?', 1]]} desde={6} />
       ) : (
         <Subtitulo palabras={[['Te', 0], ['presento', 0], ['Repuestop:', 1], ['los', 0], ['conductores', 0], ['buscan', 0], ['taller', 1], ['en', 0], ['su', 0], ['comuna', 1]]} desde={idea + 4} />
       )}
