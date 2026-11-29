@@ -78,6 +78,22 @@ Las grabaciones de `capturas-tmp/panel*` son de computador (16:9) y no calzan en
 **Línea del cierre:** «1 mes gratis para tiendas nuevas» solo si el equipo confirma el Fundador.
 
 
+#### N2-A v2 · propuesta con beneficios (29-nov, pendiente de aprobar)
+Pedido del equipo: sumar encargos exclusivos de tiendas, alcance de compradores, inventario digital, perfil compartible y cotizaciones.
+Verificado el 29-nov (solo lectura): solo casas de repuestos verificadas y aprobadas ofertan en encargos (legalTexts.js); botón «Compartir tienda»; cotización formal por chat con PDF. Programa Fundador confirmado vigente por el equipo.
+| # | Escena | Voz |
+|---|---|---|
+| 1 | Gancho aprobado: mosca, flecha de ventas | «¿Tienes una tienda de repuestos y quieres vender más?» (grabada) |
+| 2 | Ampolleta y logo | «Te presento Repuestop, el marketplace de repuestos de Chile.» (grabada) |
+| 3 | Pantallas grandes: Excel → columnas → publicados | «Digitaliza tu inventario subiendo tu mismo Excel.» |
+| 4 | Celular: búsqueda por patente | «Así los compradores te encuentran por la patente de su auto.» |
+| 5 | Mural de encargos real; sello «🔒 Exclusivo para tiendas» | «Y solo las tiendas verificadas pueden ofertar en sus encargos.» |
+| 6 | Chat con cotización y PDF | «Respondes con cotizaciones en PDF desde el mismo chat.» |
+| 7 | Perfil de la tienda → WhatsApp, Instagram, Facebook | «Compartes el perfil de tu tienda para atraer clientes.» |
+| 8 | Pedido pagado | «Te llega el pedido pagado, lo preparas y lo entregas.» (grabada) |
+| 9 | Tarjeta Fundador: 1 mes 0% comisión RepuesTop · solo Flow 2,89% + IVA · primeras 100 tiendas · después 7% + IVA | «Registrarte es gratis, y las primeras cien tiendas tienen un mes sin comisión de Repuestop.» |
+Duración estimada: unos 40 s con cierre.
+
 ### N4-A · Talleres · versión animada «¿Cuántos pasan de largo?» (29-nov, v2 aprobada, sin publicar)
 Mismo estilo y voz que N2-A (Cristian Cornejo). Personaje nuevo: mecánico con mameluco azul de marca detrás del banco.
 En producción `/talleres` muestra 0 talleres publicados: por eso el cierre invita a ser «de los primeros de tu comuna».
