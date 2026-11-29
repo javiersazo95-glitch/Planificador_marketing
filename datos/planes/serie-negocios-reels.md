@@ -59,6 +59,24 @@ marca solo al final) y, 2 días después, un **testimonio corto** (un par del ru
 **Post:** «Publicidad · RepuesTop. ¿Tu catálogo vive en un Excel o en un cuaderno? Súbelo una vez y te encuentran por la patente. Registrar tu tienda es gratis: solo pagas comisión cuando vendes. Comenta TIENDA y te escribimos.»
 **Ojo:** si el dueño es actor, en pantalla va «Recreación». «1 mes gratis» solo si el equipo confirma la vigencia del Fundador.
 
+### N2-A · Tiendas · versión animada «¿Tu catálogo vive en un cuaderno?» (30 s + cierre L2) — elegida el 28-nov
+Mismo estilo que el reel de patente (`<Drive>/contenido/2026-11-13-reel-patente/final`, con pauta en TikTok):
+personaje plano animado en Remotion (`estudio/src/reel_patente*.jsx`), celular con la pantalla real sobre el fondo
+difuminado, subtítulos en caja azul noche con las palabras clave en amarillo, sello verde, confeti y cierre L2.
+Voz Fer, una frase por archivo. No necesita personas a cámara.
+| Tiempo | Escena animada | Subtítulo (amarillo) | Voz Fer |
+|---|---|---|---|
+| 0–5 | Repuestero (mismo personaje, con delantal) detrás del mesón, cuaderno lleno de tachones, teléfono sonando; nube gris. Cartel amarillo «¿Tienes repuestera?» | ¿Tu **catálogo** vive en un **cuaderno**? | «¿Tienes una repuestera y tu catálogo vive en un cuaderno o en un Excel?» |
+| 5–10 | Ampolleta + logo, como en el reel de patente | Te presento **Repuestop** | «Te presento Repuestop, el marketplace de repuestos de Chile.» |
+| 10–15 | Sube el celular: panel «Cargar inventario» → se sube el Excel → columnas ordenadas | Subes **tu mismo Excel** | «Subes tu mismo Excel, una sola vez, y el sistema ordena las columnas.» |
+| 15–20 | Pantalla «cómo quedará publicado» → producto en el Mercado. Sello verde «✓ Publicado» | Te encuentran **por la patente** | «Tus repuestos quedan publicados y te encuentran por la patente del auto.» |
+| 20–25 | Aparece la notificación «Nuevo pedido · Pagado» sobre el celular | El pedido **llega pagado** | «Te llega el pedido pagado, lo preparas y lo entregas.» |
+| 25–30 | Repuestero sonriente cierra el cuaderno; confeti | Registro **gratis** | «Registrar tu tienda es gratis: solo pagas cuando vendes.» |
+| 30–34 | Cierre L2 (motor + El Faraon) con la línea «Registro gratis para tiendas» | — | «Repuestop, movemos Chile juntos.» |
+**Material:** grabar el panel y el Mercado en formato celular (cuenta de tienda de prueba en dev, datos tapados).
+Las grabaciones de `capturas-tmp/panel*` son de computador (16:9) y no calzan en el celular.
+**Línea del cierre:** «1 mes gratis para tiendas nuevas» solo si el equipo confirma el Fundador.
+
 ### N3 · Talleres · «Frases que todo mecánico ha escuchado» (meme, 15 s)
 **Objetivo:** alcance entre mecánicos. **Red:** TikTok, Reels, Facebook (grupos de mecánicos).
 | Tiempo | Visual | Texto en pantalla | Audio |
