@@ -7,10 +7,10 @@ import { FPS, S, tw, ang, MESON_Y, CINTURA_Y, ESCALA, CelularMesa, interpBrazo }
 import { ManoPulgar } from './reel_tiendas_b.jsx';
 import { Taller, Banco, Tornillo, LlaveMesa, Mecanico, BrazosMecanico, POSE, EscenaTaller } from './reel_talleres.jsx';
 
-// Tiempos del reel (segundos). Se ajustan cuando estén las voces.
-export const TK = { registro: 7.6, perfil: 11.8, falla: 15.8, cita: 20.8, compra: 24.8, precio: 28.6, promo: 35.4, final: 40.8, total: 45.2 };
+// Tiempos del reel (segundos), ajustados a las voces.
+export const TK = { registro: 7.1, perfil: 10.6, falla: 14.6, cita: 19.4, compra: 23.4, precio: 26.8, promo: 31.8, final: 36.4, total: 40.4 };
 // Inicio de cada frase de voz (Cristian Cornejo). Se usa en mezclar_talleres.py.
-export const VOZ_TALLER = [0.3, 4.1, 7.9, 12.1, 16.1, 21.0, 25.0, 28.8, 35.6, 41.0];
+export const VOZ_TALLER = [0.3, 3.8, 7.3, 10.8, 14.8, 19.6, 23.6, 27.0, 32.0, 36.6];
 
 const CITAS = { MAR: '10:00 Frenos', LUN: '9:30 Aceite', JUE: '11:00 Luces', VIE: '16:00 Correa', 'MIÉ': '12:00 Motor' };
 const ORDEN = ['MAR', 'LUN', 'JUE', 'VIE', 'MIÉ'];
@@ -244,7 +244,7 @@ const INCLUYE = [['🔎', 'Apareces en el buscador'], ['📅', 'Recibes citas en
 export const EscenaPrecio = () => {
   const f = useCurrentFrame();
   const sube = spring({ frame: f, fps: FPS, config: { damping: 13, stiffness: 120 } });
-  const gratis = f >= 96 ? spring({ frame: f - 96, fps: FPS, config: { damping: 10, stiffness: 150 } }) : 0;
+  const gratis = f >= 90 ? spring({ frame: f - 90, fps: FPS, config: { damping: 10, stiffness: 150 } }) : 0;
   const regalo = 1 + Math.sin(f / 4) * 0.06;
   return (
     <AbsoluteFill>
@@ -289,8 +289,8 @@ export const EscenaPromo = () => {
   const qr = f >= 10 ? spring({ frame: f - 10, fps: FPS, config: { damping: 14, stiffness: 120 } }) : 0;
   const filas = f >= 24 ? spring({ frame: f - 24, fps: FPS, config: { damping: 14, stiffness: 120 } }) : 0;
   const regalo = 1 + Math.sin(f / 4) * 0.06;
-  const n25 = Math.round(25 * tw(f, 36, 84));
-  const n10 = Math.round(10 * tw(f, 92, 124));
+  const n25 = Math.round(25 * tw(f, 24, 60));
+  const n10 = Math.round(10 * tw(f, 62, 90));
   const fila = (icono, texto, n, total, listo) => (
     <div style={{ background: '#fff', borderRadius: 24, padding: '16px 22px', boxShadow: '0 12px 30px rgba(0,0,0,0.25)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -320,13 +320,13 @@ export const EscenaPromo = () => {
       ) : null}
       {filas > 0 ? (
         <div style={{ position: 'absolute', left: 110, top: 930, width: 860, opacity: clamp01(filas * 1.4), transform: `translateY(${(1 - filas) * 60}px)` }}>
-          {fila('👥', 'Invita 25 clientes con tu código', n25, 25, f >= 86)}
+          {fila('👥', 'Invita 25 clientes con tu código', n25, 25, f >= 62)}
           <div style={{ display: 'flex', justifyContent: 'center', margin: '12px 0' }}><div style={{ background: C.marino, color: '#fff', fontFamily: FUENTE, fontWeight: 800, fontSize: 34, padding: '4px 26px', borderRadius: 999 }}>o</div></div>
-          {fila('📦', 'Haz 10 encargos de repuestos', n10, 10, f >= 126)}
+          {fila('📦', 'Haz 10 encargos de repuestos', n10, 10, f >= 92)}
           <div style={{ fontFamily: FUENTE, fontWeight: 600, fontSize: 22, color: '#E3E8F0', marginTop: 14, textAlign: 'center' }}>Clientes con correo verificado y encargos no cancelados. Condiciones en repuestop.cl</div>
         </div>
       ) : null}
-      {f >= 128 ? <Confeti frame={f - 128} /> : null}
+      {f >= 96 ? <Confeti frame={f - 96} /> : null}
       <Subtitulo palabras={[['Y', 0], ['si', 0], ['invitas', 0], ['a', 0], ['25', 1], ['clientes', 0], ['o', 0], ['haces', 0], ['10', 1], ['encargos,', 0], ['sumas', 0], ['otro', 1], ['mes', 1], ['gratis', 1]]} desde={4} />
     </AbsoluteFill>
   );

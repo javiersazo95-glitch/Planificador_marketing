@@ -218,7 +218,7 @@ export const POSE = {
 };
 
 /* ---------------- Escenas 1 y 2 ---------------- */
-export const T_TALLER = { total: 7.6, idea: 3.9, logo: 4.6 };
+export const T_TALLER = { total: 7.1, idea: 3.6, logo: 4.35 };
 export const EscenaTaller = () => {
   const f = useCurrentFrame();
   const idea = S(T_TALLER.idea);

@@ -6,7 +6,7 @@
   "titulo": "Reel N4-A talleres animado: los clientes llegan solo por recomendacion (estilo reel tiendas)",
   "red": "tiktok,instagram,facebook",
   "publico": "talleres",
-  "estado": "propuesta",
+  "estado": "lista",
   "archivos": [],
   "notas": "Escenas 1-2 listas 29-nov; estudio/src/reel_talleres.jsx",
   "resultado": {
@@ -20,6 +20,10 @@
     {
       "fecha": "2026-11-29",
       "estado": "propuesta"
+    },
+    {
+      "fecha": "2026-11-29",
+      "estado": "lista"
     }
   ]
 }

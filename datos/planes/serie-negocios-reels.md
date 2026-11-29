@@ -78,7 +78,7 @@ Las grabaciones de `capturas-tmp/panel*` son de computador (16:9) y no calzan en
 **Línea del cierre:** «1 mes gratis para tiendas nuevas» solo si el equipo confirma el Fundador.
 
 
-### N4-A · Talleres · versión animada «¿Los clientes llegan solo por recomendación?» (29-nov, en producción)
+### N4-A · Talleres · versión animada «¿Los clientes llegan solo por recomendación?» (29-nov, lista con voz, sin publicar)
 Mismo estilo y voz que N2-A (Cristian Cornejo). Personaje nuevo: mecánico con mameluco azul de marca detrás del banco.
 En producción `/talleres` muestra 0 talleres publicados: por eso el cierre invita a ser «de los primeros de tu comuna».
 | # | Escena | Voz |
@@ -94,7 +94,7 @@ En producción `/talleres` muestra 0 talleres publicados: por eso el cierre invi
 | 9 | «+1 MES GRATIS» + captura real de Invitar compradores (desenfocada) + barras 25 clientes «o» 10 encargos | «Y si invitas a 25 clientes o haces 10 encargos, sumas otro mes gratis.» |
 | 10 | Entra un cliente, pulgar arriba, confeti; repuestop.cl/taller/registro | «Registrar tu taller es gratis. Sé de los primeros de tu comuna.» |
 Capturas de dev (taller de ejemplo «Mecánica Tres Bujías», configurado el 29-nov como mecánica general con 6 servicios) en capturas-tmp/2026-11-29-talleres. La página Invitar compradores dice «Por cada 25 compradores que se registren con tu código, ganas 30 días de agendamiento gratis». Promo verificada el 29-nov en los términos legales de repuestop.cl (Repuestop_Market/src/data/legalTexts.js, letras D y H): un período gratis por cada 10 necesidades de compra registradas y no canceladas, o por cada 25 compradores con el código del taller y correo verificado. Perfil compartible («Compartir mi perfil») y especialidades verificados en el código.
-Cierre L2 con la línea «Registro gratis para talleres». v6 (29-nov, pedido del equipo): se dice el precio ($20.000 con IVA por 30 días, 400 Monedas) y que el primer mes gratis es solo para los primeros 100 talleres acreditados (términos legales, letra D). Reel de 45 s.
+Cierre L2 con la línea «Registro gratis para talleres». v6 (29-nov, pedido del equipo): se dice el precio ($20.000 con IVA por 30 días, 400 Monedas) y que el primer mes gratis es solo para los primeros 100 talleres acreditados (términos legales, letra D). Reel de 45 s. v1 con voz lista el 29-nov: 46 s con cierre L2 (`estudio/mezclar_talleres.py`; Drive `contenido/2026-11-29-reel-talleres-animado/final/`).
 
 ### N3 · Talleres · «Frases que todo mecánico ha escuchado» (meme, 15 s)
 **Objetivo:** alcance entre mecánicos. **Red:** TikTok, Reels, Facebook (grupos de mecánicos).
