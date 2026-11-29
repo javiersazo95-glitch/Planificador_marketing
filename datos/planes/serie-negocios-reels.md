@@ -87,7 +87,7 @@ En producción `/talleres` muestra 0 talleres publicados: por eso el cierre invi
 | 2 | Deja la llave, ampolleta y logo | «Te presento Repuestop, donde los conductores buscan taller en su comuna.» |
 | 3 | Celular: registro real (se marca «gratis») y pasa a la lista real de servicios con precio del taller de ejemplo | «Registras tu taller gratis y publicas tus servicios con sus precios.» |
 | 4 | Tarjeta real del buscador de talleres («Te encuentran en el buscador») → celular con el perfil real (se marca el botón compartir) → WhatsApp, Instagram, Facebook; etiqueta «Taller de ejemplo» | «Tienes tu propio perfil para compartir en WhatsApp y redes, como tu vitrina.» |
-| 5 | Celular: falla real (Hyundai Accent, ruido al frenar) + bloque real «1 taller ya diagnosticó esta falla» | «Ves las fallas que publican los conductores, das tu diagnóstico y ganas clientes.» |
+| 5 | Falla real de dev #12 (Toyota Yaris 2018, 90.000 km, pierde fuerza y tirones al acelerar) → formulario real del diagnóstico lleno → diagnóstico enviado («Falla de encendido: bujías gastadas o bobina fallando», $45.000–$90.000) | «Ves las fallas que publican los conductores, das tu diagnóstico y ganas clientes.» |
 | 6 | Llega «Nueva hora · Martes 10:00 · Frenos», la confirma y la pizarra AGENDA se llena | «Tus clientes de siempre también te agendan por Repuestop, y tú solo confirmas.» |
 | 7 | Celular: grabación real de la búsqueda por patente | «Y compras los repuestos para tus trabajos en el mismo lugar.» |
 | 8 | Franja «1 MES GRATIS de agendamiento para tu taller» + captura real de Invitar compradores (QR y código desenfocados, son de prueba) + barras 25 clientes «o» 10 encargos | «Y si invitas a 25 clientes o haces 10 encargos, ganas un mes de agendamiento gratis.» |

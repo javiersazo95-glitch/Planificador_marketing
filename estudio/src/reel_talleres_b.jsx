@@ -8,9 +8,9 @@ import { ManoPulgar } from './reel_tiendas_b.jsx';
 import { Taller, Banco, Tornillo, LlaveMesa, Mecanico, BrazosMecanico, POSE, EscenaTaller } from './reel_talleres.jsx';
 
 // Tiempos del reel (segundos). Se ajustan cuando estén las voces.
-export const TK = { registro: 7.6, perfil: 11.8, falla: 15.8, cita: 20.2, compra: 24.2, promo: 28.0, final: 33.4, total: 37.8 };
+export const TK = { registro: 7.6, perfil: 11.8, falla: 15.8, cita: 20.8, compra: 24.8, promo: 28.6, final: 34.0, total: 38.4 };
 // Inicio de cada frase de voz (Cristian Cornejo). Se usa en mezclar_talleres.py.
-export const VOZ_TALLER = [0.3, 4.1, 7.9, 12.1, 16.1, 20.4, 24.4, 28.2, 33.6];
+export const VOZ_TALLER = [0.3, 4.1, 7.9, 12.1, 16.1, 21.0, 25.0, 28.8, 34.2];
 
 const CITAS = { MAR: '10:00 Frenos', LUN: '9:30 Aceite', JUE: '11:00 Luces', VIE: '16:00 Correa', 'MIÉ': '12:00 Motor' };
 const ORDEN = ['MAR', 'LUN', 'JUE', 'VIE', 'MIÉ'];
@@ -122,32 +122,42 @@ export const EscenaPerfil = () => {
 const DIAG = 'Revisa pastillas y discos de freno. Te puedo atender esta semana.';
 export const EscenaFalla = () => {
   const f = useCurrentFrame();
+  // 1) la falla del conductor  2) el taller escribe su diagnóstico  3) diagnóstico enviado
   const sube = spring({ frame: f, fps: FPS, config: { damping: 15, stiffness: 110 } });
-  const desc = tw(f, 16, 30);
-  const diag = f >= 54 ? spring({ frame: f - 54, fps: FPS, config: { damping: 14, stiffness: 120 } }) : 0;
-  const sello = f >= 6 ? spring({ frame: f - 6, fps: FPS, config: { damping: 10, stiffness: 160 } }) * (1 - tw(f, 62, 68)) : 0;
-  const sello2 = f >= 72 ? spring({ frame: f - 72, fps: FPS, config: { damping: 10, stiffness: 160 } }) : 0;
+  const desc = tw(f, 14, 28);
+  const form = f >= 52 ? spring({ frame: f - 52, fps: FPS, config: { damping: 14, stiffness: 120 } }) : 0;
+  const pulsa = f >= 92 && f < 100 ? 0.97 : 1;
+  const ver = tw(f, 100, 110);
+  const sello = f >= 6 ? spring({ frame: f - 6, fps: FPS, config: { damping: 10, stiffness: 160 } }) * (1 - tw(f, 50, 56)) : 0;
+  const sello2 = f >= 56 ? spring({ frame: f - 56, fps: FPS, config: { damping: 10, stiffness: 160 } }) * (1 - tw(f, 100, 106)) : 0;
+  const sello3 = f >= 106 ? spring({ frame: f - 106, fps: FPS, config: { damping: 10, stiffness: 160 } }) : 0;
+  const tarjeta = { position: 'absolute', left: 50, width: 980, borderRadius: 30, overflow: 'hidden', background: '#fff', boxShadow: '0 40px 90px rgba(0,0,0,0.55)', border: '5px solid #fff' };
   return (
     <AbsoluteFill>
       <Fondo />
-      <div style={{ position: 'absolute', inset: 0, transform: `translateY(${(1 - sube) * 1500}px)` }}>
-        <Telefono left={130} top={330} rot={-3}>
-          <Pantalla src="talleres/falla.jpg" />
-          <Resalta x={16} y={556} w={444} h={122} t={desc} />
+      <div style={{ position: 'absolute', inset: 0, transform: `translateY(${(1 - sube) * 1500}px)`, opacity: 1 - tw(f, 56, 66) * 0.6 }}>
+        <Telefono left={290} top={330} rot={-2}>
+          <Pantalla src="talleres/falla12.jpg" />
+          <Resalta x={18} y={594} w={440} h={200} t={desc} />
         </Telefono>
       </div>
-      {diag > 0 ? (
-        <div style={{ position: 'absolute', left: 300, top: 1010, width: 740, transform: `translateX(${(1 - diag) * 900}px) rotate(2deg)`, borderRadius: 26, overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,0.5)', border: '5px solid #fff' }}>
-          <Img src={staticFile('talleres/diag_card.png')} style={{ width: '100%', display: 'block' }} />
+      {form > 0 && ver < 1 ? (
+        <div style={{ ...tarjeta, top: 400, transform: `translateY(${(1 - form) * 1200}px)`, opacity: 1 - ver }}>
+          <Img src={staticFile('talleres/diag_form.png')} style={{ width: '100%', display: 'block', transform: `scale(${pulsa})` }} />
+        </div>
+      ) : null}
+      {ver > 0 ? (
+        <div style={{ ...tarjeta, top: 420, opacity: ver, transform: `scale(${lerp(0.94, 1, ver)})`, border: '6px solid #1FA463' }}>
+          <Img src={staticFile('talleres/diag_ver.png')} style={{ width: '100%', display: 'block' }} />
         </div>
       ) : null}
       {sello > 0 ? <Sello e={sello} texto="🚗 Un conductor publicó su falla" top={190} color="#E5483A" rot={-2} /> : null}
-      {sello2 > 0 ? <Sello e={sello2} texto="✓ Tú le das el diagnóstico" top={190} rot={-2} /> : null}
+      {sello2 > 0 ? <Sello e={sello2} texto="🔧 Tú escribes tu diagnóstico" top={190} color={C.azul} rot={-2} /> : null}
+      {sello3 > 0 ? <Sello e={sello3} texto="✓ Le llega al conductor" top={190} rot={-2} /> : null}
       <Subtitulo palabras={[['Ves', 0], ['las', 0], ['fallas', 1], ['que', 0], ['publican', 0], ['los', 0], ['conductores,', 0], ['das', 0], ['tu', 0], ['diagnóstico', 1], ['y', 0], ['ganas', 0], ['clientes', 1]]} desde={4} />
     </AbsoluteFill>
   );
 };
-
 /* ---------------- Escena 6: llega una cita, la confirma y la agenda de la pared se llena ---------------- */
 const TEL_X = 480; // celular sobre el banco (pantalla)
 export const EscenaCita = () => {
