@@ -1,4 +1,4 @@
-// REEL TALLERES — escenas 3 a 7 (3 registro, 4 fallas y diagnóstico, 5 cita, 6 repuestos, 7 cierre) y reel completo. Las escenas 1 y 2 (gancho v2 aprobado el 29-nov) están en reel_talleres.jsx.
+// REEL TALLERES — escenas 3 a 9 (3 registro y especialidades, 4 perfil para compartir, 5 fallas, 6 cita, 7 repuestos, 8 promo 1 mes gratis, 9 cierre) y reel completo. Las escenas 1 y 2 (gancho v2 aprobado el 29-nov) están en reel_talleres.jsx.
 import React from 'react';
 import { AbsoluteFill, Sequence, OffthreadVideo, Img, staticFile, useCurrentFrame, spring } from 'remotion';
 import { C, FUENTE, lerp, clamp01, Subtitulo, Persona } from './prueba_patente.jsx';
@@ -8,9 +8,9 @@ import { ManoPulgar } from './reel_tiendas_b.jsx';
 import { Taller, Banco, Tornillo, LlaveMesa, Mecanico, BrazosMecanico, POSE, EscenaTaller } from './reel_talleres.jsx';
 
 // Tiempos del reel (segundos). Se ajustan cuando estén las voces.
-export const TK = { registro: 7.6, falla: 11.6, cita: 16.0, compra: 20.0, final: 23.8, total: 28.2 };
+export const TK = { registro: 7.6, perfil: 11.8, falla: 15.8, cita: 20.2, compra: 24.2, promo: 28.0, final: 33.4, total: 37.8 };
 // Inicio de cada frase de voz (Cristian Cornejo). Se usa en mezclar_talleres.py.
-export const VOZ_TALLER = [0.3, 4.1, 7.9, 11.9, 16.2, 20.2, 24.0];
+export const VOZ_TALLER = [0.3, 4.1, 7.9, 12.1, 16.1, 20.4, 24.4, 28.2, 33.6];
 
 const CITAS = { MAR: '10:00 Frenos', LUN: '9:30 Aceite', JUE: '11:00 Luces', VIE: '16:00 Correa', 'MIÉ': '12:00 Motor' };
 const ORDEN = ['MAR', 'LUN', 'JUE', 'VIE', 'MIÉ'];
@@ -47,18 +47,8 @@ export const EscenaRegistro = () => {
   const comuna = tw(f, 60, 72);
   const tarjeta = f >= 62 ? spring({ frame: f - 62, fps: FPS, config: { damping: 14, stiffness: 120 } }) : 0;
   const sello = f >= 18 ? spring({ frame: f - 18, fps: FPS, config: { damping: 10, stiffness: 160 } }) : 0;
-  const fila = (icono, titulo, texto, i) => {
-    const e = clamp01(tw(f, 70 + i * 8, 80 + i * 8));
-    return (
-      <div style={{ display: 'flex', gap: 18, alignItems: 'center', opacity: e, transform: `translateX(${(1 - e) * 40}px)`, marginTop: 18 }}>
-        <div style={{ width: 64, height: 64, borderRadius: 18, background: '#E8F0FF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 36 }}>{icono}</div>
-        <div>
-          <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 30, color: C.marino }}>{titulo}</div>
-          <div style={{ fontFamily: FUENTE, fontWeight: 600, fontSize: 26, color: C.gris }}>{texto}</div>
-        </div>
-      </div>
-    );
-  };
+  const ESP = ['Frenos', 'Suspensión', 'Motor', 'Electricidad', 'Mantención', 'Aire acond.'];
+  const elegidas = [0, 1, 3, 4];
   return (
     <AbsoluteFill>
       <Fondo />
@@ -70,20 +60,68 @@ export const EscenaRegistro = () => {
         </Telefono>
       </div>
       {tarjeta > 0 ? (
-        <div style={{ position: 'absolute', left: 470, top: 860, width: 560, transform: `translateX(${(1 - tarjeta) * 700}px) rotate(2deg)`, background: '#fff', borderRadius: 34, padding: '28px 32px', boxShadow: '0 30px 70px rgba(0,0,0,0.4)', border: `5px solid ${C.azul}`, boxSizing: 'border-box' }}>
-          <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 34, color: C.azul }}>Tu perfil de taller</div>
-          {fila('🔧', 'Servicios', 'Frenos · Mantención · Suspensión', 0)}
-          {fila('🕘', 'Horario', 'Lunes a sábado, 9:00 a 18:00', 1)}
-          {fila('📍', 'Ubicación', 'Te encuentran en tu comuna', 2)}
+        <div style={{ position: 'absolute', left: 430, top: 800, width: 610, transform: `translateX(${(1 - tarjeta) * 700}px) rotate(2deg)`, background: '#fff', borderRadius: 34, padding: '26px 30px', boxShadow: '0 30px 70px rgba(0,0,0,0.4)', border: `5px solid ${C.azul}`, boxSizing: 'border-box' }}>
+          <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 34, color: C.azul }}>Tus especialidades</div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 16 }}>
+            {ESP.map((e, i) => {
+              const k = elegidas.indexOf(i);
+              const on = k >= 0 && f >= 72 + k * 7;
+              return <div key={e} style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 27, padding: '10px 18px', borderRadius: 999, background: on ? C.azul : '#EEF2F8', color: on ? '#fff' : C.gris, transform: `scale(${on && f < 72 + k * 7 + 5 ? 1.12 : 1})` }}>{on ? '✓ ' : ''}{e}</div>;
+            })}
+          </div>
+          <div style={{ display: 'flex', gap: 14, alignItems: 'center', marginTop: 18, opacity: tw(f, 100, 110) }}>
+            <div style={{ fontSize: 34 }}>🕘</div>
+            <div style={{ fontFamily: FUENTE, fontWeight: 700, fontSize: 27, color: C.marino }}>Horario: lunes a sábado, 9:00 a 18:00</div>
+          </div>
         </div>
       ) : null}
       {sello > 0 ? <Sello e={sello} texto="✓ Registro gratis" top={200} rot={-2} /> : null}
-      <Subtitulo palabras={[['Registras', 0], ['tu', 0], ['taller', 0], ['gratis', 1], ['y', 0], ['muestras', 0], ['tus', 0], ['servicios', 1], ['y', 0], ['tu', 0], ['horario', 1]]} desde={6} />
+      <Subtitulo palabras={[['Registras', 0], ['tu', 0], ['taller', 0], ['gratis', 1], ['y', 0], ['eliges', 0], ['tus', 0], ['especialidades,', 1], ['servicios', 1], ['y', 0], ['horario', 1]]} desde={6} />
     </AbsoluteFill>
   );
 };
 
-/* ---------------- Escena 4: un conductor publica una falla, el mecánico da su diagnóstico ---------------- */
+/* ---------------- Escena 4: tu perfil de taller, para compartir como vitrina ---------------- */
+const REDES = [['WhatsApp', '#25D366', '💬'], ['Instagram', '#D6297B', '📷'], ['Facebook', '#1877F2', '👍']];
+export const EscenaPerfil = () => {
+  const f = useCurrentFrame();
+  const sube = spring({ frame: f, fps: FPS, config: { damping: 15, stiffness: 110 } });
+  const pulsa = f >= 44 && f < 52 ? 0.93 : 1;
+  const sello = f >= 86 ? spring({ frame: f - 86, fps: FPS, config: { damping: 10, stiffness: 160 } }) : 0;
+  const chip = (t) => <div key={t} style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 26, padding: '8px 16px', borderRadius: 999, background: '#E8F0FF', color: C.azul }}>{t}</div>;
+  return (
+    <AbsoluteFill>
+      <Fondo />
+      <div style={{ position: 'absolute', left: 130, top: 300, width: 820, transform: `translateY(${(1 - sube) * 1500}px)`, background: '#fff', borderRadius: 40, overflow: 'hidden', boxShadow: '0 40px 90px rgba(0,0,0,0.45)' }}>
+        <div style={{ height: 150, background: `linear-gradient(120deg, ${C.azul}, ${C.marino})` }} />
+        <div style={{ padding: '0 40px 36px' }}>
+          <div style={{ width: 150, height: 150, borderRadius: 999, background: C.amarillo, border: '8px solid #fff', marginTop: -80, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 72 }}>🔧</div>
+          <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 52, color: C.marino, marginTop: 10 }}>Tu Taller</div>
+          <div style={{ fontFamily: FUENTE, fontWeight: 600, fontSize: 30, color: C.gris }}>📍 Tu comuna · Lun a Sáb 9:00 a 18:00</div>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 18 }}>{['Frenos', 'Suspensión', 'Electricidad', 'Mantención'].map(chip)}</div>
+          <div style={{ display: 'flex', gap: 16, marginTop: 28 }}>
+            <div style={{ flex: 1, textAlign: 'center', background: C.azul, color: '#fff', fontFamily: FUENTE, fontWeight: 800, fontSize: 32, padding: '20px 0', borderRadius: 20 }}>📅 Agendar hora</div>
+            <div style={{ flex: 1, textAlign: 'center', border: `4px solid ${C.azul}`, color: C.azul, fontFamily: FUENTE, fontWeight: 800, fontSize: 30, padding: '16px 0', borderRadius: 20, transform: `scale(${pulsa})`, background: f >= 44 ? '#E8F0FF' : '#fff' }}>↗ Compartir perfil</div>
+          </div>
+        </div>
+      </div>
+      {REDES.map(([nombre, color, icono], i) => {
+        const e = f >= 52 + i * 6 ? spring({ frame: f - 52 - i * 6, fps: FPS, config: { damping: 11, stiffness: 170 } }) : 0;
+        if (e <= 0) return null;
+        return (
+          <div key={nombre} style={{ position: 'absolute', left: 150 + i * 270, top: 1150, width: 240, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translateY(${(1 - e) * 120}px) scale(${e})` }}>
+            <div style={{ width: 120, height: 120, borderRadius: 34, background: color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 60, boxShadow: '0 14px 30px rgba(0,0,0,0.35)' }}>{icono}</div>
+            <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 30, color: '#fff', marginTop: 10 }}>{nombre}</div>
+          </div>
+        );
+      })}
+      {sello > 0 ? <Sello e={sello} texto="Tu vitrina en internet" top={190} color={C.azul} rot={-2} /> : null}
+      <Subtitulo palabras={[['Tienes', 0], ['tu', 0], ['propio', 0], ['perfil', 1], ['para', 0], ['compartir', 1], ['en', 0], ['WhatsApp', 0], ['y', 0], ['redes,', 0], ['como', 0], ['tu', 0], ['vitrina', 1]]} desde={4} />
+    </AbsoluteFill>
+  );
+};
+
+/* ---------------- Escena 5: un conductor publica una falla, el mecánico da su diagnóstico ---------------- */
 const DIAG = 'Revisa pastillas y discos de freno. Te puedo atender esta semana.';
 export const EscenaFalla = () => {
   const f = useCurrentFrame();
@@ -149,7 +187,7 @@ export const EscenaFalla = () => {
   );
 };
 
-/* ---------------- Escena 5: llega una cita, la confirma y la agenda de la pared se llena ---------------- */
+/* ---------------- Escena 6: llega una cita, la confirma y la agenda de la pared se llena ---------------- */
 const TEL_X = 480; // celular sobre el banco (pantalla)
 export const EscenaCita = () => {
   const f = useCurrentFrame();
@@ -202,12 +240,12 @@ export const EscenaCita = () => {
           </div>
         </div>
       ) : null}
-      <Subtitulo palabras={[['El', 0], ['conductor', 0], ['agenda', 1], ['desde', 0], ['tu', 0], ['perfil,', 0], ['y', 0], ['tú', 0], ['confirmas', 1], ['la', 0], ['hora', 1]]} desde={4} />
+      <Subtitulo palabras={[['Tus', 0], ['clientes', 0], ['de', 0], ['siempre', 0], ['también', 0], ['te', 0], ['agendan', 1], ['por', 0], ['Repuestop,', 1], ['y', 0], ['tú', 0], ['solo', 0], ['confirmas', 1]]} desde={4} />
     </AbsoluteFill>
   );
 };
 
-/* ---------------- Escena 6: compra los repuestos por patente (grabación real) ---------------- */
+/* ---------------- Escena 7: compra los repuestos por patente (grabación real) ---------------- */
 export const EscenaCompra = () => {
   const f = useCurrentFrame();
   const sube = spring({ frame: f, fps: FPS, config: { damping: 15, stiffness: 110 } });
@@ -228,7 +266,48 @@ export const EscenaCompra = () => {
   );
 };
 
-/* ---------------- Escena 7: entra un cliente, pulgar arriba y la dirección ---------------- */
+/* ---------------- Escena 8: promoción de 1 mes gratis (términos legales de repuestop.cl, letras D y H) ---------------- */
+export const EscenaPromo = () => {
+  const f = useCurrentFrame();
+  const sube = spring({ frame: f, fps: FPS, config: { damping: 13, stiffness: 120 } });
+  const regalo = 1 + Math.sin(f / 4) * 0.06;
+  const n25 = Math.round(25 * tw(f, 34, 78));
+  const n10 = Math.round(10 * tw(f, 88, 118));
+  const fila = (icono, texto, n, total, listo) => (
+    <div style={{ background: '#F3F6FB', borderRadius: 24, padding: '20px 24px', marginTop: 18 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+        <div style={{ fontSize: 46 }}>{icono}</div>
+        <div style={{ flex: 1, fontFamily: FUENTE, fontWeight: 800, fontSize: 34, color: C.marino }}>{texto}</div>
+        <div style={{ fontFamily: FUENTE, fontWeight: 800, fontSize: 36, color: listo ? '#1FA463' : C.azul }}>{listo ? '✓' : `${n}/${total}`}</div>
+      </div>
+      <div style={{ height: 16, borderRadius: 8, background: '#DCE3EE', marginTop: 14, overflow: 'hidden' }}>
+        <div style={{ height: '100%', width: `${(n / total) * 100}%`, background: listo ? '#1FA463' : C.azul, borderRadius: 8 }} />
+      </div>
+    </div>
+  );
+  return (
+    <AbsoluteFill>
+      <Fondo />
+      <div style={{ position: 'absolute', left: 110, top: 260, width: 860, transform: `translateY(${(1 - sube) * 1500}px)`, background: '#fff', borderRadius: 44, padding: '36px 40px', boxSizing: 'border-box', boxShadow: '0 40px 90px rgba(0,0,0,0.45)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
+          <div style={{ fontSize: 110, transform: `scale(${regalo}) rotate(${Math.sin(f / 5) * 6}deg)` }}>🎁</div>
+          <div>
+            <div style={{ display: 'inline-block', background: C.amarillo, color: C.marino, fontFamily: FUENTE, fontWeight: 800, fontSize: 64, padding: '6px 26px', borderRadius: 18 }}>1 MES GRATIS</div>
+            <div style={{ fontFamily: FUENTE, fontWeight: 700, fontSize: 32, color: C.gris, marginTop: 8 }}>del servicio para tu taller</div>
+          </div>
+        </div>
+        {fila('👥', 'Invita 25 clientes con tu link', n25, 25, f >= 80)}
+        <div style={{ textAlign: 'center', fontFamily: FUENTE, fontWeight: 800, fontSize: 34, color: C.gris, marginTop: 14 }}>o</div>
+        {fila('📦', 'Haz 10 encargos de repuestos', n10, 10, f >= 120)}
+        <div style={{ fontFamily: FUENTE, fontWeight: 600, fontSize: 22, color: '#7A869A', marginTop: 20, textAlign: 'center' }}>Clientes registrados con correo verificado. Condiciones en repuestop.cl</div>
+      </div>
+      {f >= 122 ? <Confeti frame={f - 122} /> : null}
+      <Subtitulo palabras={[['Y', 0], ['si', 0], ['invitas', 0], ['a', 0], ['25', 1], ['clientes', 0], ['con', 0], ['tu', 0], ['link,', 0], ['o', 0], ['haces', 0], ['10', 1], ['encargos,', 0], ['ganas', 0], ['un', 0], ['mes', 1], ['gratis', 1]]} desde={4} />
+    </AbsoluteFill>
+  );
+};
+
+/* ---------------- Escena 9: entra un cliente, pulgar arriba y la dirección ---------------- */
 export const EscenaFinal = () => {
   const f = useCurrentFrame();
   const camina = tw(f, 0, 40);
@@ -271,10 +350,12 @@ export const EscenaFinal = () => {
 export const ReelTalleres = () => (
   <AbsoluteFill style={{ background: C.marino }}>
     <Sequence from={0} durationInFrames={S(TK.registro) + 2}><EscenaTaller /></Sequence>
-    <Sequence from={S(TK.registro)} durationInFrames={S(TK.falla) - S(TK.registro)}><EscenaRegistro /></Sequence>
+    <Sequence from={S(TK.registro)} durationInFrames={S(TK.perfil) - S(TK.registro)}><EscenaRegistro /></Sequence>
+    <Sequence from={S(TK.perfil)} durationInFrames={S(TK.falla) - S(TK.perfil)}><EscenaPerfil /></Sequence>
     <Sequence from={S(TK.falla)} durationInFrames={S(TK.cita) - S(TK.falla)}><EscenaFalla /></Sequence>
     <Sequence from={S(TK.cita)} durationInFrames={S(TK.compra) - S(TK.cita)}><EscenaCita /></Sequence>
-    <Sequence from={S(TK.compra)} durationInFrames={S(TK.final) - S(TK.compra)}><EscenaCompra /></Sequence>
+    <Sequence from={S(TK.compra)} durationInFrames={S(TK.promo) - S(TK.compra)}><EscenaCompra /></Sequence>
+    <Sequence from={S(TK.promo)} durationInFrames={S(TK.final) - S(TK.promo)}><EscenaPromo /></Sequence>
     <Sequence from={S(TK.final)} durationInFrames={S(TK.total) - S(TK.final)}><EscenaFinal /></Sequence>
   </AbsoluteFill>
 );

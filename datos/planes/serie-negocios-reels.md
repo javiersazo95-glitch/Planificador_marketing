@@ -85,11 +85,14 @@ En producción `/talleres` muestra 0 talleres publicados: por eso el cierre invi
 |---|---|---|
 | 1 | Gancho v2: parte en primer plano, golpecitos con la llave desde el cuadro 0 y mirada a cámara; la cámara se abre y muestra la pizarra «AGENDA» con LUN a VIE en blanco (brilla cuando la mira); mira el portón; nube gris. Cartel «Mecánico: ¿agenda vacía?» | «Mecánico, ¿tus clientes llegan solo por recomendación?» |
 | 2 | Deja la llave, ampolleta y logo | «Te presento Repuestop, donde los conductores buscan taller en su comuna.» |
-| 3 | Celular con la captura real de registro (se marcan «gratis» y «te encuentran en tu comuna») + tarjeta dibujada «Tu perfil de taller» | «Registras tu taller gratis y muestras tus servicios y tu horario.» |
-| 4 | Taller: llega «Falla publicada en tu comuna: Me suena un chirrido al frenar»; el mecánico escribe su diagnóstico y lo envía | «Ves las fallas que publican los conductores, das tu diagnóstico y ganas clientes.» |
-| 5 | Llega «Nueva hora · Martes 10:00 · Frenos», la confirma y la pizarra AGENDA se llena | «El conductor agenda desde tu perfil, y tú confirmas la hora.» |
-| 6 | Celular: grabación real de la búsqueda por patente | «Y compras los repuestos para tus trabajos en el mismo lugar.» |
-| 7 | Entra un cliente (personaje del reel de patente), pulgar arriba, confeti; repuestop.cl/taller/registro | «Registrar tu taller es gratis. Sé de los primeros de tu comuna.» |
+| 3 | Celular con la captura real de registro + tarjeta «Tus especialidades» (se marcan Frenos, Suspensión, Electricidad, Mantención) y horario | «Registras tu taller gratis y eliges tus especialidades, servicios y horario.» |
+| 4 | Tarjeta dibujada «Tu Taller» (comuna, horario, especialidades, Agendar hora, Compartir perfil); al compartir salen WhatsApp, Instagram y Facebook; sello «Tu vitrina en internet» | «Tienes tu propio perfil para compartir en WhatsApp y redes, como tu vitrina.» |
+| 5 | Taller: «Falla publicada en tu comuna: Me suena un chirrido al frenar»; escribe su diagnóstico y lo envía | «Ves las fallas que publican los conductores, das tu diagnóstico y ganas clientes.» |
+| 6 | Llega «Nueva hora · Martes 10:00 · Frenos», la confirma y la pizarra AGENDA se llena | «Tus clientes de siempre también te agendan por Repuestop, y tú solo confirmas.» |
+| 7 | Celular: grabación real de la búsqueda por patente | «Y compras los repuestos para tus trabajos en el mismo lugar.» |
+| 8 | Tarjeta «1 MES GRATIS del servicio para tu taller»: barra 25 clientes con tu link, «o», barra 10 encargos; letra chica «Clientes registrados con correo verificado. Condiciones en repuestop.cl» | «Y si invitas a 25 clientes con tu link, o haces 10 encargos, ganas un mes gratis.» |
+| 9 | Entra un cliente, pulgar arriba, confeti; repuestop.cl/taller/registro | «Registrar tu taller es gratis. Sé de los primeros de tu comuna.» |
+Promo verificada el 29-nov en los términos legales de repuestop.cl (Repuestop_Market/src/data/legalTexts.js, letras D y H): un período gratis por cada 10 necesidades de compra registradas y no canceladas, o por cada 25 compradores con el código del taller y correo verificado. Perfil compartible («Compartir mi perfil») y especialidades verificados en el código.
 Cierre L2 con la línea «Registro gratis para talleres». El diagnóstico se muestra (pedido del equipo, 29-nov) pero sin decir «gratis» ni costos: se paga con Monedas.
 
 ### N3 · Talleres · «Frases que todo mecánico ha escuchado» (meme, 15 s)
