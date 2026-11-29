@@ -7,11 +7,12 @@ import {
   FPS, S, PIEL, PIEL_OSC, tw, ang, Local, MESON_Y, CINTURA_Y, ESCALA, Meson, Garabatos, Cuaderno, Lapiz, CajaFiltro,
   CelularMesa, Repuestero, BrazosRepuestero, POSE, interpBrazo, EscenaMeson,
 } from './reel_tiendas.jsx';
+import { EscenaInventario, EscenaPatente, EscenaEncargos, EscenaCotizacion, EscenaPerfilTienda, EscenaFundador } from './reel_tiendas_c.jsx';
 
 // Tiempos del reel (segundos). Se ajustan cuando estén las voces.
-export const TT = { laptop: 6.7, excelB: 8.5, publica: 10.4, telefono: 11.85, pedido: 14.1, final: 17.5, total: 21.7 };
-// Voz (Cristian Cornejo, ElevenLabs): inicio de cada frase en segundos. Se usa en mezclar_tiendas.py.
-export const VOZ = [0.45, 3.2, 6.9, 10.5, 14.4, 17.7];
+export const TT = { laptop: 6.7, patente: 10.7, encargos: 14.3, cotiza: 18.5, perfil: 22.1, pedido: 25.7, fundador: 29.1, final: 33.1, total: 36.4 };
+// Voz (Cristian Cornejo, ElevenLabs): inicio de cada frase en segundos. Se ajusta al grabar las frases nuevas.
+export const VOZ = [0.45, 3.2, 6.9, 10.9, 14.5, 18.7, 22.3, 25.9, 29.3, 33.3];
 
 /* Cuaderno que se cierra: la mitad derecha gira sobre el lomo y queda la tapa roja arriba */
 const CuadernoCierra = ({ cx, cy, t }) => {
@@ -52,67 +53,11 @@ export const ManoPulgar = ({ x, y, rot = 0 }) => (
   </g>
 );
 
-/* Notebook con la grabación real del panel; muestra una zona ampliada (x0, y0 en píxeles del video de 1576x808) */
-const VW = 1576, VH = 808;
-const Portatil = ({ left, top, w, h, children }) => (
-  <div style={{ position: 'absolute', left, top, width: w + 36 }}>
-    <div style={{ background: '#0B1220', borderRadius: 26, padding: 18, boxShadow: '0 40px 90px rgba(0,0,0,0.45)' }}>
-      <div style={{ position: 'relative', width: w, height: h, borderRadius: 10, overflow: 'hidden', background: '#fff' }}>{children}</div>
-    </div>
-    <div style={{ margin: '0 -40px', height: 34, background: 'linear-gradient(#C9D3E2,#9AA7BB)', borderRadius: '0 0 30px 30px' }} />
-    <div style={{ margin: '0 auto', width: 180, height: 10, background: '#7D8BA1', borderRadius: '0 0 12px 12px' }} />
-  </div>
-);
-const Zona = ({ src, from, z, x0, y0 }) => (
-  <div style={{ position: 'absolute', left: -x0 * z, top: -y0 * z, width: VW * z, height: VH * z }}>
-    <OffthreadVideo src={staticFile(src)} startFrom={Math.round(from * FPS)} muted style={{ width: '100%', height: '100%' }} />
-  </div>
-);
 const Sello = ({ e, texto, top, color = '#1FA463', rot = -3 }) => (
   <div style={{ position: 'absolute', left: 0, right: 0, top, display: 'flex', justifyContent: 'center', transform: `scale(${e}) rotate(${rot}deg)`, opacity: clamp01(e * 1.4) }}>
     <div style={{ background: color, color: '#fff', fontFamily: FUENTE, fontWeight: 800, fontSize: 52, padding: '16px 36px', borderRadius: 999, boxShadow: '0 8px 0 rgba(0,0,0,0.25)' }}>{texto}</div>
   </div>
 );
-
-/* ---------------- Escenas 3 y 4: el panel en el notebook ---------------- */
-export const EscenaPanel = () => {
-  const f = useCurrentFrame(); // 0 = TT.laptop
-  const g = f / FPS + TT.laptop;
-  const sube = spring({ frame: f, fps: FPS, config: { damping: 15, stiffness: 110 } });
-  const W = 960, H = 600, z = 1.32;
-  const fB = S(TT.excelB - TT.laptop), fC = S(TT.publica - TT.laptop), fT = S(TT.telefono - TT.laptop);
-  const pB = tw(f, fB + 8, fB + 52);
-  const pC = tw(f, fC + 10, fC + 60);
-  const tel = f >= fT ? spring({ frame: f - fT, fps: FPS, config: { damping: 15, stiffness: 120 } }) : 0;
-  const sello = f >= fC + 12 ? spring({ frame: f - fC - 12, fps: FPS, config: { damping: 10, stiffness: 160 } }) * (1 - tw(f, fT - 4, fT + 6)) : 0;
-  const selloTel = f >= fT + 18 ? spring({ frame: f - fT - 18, fps: FPS, config: { damping: 10, stiffness: 160 } }) : 0;
-  return (
-    <AbsoluteFill>
-      <Local desenfoque={16} />
-      <AbsoluteFill style={{ background: 'rgba(27,36,64,0.62)' }} />
-      <div style={{ position: 'absolute', inset: 0, transform: `translateY(${(1 - sube) * 1400}px)` }}>
-        <Portatil left={(1080 - W - 36) / 2} top={430} w={W} h={H}>
-          <Sequence from={0} durationInFrames={fB}><Zona src="tiendas_excel.mp4" from={0} z={z} x0={lerp(290, 302, tw(f, 0, fB))} y0={262} /></Sequence>
-          <Sequence from={fB} durationInFrames={fC - fB}><Zona src="tiendas_relaciona.mp4" from={1.2} z={z} x0={lerp(300, 830, pB)} y0={300} /></Sequence>
-          <Sequence from={fC}><Zona src="tiendas_publica.mp4" from={0.4} z={z} x0={lerp(296, 560, pC)} y0={300} /></Sequence>
-        </Portatil>
-      </div>
-      {sello > 0 ? <Sello e={sello} texto="✓ Publicado en tu tienda" top={1130} /> : null}
-      {f >= fT ? (
-        <div style={{ position: 'absolute', left: 600, top: 560 + (1 - tel) * 1500, width: 400, height: 866, borderRadius: 58, background: '#0B1220', padding: 12, boxSizing: 'border-box', boxShadow: '0 30px 80px rgba(0,0,0,0.5)', transform: 'rotate(4deg)' }}>
-          <div style={{ width: '100%', height: '100%', borderRadius: 48, overflow: 'hidden', background: '#fff' }}>
-            <Img src={staticFile('patente_prod_fin.png')} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} />
-          </div>
-        </div>
-      ) : null}
-      {selloTel > 0 ? <Sello e={selloTel} texto="Te buscan por la patente" top={1290} color={C.azul} rot={-2} /> : null}
-      {g < TT.excelB ? <Subtitulo palabras={[['Subes', 0], ['tu', 1], ['mismo', 1], ['Excel,', 1], ['una', 0], ['sola', 0], ['vez', 0]]} desde={6} /> : null}
-      {g >= TT.excelB && g < TT.publica ? <Sequence from={fB}><Subtitulo palabras={[['y', 0], ['el', 0], ['sistema', 0], ['ordena', 1], ['las', 1], ['columnas', 1]]} /></Sequence> : null}
-      {g >= TT.publica && g < TT.telefono ? <Sequence from={fC}><Subtitulo palabras={[['Tus', 0], ['repuestos', 0], ['quedan', 0], ['publicados', 1]]} /></Sequence> : null}
-      {g >= TT.telefono ? <Sequence from={fT}><Subtitulo palabras={[['y', 0], ['te', 0], ['encuentran', 0], ['por', 0], ['la', 0], ['patente', 1], ['del', 0], ['auto', 0]]} /></Sequence> : null}
-    </AbsoluteFill>
-  );
-};
 
 /* ---------------- Escenas 5 y 6: de vuelta al mesón ---------------- */
 const CAJA0 = 70, CAJA1 = 185;
@@ -183,8 +128,13 @@ export const EscenaPedido = () => {
 export const ReelTiendas = () => (
   <AbsoluteFill style={{ background: C.marino }}>
     <Sequence from={0} durationInFrames={S(TT.laptop) + 4}><EscenaMeson /></Sequence>
-    <Sequence from={S(TT.laptop)} durationInFrames={S(TT.pedido) - S(TT.laptop) + 2}><EscenaPanel /></Sequence>
+    <Sequence from={S(TT.laptop)} durationInFrames={S(TT.patente) - S(TT.laptop)}><EscenaInventario dur={S(TT.patente) - S(TT.laptop)} /></Sequence>
+    <Sequence from={S(TT.patente)} durationInFrames={S(TT.encargos) - S(TT.patente)}><EscenaPatente /></Sequence>
+    <Sequence from={S(TT.encargos)} durationInFrames={S(TT.cotiza) - S(TT.encargos)}><EscenaEncargos /></Sequence>
+    <Sequence from={S(TT.cotiza)} durationInFrames={S(TT.perfil) - S(TT.cotiza)}><EscenaCotizacion /></Sequence>
+    <Sequence from={S(TT.perfil)} durationInFrames={S(TT.pedido) - S(TT.perfil)}><EscenaPerfilTienda /></Sequence>
     <Sequence from={S(TT.pedido)} durationInFrames={S(TT.total) - S(TT.pedido)}><EscenaPedido /></Sequence>
+    <Sequence from={S(TT.fundador)} durationInFrames={S(TT.final) - S(TT.fundador)}><EscenaFundador /></Sequence>
   </AbsoluteFill>
 );
 export const REEL_TIENDAS_FRAMES = S(TT.total);

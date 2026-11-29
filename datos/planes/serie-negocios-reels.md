@@ -78,7 +78,7 @@ Las grabaciones de `capturas-tmp/panel*` son de computador (16:9) y no calzan en
 **Línea del cierre:** «1 mes gratis para tiendas nuevas» solo si el equipo confirma el Fundador.
 
 
-#### N2-A v2 · propuesta con beneficios (29-nov, pendiente de aprobar)
+#### N2-A v2 · con beneficios (29-nov, guion aprobado; video sin voz en revisión)
 Pedido del equipo: sumar encargos exclusivos de tiendas, alcance de compradores, inventario digital, perfil compartible y cotizaciones.
 Verificado el 29-nov (solo lectura): solo casas de repuestos verificadas y aprobadas ofertan en encargos (legalTexts.js); botón «Compartir tienda»; cotización formal por chat con PDF. Programa Fundador confirmado vigente por el equipo.
 | # | Escena | Voz |
@@ -91,7 +91,8 @@ Verificado el 29-nov (solo lectura): solo casas de repuestos verificadas y aprob
 | 6 | Chat con cotización y PDF | «Respondes con cotizaciones en PDF desde el mismo chat.» |
 | 7 | Perfil de la tienda → WhatsApp, Instagram, Facebook | «Compartes el perfil de tu tienda para atraer clientes.» |
 | 8 | Pedido pagado | «Te llega el pedido pagado, lo preparas y lo entregas.» (grabada) |
-| 9 | Tarjeta Fundador: 1 mes 0% comisión RepuesTop · solo Flow 2,89% + IVA · primeras 100 tiendas · después 7% + IVA | «Registrarte es gratis, y las primeras cien tiendas tienen un mes sin comisión de Repuestop.» |
+| 9 | Tarjeta Fundador: 1 mes 0% comisión RepuesTop · solo Flow 2,89% + IVA · primeras 100 tiendas · después 7% + IVA | «Las primeras cien tiendas parten con un mes sin comisión de Repuestop.» |
+| 10 | Pulgar arriba, confeti, repuestop.cl/vender | «Registrar tu tienda es gratis: solo pagas cuando vendes.» (grabada) |
 Duración estimada: unos 40 s con cierre.
 
 ### N4-A · Talleres · versión animada «¿Cuántos pasan de largo?» (29-nov, v2 aprobada, sin publicar)
