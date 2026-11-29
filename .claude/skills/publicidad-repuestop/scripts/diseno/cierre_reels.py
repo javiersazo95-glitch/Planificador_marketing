@@ -71,12 +71,13 @@ def audio_cierre(video, voces, t_lema, dur, salida):
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "1", "-t", dur, salida)
 
 
-def unir(reel, corte, cierre, salida):
+def unir(reel, corte, cierre, salida, canales=1):
+    est = ",aformat=channel_layouts=stereo" if canales == 2 else ""
     f = (f"[0:v]trim=0:{corte},setpts=PTS-STARTPTS[v0];[0:a]atrim=0:{corte},asetpts=PTS-STARTPTS,"
-         f"afade=t=out:st={corte - 0.35:.3f}:d=0.35[a0];[1:v]setpts=PTS-STARTPTS[v1];[1:a]asetpts=PTS-STARTPTS[a1];"
+         f"afade=t=out:st={corte - 0.35:.3f}:d=0.35{est}[a0];[1:v]setpts=PTS-STARTPTS[v1];[1:a]asetpts=PTS-STARTPTS{est}[a1];"
          "[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]")
     run("-i", reel, "-i", cierre, "-filter_complex", f, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "17",
-        "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "1", salida)
+        "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", str(canales), salida)
 
 
 def main():

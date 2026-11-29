@@ -4,7 +4,7 @@ Video mudo de Remotion (out/tiendas/talleres_mudo.mp4) + música + efectos + voz
 -> out/tiendas/talleres_audio.mp4 -> cierre L2 oficial con la línea para talleres -> out/tiendas/talleres_final.mp4
 
 Las voces van en public/voz_talleres/l1..l10.mp3. Los inicios = VOZ_TALLER de src/reel_talleres_b.jsx.
-Uso (desde estudio/):  python -I mezclar_talleres.py
+Uso (desde estudio/):  python -I sonido_gancho_talleres.py  y  python -I mezclar_talleres.py
 """
 import sys
 from pathlib import Path
@@ -14,16 +14,15 @@ import mezclar_tiendas as base  # noqa: E402  (misma música, mezcla y cierre qu
 
 base.VOZ_DIR = base.AQUI / "public" / "voz_talleres"
 base.TOTAL = 40.4                                  # = TK.total
-base.VOZ_INICIOS = [0.3, 3.8, 7.3, 10.8, 14.8, 19.6, 23.6, 27.0, 32.0, 36.6]  # = VOZ_TALLER
+base.VOZ_INICIOS = [0.85, 3.8, 7.3, 10.8, 14.8, 19.6, 23.6, 27.0, 32.0, 36.6]  # = VOZ_TALLER
 base.LINEA_CIERRE = "Registro gratis para talleres"
+base.CANALES = "stereo"                            # el auto del gancho cruza de izquierda a derecha
+base.PISTAS = [(base.AQUI / "public" / "sfx_talleres" / "auto_gancho.wav", 0.0, -2)]  # sonido_gancho_talleres.py
 
 # (efecto, segundo, dB)
 base.EFECTOS = [
-    # gancho: golpecitos con la llave, idea y logo
-    ("pop", 0.05, -9),
-    ("tecla", 0.4, -12), ("tecla", 0.77, -12), ("tecla", 1.13, -12),
-    ("tecla", 2.53, -14), ("tecla", 2.9, -14), ("tecla", 3.27, -14),
-    ("ding", 3.65, -9), ("pop", 4.35, -7),
+    # gancho: el auto va aparte (pista estéreo); globo «¡Aquí!», idea y logo
+    ("pop", 0.73, -14), ("ding", 3.65, -9), ("pop", 4.35, -7),
     # registro y servicios
     ("zoom", 7.05, -13), ("sello", 7.7, -12), ("deslizar", 8.6, -15), ("sello", 9.45, -12),
     # perfil para compartir
@@ -54,7 +53,7 @@ def cierre(reel, salida):
     cr.video_cierre(base.LINEA_CIERRE, 5.6, mudo, con_capas=True)
     final = cr.TMP / "cierre_talleres_registro.mp4"
     cr.audio_cierre(mudo, [], 2.75, 5.6, final)
-    cr.unir(reel, base.TOTAL, final, salida)
+    cr.unir(reel, base.TOTAL, final, salida, canales=2)
 
 
 if __name__ == "__main__":

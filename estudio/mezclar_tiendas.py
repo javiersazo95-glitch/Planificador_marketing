@@ -20,6 +20,8 @@ VOZ_DIR = AQUI / "public" / "voz_tiendas"
 TOTAL = 22.6                                   # = TT.total
 VOZ_INICIOS = [0.4, 4.1, 7.8, 11.4, 15.3, 18.6]   # = VOZ
 LINEA_CIERRE = "Registro gratis para tiendas"  # «1 mes gratis» solo si el equipo confirma el Fundador
+CANALES = "mono"                               # "stereo" si hay sonidos con paneo
+PISTAS = []                                    # (archivo, segundo, dB): sonidos extra que bajan un poco con la voz
 
 # (efecto, segundo, dB)
 EFECTOS = [
@@ -40,14 +42,14 @@ def run(*a):
 
 def mezclar(video, salida):
     ent = ["-i", video, "-i", MUSICA]
-    fil = [f"[1:a]atrim=0:{TOTAL},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=mono,volume=-21dB,"
+    fil = [f"[1:a]atrim=0:{TOTAL},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts={CANALES},volume=-21dB,"
            f"afade=t=in:d=0.6,afade=t=out:st={TOTAL - 1.0}:d=1.0[mus]"]
     k = 2
     et = []
     for nombre, t, db in EFECTOS:
         ent += ["-i", SFX / f"{nombre}.wav"]
         ms = int(t * 1000)
-        fil.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=mono,volume={db}dB,adelay={ms}|{ms}[e{k}]")
+        fil.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts={CANALES},volume={db}dB,adelay={ms}|{ms}[e{k}]")
         et.append(f"[e{k}]")
         k += 1
     fil.append("".join(et) + f"amix=inputs={len(et)}:normalize=0,apad=whole_dur={TOTAL}[fx]")
@@ -55,14 +57,23 @@ def mezclar(video, salida):
     for i, ini in enumerate(VOZ_INICIOS, 1):
         ent += ["-i", VOZ_DIR / f"l{i}.mp3"]
         ms = int(ini * 1000)
-        fil.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=mono,adelay={ms}|{ms}[v{k}]")
+        fil.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts={CANALES},adelay={ms}|{ms}[v{k}]")
         vet.append(f"[v{k}]")
         k += 1
-    fil.append("".join(vet) + f"amix=inputs={len(vet)}:normalize=0,apad=whole_dur={TOTAL},asplit=2[voz][llave]")
-    fil.append("[mus][llave]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=300[musb]")
-    fil.append(f"[musb][fx][voz]amix=inputs=3:normalize=0,loudnorm=I=-16:TP=-2:LRA=11,atrim=0:{TOTAL}[a]")
+    llaves = "".join(f"[llave{j}]" for j in range(len(PISTAS) + 1))
+    fil.append("".join(vet) + f"amix=inputs={len(vet)}:normalize=0,apad=whole_dur={TOTAL},asplit={len(PISTAS) + 2}[voz]{llaves}")
+    fil.append("[mus][llave0]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=300[musb]")
+    extras = ""
+    for j, (arch, t, db) in enumerate(PISTAS, 1):
+        ent += ["-i", arch]
+        ms = int(t * 1000)
+        fil.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts={CANALES},volume={db}dB,adelay={ms}|{ms},apad=whole_dur={TOTAL}[p{j}]")
+        fil.append(f"[p{j}][llave{j}]sidechaincompress=threshold=0.08:ratio=1.6:attack=20:release=250[pb{j}]")
+        extras += f"[pb{j}]"
+        k += 1
+    fil.append(f"[musb][fx][voz]{extras}amix=inputs={3 + len(PISTAS)}:normalize=0,loudnorm=I=-16:TP=-2:LRA=11,atrim=0:{TOTAL}[a]")
     run(*ent, "-filter_complex", ";".join(fil), "-map", "0:v", "-map", "[a]", "-c:v", "copy",
-        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "1", "-t", TOTAL, salida)
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2" if CANALES == "stereo" else "1", "-t", TOTAL, salida)
 
 
 def cierre(reel, salida):

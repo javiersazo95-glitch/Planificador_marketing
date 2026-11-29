@@ -10,7 +10,7 @@ import { Taller, Banco, Tornillo, LlaveMesa, Mecanico, BrazosMecanico, POSE, Esc
 // Tiempos del reel (segundos), ajustados a las voces.
 export const TK = { registro: 7.1, perfil: 10.6, falla: 14.6, cita: 19.4, compra: 23.4, precio: 26.8, promo: 31.8, final: 36.4, total: 40.4 };
 // Inicio de cada frase de voz (Cristian Cornejo). Se usa en mezclar_talleres.py.
-export const VOZ_TALLER = [0.3, 3.8, 7.3, 10.8, 14.8, 19.6, 23.6, 27.0, 32.0, 36.6];
+export const VOZ_TALLER = [0.85, 3.8, 7.3, 10.8, 14.8, 19.6, 23.6, 27.0, 32.0, 36.6];
 
 const CITAS = { MAR: '10:00 Frenos', LUN: '9:30 Aceite', JUE: '11:00 Luces', VIE: '16:00 Correa', 'MIÉ': '12:00 Motor' };
 const ORDEN = ['MAR', 'LUN', 'JUE', 'VIE', 'MIÉ'];
