@@ -10,9 +10,9 @@ import {
 import { EscenaInventario, EscenaPatente, EscenaEncargos, EscenaCotizacion, EscenaPerfilTienda, EscenaFundador } from './reel_tiendas_c.jsx';
 
 // Tiempos del reel (segundos). Se ajustan cuando estén las voces.
-export const TT = { laptop: 6.7, patente: 10.7, encargos: 14.3, cotiza: 18.5, perfil: 22.1, pedido: 25.7, fundador: 29.1, final: 33.1, total: 36.4 };
-// Voz (Cristian Cornejo, ElevenLabs): inicio de cada frase en segundos. Se ajusta al grabar las frases nuevas.
-export const VOZ = [0.45, 3.2, 6.9, 10.9, 14.5, 18.7, 22.3, 25.9, 29.3, 33.3];
+export const TT = { laptop: 6.4, patente: 10.0, encargos: 13.2, cotiza: 16.8, perfil: 20.3, pedido: 23.8, fundador: 27.2, final: 31.4, total: 35.0 };
+// Voz (Cristian Cornejo, ElevenLabs): inicio de cada frase en segundos. Se usa en mezclar_tiendas.py.
+export const VOZ = [0.45, 3.2, 6.5, 10.15, 13.35, 16.95, 20.45, 23.95, 27.35, 31.55];
 
 /* Cuaderno que se cierra: la mitad derecha gira sobre el lomo y queda la tapa roja arriba */
 const CuadernoCierra = ({ cx, cy, t }) => {

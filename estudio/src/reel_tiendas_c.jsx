@@ -15,9 +15,9 @@ const Fondo = ({ children }) => (
     {children}
   </AbsoluteFill>
 );
-const Titulo = ({ e, children }) => (
+const Titulo = ({ e, tam = 60, children }) => (
   <div style={{ position: 'absolute', top: 205, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `translateY(${(1 - clamp01(e)) * -90}px)`, opacity: clamp01(e * 1.4) }}>
-    <div style={{ background: C.amarillo, color: C.marino, fontFamily: FUENTE, fontWeight: 800, fontSize: 60, padding: '16px 44px', borderRadius: 999, boxShadow: '0 8px 0 rgba(0,0,0,0.2)', whiteSpace: 'nowrap' }}>{children}</div>
+    <div style={{ background: C.amarillo, color: C.marino, fontFamily: FUENTE, fontWeight: 800, fontSize: tam, padding: '16px 44px', borderRadius: 999, boxShadow: '0 8px 0 rgba(0,0,0,0.2)', whiteSpace: 'nowrap' }}>{children}</div>
   </div>
 );
 const Tarjeta = ({ left, top, w, h, e = 1, rot = 0, desde = 120, children }) => (
@@ -94,10 +94,10 @@ export const EscenaPatente = () => {
   const w = 480, h = Math.round(w * 1688 / 780);
   return (
     <Fondo>
-      <Titulo e={sale(f, 0)}>Más compradores te ven</Titulo>
+      <Titulo e={sale(f, 0)} tam={54}>Los compradores te encuentran</Titulo>
       <div style={{ position: 'absolute', left: (1080 - w - 24) / 2, top: 335 + (1 - e) * 1500, width: w + 24, height: h + 24, borderRadius: 62, background: '#0B1220', padding: 12, boxSizing: 'border-box', boxShadow: '0 30px 80px rgba(0,0,0,0.5)' }}>
         <div style={{ width: w, height: h, borderRadius: 50, overflow: 'hidden', background: '#fff' }}>
-          <OffthreadVideo src={staticFile('busqueda_patente.mp4')} startFrom={57} playbackRate={2.6} muted style={{ width: '100%', height: '100%' }} />
+          <OffthreadVideo src={staticFile('busqueda_patente.mp4')} startFrom={57} playbackRate={2.9} muted style={{ width: '100%', height: '100%' }} />
         </div>
       </div>
       <Subtitulo palabras={[['Así', 0], ['los', 0], ['compradores', 1], ['te', 0], ['encuentran', 0], ['por', 0], ['la', 0], ['patente', 1], ['de', 0], ['su', 0], ['auto.', 0]]} desde={4} />

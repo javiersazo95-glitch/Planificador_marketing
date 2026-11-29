@@ -3,7 +3,7 @@
 Video mudo de Remotion (out/tiendas/tiendas_mudo.mp4) + música + efectos + voz (Cristian Cornejo, ElevenLabs)
 -> out/tiendas/tiendas_audio.mp4 -> cierre L2 oficial con la línea para tiendas -> out/tiendas/tiendas_final.mp4
 
-Las voces van en public/voz_tiendas/l1..l6.mp3. Los inicios = VOZ de src/reel_tiendas_b.jsx.
+Las voces van en public/voz_tiendas/l1..l10.mp3. Los inicios = VOZ de src/reel_tiendas_b.jsx.
 Uso (desde estudio/):  python -I sonido_gancho_tiendas.py  y  python -I mezclar_tiendas.py
 """
 import subprocess
@@ -17,21 +17,32 @@ SFX = SKILL / "plantillas/sfx"
 MUSICA = Path(r"C:\Users\SMK GAMING\Downloads\Repuestop\Edicion\redes\musica\pixabay_the-mountain_upbeat-corporate_576594.mp3")
 OUT = AQUI / "out" / "tiendas"
 VOZ_DIR = AQUI / "public" / "voz_tiendas"
-TOTAL = 21.7                                   # = TT.total
-VOZ_INICIOS = [0.45, 3.2, 6.9, 10.5, 14.4, 17.7]  # = VOZ
+TOTAL = 35.0                                   # = TT.total
+VOZ_INICIOS = [0.45, 3.2, 6.5, 10.15, 13.35, 16.95, 20.45, 23.95, 27.35, 31.55]  # = VOZ
 LINEA_CIERRE = "Registro gratis para tiendas"  # «1 mes gratis» solo si el equipo confirma el Fundador
 CANALES = "stereo"                             # "stereo" porque hay sonidos con paneo
 PISTAS = [(AQUI / "public" / "sfx_tiendas" / "gancho.wav", 0.0, -2)]  # (archivo, segundo, dB); sonido_gancho_tiendas.py
 
 # (efecto, segundo, dB). En el gancho la mosca y la caja van aparte (pista estéreo).
 EFECTOS = [
-    ("zoom", 1.55, -9), ("sello", 1.62, -13),
-    ("ding", 2.95, -9), ("pop", 3.7, -7),
-    ("zoom", 6.65, -13), ("deslizar", 8.55, -15), ("sello", 10.82, -10),
-    ("whoosh_auto", 11.82, -16), ("pop", 12.45, -9),
-    ("zoom_salida", 14.05, -13), ("vibrar", 14.23, -10), ("ding", 14.35, -10),
-    ("deslizar", 15.57, -12), ("sello", 16.2, -10),
-    ("papel", 17.7, -14), ("pop", 18.3, -8), ("pop", 18.52, -8), ("sting", 18.2, -16),
+    # gancho y logo
+    ("zoom", 1.55, -9), ("sello", 1.62, -13), ("ding", 2.95, -9), ("pop", 3.7, -7),
+    # inventario digital (tres pasos)
+    ("zoom", 6.35, -13), ("pop", 7.6, -11), ("pop", 8.8, -11),
+    # patente
+    ("zoom_salida", 9.95, -13), ("tecla", 10.35, -13), ("tecla", 10.55, -13), ("ding", 11.75, -14),
+    # encargos
+    ("deslizar", 13.2, -13), ("pop", 13.8, -12), ("clic", 14.6, -8), ("sello", 15.13, -9),
+    # cotizaciones
+    ("zoom", 16.75, -13), ("clic", 17.53, -8), ("papel", 18.4, -11), ("sello", 19.0, -10),
+    # perfil para compartir
+    ("deslizar", 20.3, -13), ("deslizar", 21.3, -12), ("clic", 22.23, -8), ("enviado", 22.45, -12),
+    # pedido pagado
+    ("zoom_salida", 23.75, -13), ("vibrar", 23.93, -10), ("ding", 24.0, -10), ("deslizar", 25.27, -12), ("sello", 25.87, -10),
+    # Programa Fundador
+    ("zoom", 27.15, -13), ("sello", 27.67, -9), ("pop", 28.53, -10), ("sting", 27.75, -19),
+    # cierre en el mesón
+    ("papel", 31.6, -14), ("pop", 32.4, -8), ("pop", 32.62, -8), ("sting", 32.45, -16),
 ]
 
 
