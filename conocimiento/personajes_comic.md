@@ -82,4 +82,4 @@ POV 2 **aprobado** el 29-nov: `cap1_pov2_diagnostico.png`. Con eso quedan aproba
 El POV 5 va sin voz (sonido de teclado). Cierre L2 ya tiene voz. Sin narrador. Copias en Drive `contenido/2026-11-26-reel-comic-cap1/voces/`.
 
 ## Movimiento (30-nov)
-Se anima escena por escena y se aprueba cada una. Código `estudio/src/comic/anim.jsx` (boca según `habla.json`, hecho con `python -I comic_habla.py`); voces en `estudio/public/comic/voz/`; sonido `estudio/mezclar_comic.py`. Videos en Drive `.../2026-11-26-reel-comic-cap1/movimiento/`. Escena 1: en revisión (`cap1_mov_escena1.mp4`).
+Se anima escena por escena y se aprueba cada una. Código `estudio/src/comic/anim.jsx` (boca según `habla.json`, hecho con `python -I comic_habla.py`); voces en `estudio/public/comic/voz/`; sonido `estudio/mezclar_comic.py`. Videos en Drive `.../2026-11-26-reel-comic-cap1/movimiento/`. Escena 1 **aprobada** el 30-nov (`cap1_mov_escena1.mp4`). Escena 2: en revisión (`cap1_mov_escena2.mp4`).

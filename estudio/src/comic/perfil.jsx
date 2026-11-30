@@ -232,17 +232,19 @@ export const SebaRasca = ({ expresion = 'preocupado', habla = null, uid = 'p', c
 };
 
 /* mano mostrando tres dedos, hacia arriba. (0,0) = muneca */
-const ManoTres = ({ x, y, piel, rot = 0 }) => (
+const ManoTres = ({ x, y, piel, rot = 0, dedos = [1, 1, 1] }) => (
   <g transform={`translate(${x},${y}) rotate(${rot})`}>
-    {[[[-15, -34], [-28, -92]], [[2, -38], [3, -104]], [[17, -32], [33, -86]]].map(([a, b], i) => <path key={i} d={tramo(a, 11, b, 9)} fill={piel} {...S} />)}
+    {[[[-15, -34], [-28, -92]], [[2, -38], [3, -104]], [[17, -32], [33, -86]]].map(([a, b], i) => <path key={i} d={tramo(a, 11, mezcla(a, b, dedos[i]), 9)} fill={piel} {...S} />)}
     <path d="M-22 6 C-34 -14 -30 -40 -12 -48 C8 -54 28 -42 28 -24 C30 -6 20 10 2 12 C-10 13 -18 12 -22 6 Z" fill={piel} {...S} />
     <path d="M24 -16 C8 -26 -12 -24 -16 -10 C-10 -2 4 -4 20 -2" fill={piel} {...S} />
   </g>
 );
 
 /* ===================== SEBA sentado, muestra tres dedos ===================== */
-export const SebaSentado = ({ expresion = 'preocupado', habla = null, uid = 'p' }) => {
-  const e = EXPRESIONES[expresion];
+export const SebaSentado = ({ expresion = 'preocupado', habla = null, uid = 'p', cierre = 0, cabeceo = 0, hunde = 0, alza = 1, dedos }) => {
+  const e = cara(expresion, cierre);
+  /* alza: 0 = mano abajo sobre la rodilla, 1 = mano en alto (dibujo aprobado) */
+  const muneca = mezcla([172, -300], [196, -352], alza);
   const piel = '#EDB48C', poleron = '#2E7D6B', jean = '#4C6A92';
   return (
     <g>
@@ -252,7 +254,7 @@ export const SebaSentado = ({ expresion = 'preocupado', habla = null, uid = 'p' 
       {/* brazo de atras, apoyado en la rodilla */}
       <BrazoLado hombro={[-52, -392]} codo={[-6, -286]} muneca={[62, -272]} piel="#D99C78" manga="#215C4F" puno="#1B4D42" mano="abierta" rot={-70} r={[30, 23, 17]} />
       <Pierna cadera={[-92, -212]} rodilla={[34, -250]} tobillo={[26, -44]} color="#3D5779" zapato="#B93931" suela="#D9DEE8" r={[46, 36, 25]} />
-      <g transform="translate(-96,150) rotate(10 0 -350)">
+      <g transform={`translate(-96,${150 + hunde}) rotate(10 0 -350)`}>
         <path d={tramo([6, -566], 32, [18, -650], 30)} fill={piel} {...S} />
         <path d="M-24 -604 C-86 -616 -118 -574 -92 -528 C-70 -504 -40 -520 -20 -552 Z" fill="#256757" {...S} />
         <path d="M-60 -352 C-84 -430 -92 -520 -56 -574 Q-30 -606 12 -602 C60 -596 76 -540 78 -486 C80 -434 74 -386 68 -346 Q6 -322 -60 -352 Z" fill={poleron} {...S} />
@@ -263,10 +265,10 @@ export const SebaSentado = ({ expresion = 'preocupado', habla = null, uid = 'p' 
       {/* pierna de adelante, con la cadera */}
       <Union color={jean} formas={['M-150 -214 a54 50 0 1 0 108 0 a54 50 0 1 0 -108 0 Z', tramo([-96, -208], 52, [92, -236], 40), tramo([92, -236], 40, [116, -44], 28)]} />
       <Zapato x={116} color="#E5483A" suela="#fff" />
-      <g transform="translate(-6,-560) rotate(2)"><CabezaSeba e={e} habla={habla} uid={uid} mirada={[0.8, -0.1]} /></g>
+      <g transform={`translate(-6,${-560 + hunde}) rotate(${2 + cabeceo})`}><CabezaSeba e={e} habla={habla} uid={uid} mirada={[0.8, -0.1]} /></g>
       {/* brazo de adelante: codo en la rodilla y tres dedos arriba */}
-      <BrazoLado hombro={[-72, -392]} codo={[66, -282]} muneca={[196, -352]} piel={piel} manga={poleron} puno="#215C4F" mano={null} tapa r={[36, 27, 19]} />
-      <ManoTres x={202} y={-356} piel={piel} rot={14} />
+      <BrazoLado hombro={[-72, -392 + hunde]} codo={[66, -282]} muneca={muneca} piel={piel} manga={poleron} puno="#215C4F" mano={null} tapa r={[36, 27, 19]} />
+      <ManoTres x={muneca[0] + 6} y={muneca[1] - 4} piel={piel} rot={14 + 30 * (1 - alza)} dedos={dedos} />
     </g>
   );
 };

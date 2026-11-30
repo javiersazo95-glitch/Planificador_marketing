@@ -124,7 +124,7 @@ const Repuesto = ({ tipo }) => {
   if (tipo === 'bujias') return (<g>{[-44, 0, 44].map((x, i) => (<g key={x} transform={`translate(${x},-112) rotate(${(i - 1) * 14})`}><rect x={-5} y={-92} width={10} height={20} rx={3} fill="#C7CDD8" strokeWidth={5} /><rect x={-11} y={-74} width={22} height={36} rx={7} fill="#fff" strokeWidth={5} /><rect x={-18} y={-40} width={36} height={22} rx={4} fill="#9AA6BA" strokeWidth={5} /><rect x={-11} y={-18} width={22} height={30} fill="#7B8798" strokeWidth={5} /></g>))}</g>);
   return (<g><rect x={-58} y={-178} width={116} height={100} rx={14} fill="#FFF1B8" />{[-38, -19, 0, 19, 38].map((x) => <path key={x} d={`M${x} -170 V-96`} fill="none" strokeWidth={5} />)}<rect x={-64} y={-190} width={128} height={22} rx={9} fill="#E5483A" /></g>);
 };
-const CajaAbierta = ({ x, y, n, tipo, s = 1, rot = 0 }) => (
+export const CajaAbierta = ({ x, y, n, tipo, s = 1, rot = 0 }) => (
   <g transform={`translate(${x},${y}) scale(${s}) rotate(${rot})`} {...S}>
     <ellipse cx={0} cy={2} rx={124} ry={18} fill={L} opacity={0.18} stroke="none" />
     <path d="M-92 -110 L-128 -150 L-70 -146 L-62 -110 Z M92 -110 L128 -150 L70 -146 L62 -110 Z" fill="#B9854F" />
@@ -137,7 +137,7 @@ const CajaAbierta = ({ x, y, n, tipo, s = 1, rot = 0 }) => (
 );
 
 /* Boleta de compra, sin cifras */
-const Boleta = ({ x, y, rot = 0, s = 1 }) => (
+export const Boleta = ({ x, y, rot = 0, s = 1 }) => (
   <g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`} {...S}>
     <path d="M-40 -64 H40 V56 L27 46 L13 58 L0 46 L-13 58 L-27 46 L-40 58 Z" fill="#fff" strokeWidth={5} />
     <path d="M-22 -40 H22 M-22 -20 H12 M-22 0 H22 M-22 20 H6" fill="none" strokeWidth={5} opacity={0.6} />

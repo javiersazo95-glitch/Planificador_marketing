@@ -2,8 +2,8 @@
 // solo se mueven boca, parpados, cabeza, manos, objetos y camara. La boca sigue la voz (habla.json).
 import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, delayRender, continueRender } from 'remotion';
-import { Entrada, AutoCapo, Caja, Globo, Cartel } from './cap1.jsx';
-import { CunadoInclinado, SebaRasca } from './perfil.jsx';
+import { Entrada, AutoCapo, Caja, CajaAbierta, Boleta, Globo, Cartel } from './cap1.jsx';
+import { CunadoInclinado, SebaRasca, SebaSentado } from './perfil.jsx';
 import { L } from './personaje.jsx';
 import HABLA from './habla.json';
 
@@ -95,6 +95,74 @@ export const Cap1E1 = () => {
         <div style={{ position: 'absolute', left: 108, top: 170, background: AM, border: `7px solid ${L}`, padding: '6px 24px', fontSize: 38, fontWeight: 800, transform: `rotate(-3deg) scale(${2 - sello})`, opacity: Math.min(1, (f - E1.sello) / 3), boxShadow: `7px 7px 0 ${L}` }}>CAPÍTULO 1</div>
       ) : null}
       <div style={{ position: 'absolute', right: 90, top: 450, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- escena 2: «Bateria, bujias, filtro... y nada» / Seba: «Ya cambie... tres» ---------- */
+export const E2 = { total: 114, palabras: [4, 14, 24, 35], voz: 44, tres: 28 };
+
+export const Cap1E2 = () => {
+  useFuente();
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const rebote = (desde, damping = 12, stiffness = 180) => spring({ frame: f - desde, fps, config: { damping, stiffness, mass: 0.7 } });
+  const tramo = (en, a) => interpolate(f, en, a, { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const habla = boca('v2', f, E2.voz);
+  const T = E2.voz + E2.tres; // cuadro en que dice «tres»
+  const fin = E2.voz + HABLA.v2.length;
+  // Seba: cabizbajo al empezar, levanta la mano en «tres» y termina con un suspiro
+  const alza = f < T - 5 ? 0 : spring({ frame: f - (T - 5), fps, config: { damping: 11, stiffness: 190, mass: 0.7 } });
+  const dedos = [0, 1, 2].map((i) => tramo([T - 3 + i * 2, T + 1 + i * 2], [0.12, 1]));
+  const cabeceo = tramo([E2.voz - 6, E2.voz + 4, T - 5, T + 2, fin + 2, fin + 14], [0, 8, 8, -3, -3, 9]) + 3 * (habla ?? 0);
+  const hunde = 3 * Math.sin(f / 10) + tramo([fin + 2, fin + 14], [0, 14]);
+  const cierre = Math.max(parpadeo(f, [12, 40]), tramo([fin + 6, fin + 10, fin + 20, fin + 24], [0, 1, 1, 0]));
+  // cada palabra del cartel hace saltar su caja
+  const salto = (desde) => {
+    const d = f - desde;
+    if (d >= 0 && d < 8) return { y: -64 * Math.sin((d / 8) * Math.PI), a: 0 };
+    if (d >= 8 && d < 15) return { y: 0, a: 0.13 * Math.sin(((d - 8) / 7) * Math.PI) };
+    return { y: 0, a: 0 };
+  };
+  const Salta = ({ x, y, cuando, children }) => {
+    const s = salto(cuando);
+    return <g transform={`translate(${x},${y + s.y}) scale(${1 + s.a},${1 - s.a}) translate(${-x},${-y})`}>{children}</g>;
+  };
+  const boleta = (x, y, desde, fase) => {
+    const p = tramo([desde, desde + 28], [0, 1]);
+    return { x: x + 46 * Math.sin(p * Math.PI * 3 + fase) * (1 - p), y: y - 470 * (1 - p), giro: 34 * Math.sin(p * Math.PI * 4 + fase) * (1 - p) };
+  };
+  const b1 = boleta(640, 1650, 2, 0), b2 = boleta(575, 1868, 10, 2);
+  const zoom = 1 + 0.02 * tramo([0, E2.total], [0, 1]) + 0.025 * spring({ frame: f - T, fps, config: { damping: 15, stiffness: 150 } });
+  const golpe = f >= E2.palabras[3] && f < E2.palabras[3] + 8 ? 9 * Math.sin((f - E2.palabras[3]) * 2.4) * (1 - (f - E2.palabras[3]) / 8) : 0;
+  const globo = rebote(E2.voz - 3, 17, 220);
+  const palabra = (i, texto) => {
+    const p = rebote(E2.palabras[i], 13, 220);
+    return <span style={{ display: 'inline-block', opacity: f >= E2.palabras[i] ? 1 : 0, transform: `scale(${i === 3 ? 1.9 - 0.9 * p : 0.6 + 0.4 * p})` }}>{texto}</span>;
+  };
+  return (
+    <AbsoluteFill style={{ fontFamily: FUENTE, color: L, background: '#BFE0F7' }}>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+        <g transform={`translate(${900 + golpe},1350) scale(${zoom}) translate(-900,-1350)`}>
+          <Entrada />
+          <g transform="translate(784,1420) scale(0.8)"><AutoCapo /></g>
+          <g transform="translate(898,1436) scale(-0.8,0.8)">
+            <CunadoInclinado uid="e2" cierre={parpadeo(f, [30, 92])} cabeceo={3 * Math.sin(f / 8)} gesto={[9 * Math.sin(f * 0.42), 7 * Math.sin(f * 0.42 + 1.3)]} />
+          </g>
+          <Salta x={900} y={1622} cuando={E2.palabras[2]}><CajaAbierta x={900} y={1622} n={3} tipo="filtro" s={0.95} rot={3} /></Salta>
+          <g transform="translate(330,1832) scale(1.42)"><SebaSentado uid="e2" habla={habla} cierre={cierre} cabeceo={cabeceo} hunde={hunde} alza={alza} dedos={dedos} /></g>
+          <Boleta x={b1.x} y={b1.y} rot={-24 + b1.giro} s={0.9} /><Boleta x={b2.x} y={b2.y} rot={72 + b2.giro} />
+          <Salta x={750} y={1852} cuando={E2.palabras[0]}><CajaAbierta x={750} y={1852} n={1} tipo="bateria" s={1.04} rot={-3} /></Salta>
+          <Salta x={944} y={1874} cuando={E2.palabras[1]}><CajaAbierta x={944} y={1874} n={2} tipo="bujias" s={1.0} rot={4} /></Salta>
+          {f >= E2.voz - 3 ? (
+            <g transform={`translate(340,720) scale(${globo}) translate(-340,-720)`}>
+              <Globo x={90} y={490} w={600} h={140} cola={[300, 340, 720]}><tspan>Ya cambié… </tspan><tspan opacity={f >= T ? 1 : 0}>tres.</tspan></Globo>
+            </g>
+          ) : null}
+        </g>
+      </svg>
+      <Cartel top={200}>{palabra(0, 'Batería,')} {palabra(1, 'bujías,')} {palabra(2, 'filtro…')}<br /><span style={{ color: AZ, fontStyle: 'italic' }}>{palabra(3, 'y nada.')}</span></Cartel>
+      <div style={{ position: 'absolute', right: 90, top: 410, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
     </AbsoluteFill>
   );
 };
