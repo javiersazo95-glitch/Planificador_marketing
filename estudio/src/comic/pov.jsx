@@ -12,10 +12,10 @@ const linea = { fill: 'none', ...S };
 const PIEL = '#EDB48C', POLERON = '#2E7D6B', PUNO = '#215C4F';
 
 /* pantalla del celular */
-const P = { x: 238, y: 348, w: 604, h: 1324 };
-const TECLADO_Y = 1201;
+export const P = { x: 238, y: 348, w: 604, h: 1324 };
+export const TECLADO_Y = 1201;
 
-const Teclado = () => {
+export const Teclado = () => {
   const filas = [['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'], ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'ñ'], ['⇧', 'z', 'x', 'c', 'v', 'b', 'n', 'm', '⌫']];
   const tecla = (x, y, w, t, clave, gris = false) => (
     <g key={clave}>
@@ -71,13 +71,14 @@ const DerPulgar = () => (
 );
 
 /* escena comun: entorno desenfocado, manos, celular y rotulos. «bajar» corre los pulgares hacia abajo */
-const Pov = ({ id, rotulo, children, toque = null, bajar = 0, encima = null }) => (
+export const Pov = ({ id, rotulo, children, toque = null, bajar = 0, encima = null, izq = 0, der = 0, mueve, rotuloMueve = '', avisoOpacidad = 1 }) => (
   <AbsoluteFill style={{ fontFamily: FUENTE, color: L }}>
     {/* el entorno queda desenfocado: la mirada esta en el celular */}
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', filter: 'blur(13px)', transform: 'scale(1.1)' }}>
       <Entrada />
     </svg>
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute' }}>
+      <g transform={mueve}>
       <g transform={`translate(0,${bajar})`}><IzqAtras /><DerAtras /></g>
       {/* celular */}
       <rect x={232} y={342} width={640} height={1360} rx={72} fill={L} opacity={0.25} />
@@ -86,11 +87,12 @@ const Pov = ({ id, rotulo, children, toque = null, bajar = 0, encima = null }) =
       <g clipPath={`url(#pantalla-${id})`}>{children}</g>
       <rect x={470} y={362} width={140} height={30} rx={15} fill={L} />
       {toque}
-      <g transform={`translate(0,${bajar})`}><IzqPulgar /><DerPulgar /></g>
+      <g transform={`translate(0,${bajar})`}><g transform={izq ? `rotate(${izq} 230 1640)` : undefined}><IzqPulgar /></g><g transform={der ? `rotate(${der} 880 1740)` : undefined}><DerPulgar /></g></g>
+      </g>
       {encima}
     </svg>
-    <div style={{ position: 'absolute', left: 90, top: 170, background: AM, border: `7px solid ${L}`, padding: '10px 34px', fontSize: 54, fontWeight: 800, transform: 'rotate(-2deg)', boxShadow: `8px 8px 0 ${L}` }}>{rotulo}</div>
-    <div style={{ position: 'absolute', right: 50, top: 80, fontSize: 26, fontWeight: 700, background: '#ffffffd9', padding: '4px 14px', borderRadius: 10 }}>Recreación · ejemplo de prueba</div>
+    <div style={{ position: 'absolute', left: 90, top: 170, background: AM, border: `7px solid ${L}`, padding: '10px 34px', fontSize: 54, fontWeight: 800, transform: `rotate(-2deg) ${rotuloMueve}`, boxShadow: `8px 8px 0 ${L}` }}>{rotulo}</div>
+    <div style={{ position: 'absolute', right: 50, top: 80, fontSize: 26, fontWeight: 700, background: '#ffffffd9', padding: '4px 14px', borderRadius: 10, opacity: avisoOpacidad }}>Recreación · ejemplo de prueba</div>
   </AbsoluteFill>
 );
 
@@ -107,7 +109,7 @@ export const PovFalla = ({ pantalla }) => (
 );
 
 /* Seba habla desde fuera de cuadro: la cola del globo apunta hacia abajo, hacia quien mira */
-const GloboPov = () => (
+export const GloboPov = () => (
   <g>
     <rect x={279} y={1069} width={540} height={180} rx={52} fill={L} />
     <rect x={270} y={1060} width={540} height={180} rx={52} fill="#fff" {...S} />

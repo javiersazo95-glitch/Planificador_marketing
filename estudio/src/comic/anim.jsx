@@ -5,6 +5,7 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, del
 import { Entrada, AutoCapo, Caja, CajaAbierta, Boleta, Globo, Cartel } from './cap1.jsx';
 import { CunadoInclinado, SebaRasca, SebaSentado, SebaCelular, CataMuestra } from './perfil.jsx';
 import { L } from './personaje.jsx';
+import { Pov, Teclado, GloboPov, P, TECLADO_Y } from './pov.jsx';
 import HABLA from './habla.json';
 
 const FUENTE = "'Plus Jakarta Sans','Segoe UI',Arial,sans-serif";
@@ -15,8 +16,8 @@ const useFuente = () => {
   useEffect(() => {
     const l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&display=swap';
-    l.onload = () => Promise.all([document.fonts.load("800 60px 'Plus Jakarta Sans'"), document.fonts.load("italic 800 60px 'Plus Jakarta Sans'")]).then(() => continueRender(espera));
+    l.href = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap';
+    l.onload = () => Promise.all([document.fonts.load("400 26px 'Plus Jakarta Sans'"), document.fonts.load("800 60px 'Plus Jakarta Sans'"), document.fonts.load("italic 800 60px 'Plus Jakarta Sans'")]).then(() => continueRender(espera));
     l.onerror = () => continueRender(espera);
     document.head.appendChild(l);
   }, [espera]);
@@ -286,6 +287,137 @@ export const Cap1E4 = () => {
       </AbsoluteFill>
       <div style={{ opacity: fuera, position: 'absolute', right: 90, top: 400, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
       <AbsoluteFill style={{ background: '#fff', opacity: blanco }} />
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- vista 1 (POV): Seba escribe la falla ---------- */
+const TITULO = 'El auto no parte';
+const PASO1 = 'Cambié batería, bujías y filtro, y todavía', PASO2 = 'no enciende.';
+export const P1 = { total: 112, titulo: [8, 34], paso: [40, 96] };
+/* formulario real; lo escrito se vuelve a dibujar para que aparezca letra por letra */
+const Formulario = ({ f }) => {
+  const cuenta = (en, largo) => Math.round(interpolate(f, en, [0, largo], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
+  const n = cuenta(P1.titulo, TITULO.length);
+  const m = cuenta(P1.paso, PASO1.length + 1 + PASO2.length);
+  const enPaso = f >= P1.paso[0] - 3;
+  const caret = Math.floor(f / 8) % 2 === 0 || (f % 4 < 3 && ((f > P1.titulo[0] && f < P1.titulo[1]) || (f > P1.paso[0] && f < P1.paso[1])));
+  const raya = <tspan fill="#0866FF" opacity={caret ? 1 : 0}>|</tspan>;
+  const escrito = { fontFamily: FUENTE, fontWeight: 400, fontSize: 26, fill: '#0F1424' };
+  const contador = { fontFamily: FUENTE, fontWeight: 400, fontSize: 23, fill: '#5B6478', textAnchor: 'end' };
+  return (
+    <>
+      <rect x={P.x} y={P.y} width={P.w} height={P.h} fill="#F4F6F9" />
+      <rect x={P.x} y={P.y} width={P.w} height={62} fill="#fff" />
+      <svg x={P.x} y={P.y + 62} width={P.w} height={TECLADO_Y - P.y - 62} viewBox="45 694 660 864" preserveAspectRatio="xMidYMin slice">
+        <image href={staticFile('comic/pov_falla.jpg')} x={0} y={0} width={750} height={1624} />
+        <g>
+          <rect x={114} y={1128} width={522} height={68} fill="#fff" />
+          <text x={132} y={1171} {...escrito}>{TITULO.slice(0, n)}{enPaso ? null : raya}</text>
+          <rect x={520} y={1214} width={128} height={34} fill="#fff" />
+          <text x={644} y={1239} {...contador}>{n}/160</text>
+          <rect x={114} y={1330} width={522} height={150} fill="#fff" />
+          <text x={132} y={1373} {...escrito}>{PASO1.slice(0, m)}{enPaso && m <= PASO1.length ? raya : null}</text>
+          <text x={132} y={1412} {...escrito}>{PASO2.slice(0, Math.max(0, m - PASO1.length - 1))}{m > PASO1.length ? raya : null}</text>
+          <rect x={500} y={1532} width={148} height={34} fill="#fff" />
+          <text x={644} y={1558} {...contador}>{m}/2000</text>
+        </g>
+      </svg>
+      <Teclado />
+    </>
+  );
+};
+
+/* pulgares que escriben turnandose: cada toque dura 4 cuadros */
+const GIROS = [[-3, 4, -1, 5, -4, 2, 0, 3], [3, -4, 5, -2, 1, -5, 4, -1]];
+const pulgares = (f, tramos) => {
+  const en = tramos.find(([a, b]) => f >= a && f < b);
+  if (!en) return { izq: 0, der: 0, toca: null };
+  const k = Math.floor((f - en[0]) / 4), fase = (f - en[0]) % 4, cual = k % 2;
+  const angulo = (i) => {
+    const j = Math.floor(i / 2);
+    return i < 0 ? 0 : GIROS[i % 2][j % GIROS[0].length];
+  };
+  const giro = (lado) => {
+    const mio = cual === lado ? k : k - 1;
+    const antes = angulo(mio - 2), ahora = angulo(mio);
+    const avance = cual === lado ? Math.min(1, (fase + 1) / 2) : 1;
+    return antes + (ahora - antes) * avance;
+  };
+  return { izq: giro(0), der: giro(1), toca: fase >= 1 ? cual : null };
+};
+/* punta de cada pulgar despues de girar */
+const punta = (lado, grados) => {
+  const [px, py, x, y] = lado === 0 ? [230, 1640, 478, 1300] : [880, 1740, 646, 1572];
+  const a = (grados * Math.PI) / 180, dx = x - px, dy = y - py;
+  return [px + dx * Math.cos(a) - dy * Math.sin(a), py + dx * Math.sin(a) + dy * Math.cos(a)];
+};
+
+export const Cap1P1 = () => {
+  useFuente();
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const tramo = (en, a) => interpolate(f, en, a, { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const { izq, der, toca } = pulgares(f, [P1.titulo, P1.paso]);
+  const llega = spring({ frame: f, fps, config: { damping: 18, stiffness: 120 } });
+  const rotulo = spring({ frame: f - 5, fps, config: { damping: 12, stiffness: 200, mass: 0.7 } });
+  const zoom = 1.14 - 0.14 * llega + 0.02 * tramo([20, P1.total], [0, 1]);
+  const donde = toca === null ? null : punta(toca, toca === 0 ? izq : der);
+  return (
+    <AbsoluteFill style={{ background: '#BFE0F7' }}>
+      <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: '540px 960px' }}>
+        <Pov id="falla" rotulo="1. Cuento la falla" izq={izq} der={der} rotuloMueve={`scale(${f < 5 ? 0 : rotulo})`}
+          mueve={`translate(0,${2.5 * Math.sin(f / 13)})`}
+          encima={donde ? <circle cx={donde[0]} cy={donde[1]} r={46} fill="none" stroke={AM} strokeWidth={8} opacity={0.9} /> : null}>
+          <Formulario f={f} />
+        </Pov>
+      </AbsoluteFill>
+      <AbsoluteFill style={{ background: '#fff', opacity: tramo([0, 7], [1, 0]) }} />
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- vista 2 (POV): llega el diagnostico: «Ya me llego un diagnostico» ---------- */
+export const P2 = { total: 100, vibra: 6, sube: 12, marco: 24, voz: 28 };
+
+export const Cap1P2 = () => {
+  useFuente();
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const rebote = (desde, damping = 13, stiffness = 190) => spring({ frame: f - desde, fps, config: { damping, stiffness, mass: 0.7 } });
+  const tramo = (en, a) => interpolate(f, en, a, { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const vibra = f >= P2.vibra && f < P2.vibra + 14 ? Math.sin((f - P2.vibra) * 2.6) * (1 - (f - P2.vibra) / 14) : 0;
+  const sube = spring({ frame: f - P2.sube, fps, config: { damping: 20, stiffness: 140 } });
+  const baja = tramo([P2.sube - 4, P2.sube + 8], [0, 40]);
+  const marco = rebote(P2.marco);
+  const globo = rebote(P2.voz - 3, 15, 210);
+  const rotulo = rebote(P2.sube, 12, 200);
+  const habla = boca('v6', f, P2.voz);
+  const salto = 10 * (habla ?? 0);
+  const zoom = 1 + 0.035 * tramo([P2.marco, P2.total], [0, 1]);
+  return (
+    <AbsoluteFill style={{ background: '#BFE0F7' }}>
+      <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: '540px 900px' }}>
+        <Pov id="diagnostico" rotulo={f < P2.sube ? '1. Cuento la falla' : '2. Llega el diagnóstico'} bajar={baja}
+          rotuloMueve={f < P2.sube ? '' : `scale(${0.7 + 0.3 * rotulo})`}
+          mueve={`translate(${16 * vibra},${2.5 * Math.sin(f / 13)}) rotate(${1.1 * vibra} 540 1100)`}
+          der={f > P2.voz ? -2.5 * Math.sin((f - P2.voz) / 5) * tramo([P2.voz, P2.voz + 40], [1, 0]) : 0}
+          encima={f >= P2.voz - 3 ? <g transform={`translate(574,${1344 - salto}) scale(${globo}) translate(-574,-1344)`}><GloboPov /></g> : null}>
+          <Formulario f={P1.total} />
+          <g transform={`translate(0,${(1 - sube) * P.h})`} opacity={f < P2.sube ? 0 : 1}>
+            <rect x={P.x} y={P.y} width={P.w} height={P.h} fill="#fff" />
+            <svg x={P.x} y={P.y + 62} width={P.w} height={P.h - 62} viewBox="0 214 750 1480" preserveAspectRatio="xMidYMin meet">
+              <image href={staticFile('comic/pov_diagnostico.jpg')} x={0} y={0} width={750} height={1624} />
+            </svg>
+            {[P.x, P.x + P.w - 36].map((x) => <rect key={x} x={x} y={P.y + 56} width={36} height={32} fill="#fff" />)}
+            {f >= P2.marco ? (
+              <g transform={`translate(540,891) scale(${1.18 - 0.18 * marco}) translate(-540,-891)`} opacity={tramo([P2.marco, P2.marco + 4], [0, 1])}>
+                <rect x={P.x + 12} y={785} width={P.w - 24} height={212} rx={26} fill="none" stroke={AM} strokeWidth={9 + 3 * Math.max(0, Math.sin((f - P2.marco) / 5))} />
+              </g>
+            ) : null}
+          </g>
+        </Pov>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
