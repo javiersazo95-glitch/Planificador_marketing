@@ -24,6 +24,10 @@ ESCENAS = {
     # vistas desde los ojos de Seba (5 = escribe la falla, 6 = llega el diagnostico)
     5: (112 / 30, [], [("tecla", c / 30, -6) for c in (*range(9, 34, 5), *range(41, 96, 5))]),
     6: (100 / 30, [("v6", 28 / 30)], [("vibrar", 6 / 30, -9), ("deslizar", 12 / 30, -12), ("ding", 24 / 30, -11), ("pop", 25 / 30, -17)]),
+    # Don Lucho y el Cunado (matraca, choque con las cajas y caida)
+    7: (134 / 30, [("v7l", 12 / 30), ("v7c", 62 / 30)], [("clic", 1 / 30, -13), ("clic", 47 / 30, -17), ("pop", 9 / 30, -17),
+                                                       ("sello", 52 / 30, -7), ("papel", 54 / 30, -12), ("pop", 59 / 30, -17),
+                                                       ("sello", 96 / 30, -17)]),
 }
 
 

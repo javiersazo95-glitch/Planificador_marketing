@@ -223,7 +223,7 @@ export const EscenaCelular = () => (
 );
 
 /* estrella de golpe y lineas de movimiento */
-const Golpe = ({ x, y, s = 1 }) => (
+export const Golpe = ({ x, y, s = 1 }) => (
   <g transform={`translate(${x},${y}) scale(${s})`} {...S}>
     <path d="M0 -66 L16 -24 L60 -40 L34 -2 L72 22 L26 24 L28 70 L0 34 L-30 62 L-24 18 L-66 10 L-26 -12 L-48 -52 L-10 -26 Z" fill={AM} />
   </g>

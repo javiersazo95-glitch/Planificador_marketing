@@ -2,8 +2,8 @@
 // solo se mueven boca, parpados, cabeza, manos, objetos y camara. La boca sigue la voz (habla.json).
 import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, delayRender, continueRender, Img, staticFile } from 'remotion';
-import { Entrada, AutoCapo, Caja, CajaAbierta, Boleta, Globo, Cartel } from './cap1.jsx';
-import { CunadoInclinado, SebaRasca, SebaSentado, SebaCelular, CataMuestra } from './perfil.jsx';
+import { Entrada, AutoCapo, Caja, CajaAbierta, Boleta, Golpe, Globo, Cartel } from './cap1.jsx';
+import { CunadoInclinado, SebaRasca, SebaSentado, SebaCelular, CataMuestra, LuchoRevisa, CunadoRetrocede } from './perfil.jsx';
 import { L } from './personaje.jsx';
 import { Pov, Teclado, GloboPov, P, TECLADO_Y } from './pov.jsx';
 import HABLA from './habla.json';
@@ -418,6 +418,92 @@ export const Cap1P2 = () => {
           </g>
         </Pov>
       </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- escena de Don Lucho: «Vamos a revisarlo con calma» / Cunado: «Yo dije que podia ser electrico» ---------- */
+export const E7 = { total: 134, lucho: 12, choque: 52, cunado: 62 };
+/* cada caja: parte apilada detras del Cunado, vuela hasta la pose aprobada y despues cae al piso */
+const VUELO = [
+  { n: 3, tipo: 'filtro', s: 0.78, pila: [978, 1464, 0], aire: [968, 1352, 34], piso: [950, 1862, 13] },
+  { n: 2, tipo: 'bujias', s: 0.76, pila: [990, 1606, -2], aire: [992, 1540, -38], piso: [770, 1866, -15] },
+  { n: 1, tipo: 'bateria', s: 0.86, pila: [968, 1760, 0], aire: [952, 1758, 13], piso: [968, 1722, 7] },
+];
+
+export const Cap1E7 = () => {
+  useFuente();
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const rebote = (desde, damping = 12, stiffness = 180) => spring({ frame: f - desde, fps, config: { damping, stiffness, mass: 0.7 } });
+  const tramo = (en, a) => interpolate(f, en, a, { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const B = E7.choque;
+  // Don Lucho aprieta con la matraca y levanta la vista para hablar
+  const hablaL = boca('v7l', f, E7.lucho);
+  const finL = E7.lucho + HABLA.v7l.length;
+  const trabaja = tramo([E7.lucho - 2, E7.lucho + 4, finL - 4, finL + 6], [1, 0.25, 0.25, 1]);
+  const matraca = 8 * Math.max(0, Math.sin(f * 0.55)) * trabaja;
+  const cabezaL = tramo([E7.lucho - 4, E7.lucho + 4, finL, finL + 10, finL + 15, finL + 25], [0, -5, -5, 0, 0, -6]) + 3 * (hablaL ?? 0);
+  // el Cunado pasa de canchero a nervioso, retrocede, bota las cajas y se excusa
+  const hablaC = boca('v7c', f, E7.cunado);
+  const nervioso = f >= E7.lucho + 18;
+  const paso = tramo([B - 14, B], [0, 1]);
+  const xC = 690 + 58 * paso;
+  const saltoC = f >= B - 14 && f < B ? -22 * Math.sin(((f - B + 14) / 14) * Math.PI) : 0;
+  const alza = f < B - 4 ? 0.86 + 0.03 * Math.sin(f / 7) : 0.86 + 0.14 * rebote(B - 4, 10, 170);
+  const encoge = f >= E7.cunado + 40 ? 3 * Math.sin((f - E7.cunado - 40) / 4) : 0;
+  const caja = (c) => {
+    const sube = tramo([B, B + 11], [0, 1]), s1 = 1 - (1 - sube) ** 2;
+    const cae = tramo([B + 26, B + 44], [0, 1]) ** 2;
+    return [0, 1, 2].map((i) => {
+      const medio = c.pila[i] + (c.aire[i] - c.pila[i]) * s1;
+      const flota = i === 1 && c.n !== 1 ? -14 * tramo([B + 11, B + 20, B + 26], [0, 1, 0.6]) : 0;
+      return medio + (c.piso[i] - c.aire[i]) * cae + flota * (1 - cae);
+    });
+  };
+  const delante = f >= B + 34; // ya van cayendo: se dibujan por delante
+  const cajas = (adelante) => VUELO.filter((c) => (delante && c.n !== 1) === adelante).map((c) => { const [x, y, giro] = caja(c); return <CajaAbierta key={c.n} x={x} y={y} n={c.n} tipo={c.tipo} s={c.s} rot={giro} />; });
+  const zoom = 1 + 0.015 * tramo([0, E7.total], [0, 1]) + 0.025 * spring({ frame: f - E7.cunado, fps, config: { damping: 16, stiffness: 120 } });
+  const golpeCam = f >= B && f < B + 9 ? 11 * Math.sin((f - B) * 2.5) * (1 - (f - B) / 9) : 0;
+  const estrella = f >= B ? rebote(B, 9, 220) * tramo([B + 18, B + 26], [1, 0]) : 0;
+  const globoL = rebote(E7.lucho - 3, 17, 220), globoC = rebote(E7.cunado - 3, 17, 220);
+  const cartel = rebote(-4, 12, 170);
+  return (
+    <AbsoluteFill style={{ fontFamily: FUENTE, color: L, background: '#BFE0F7' }}>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+        <g transform={`translate(${620 + golpeCam},1100) scale(${zoom}) translate(-620,-1100)`}>
+          <Entrada />
+          <g transform="translate(330,1632) scale(0.9)"><AutoCapo /></g>
+          <g transform="translate(452,1652) scale(-0.9,0.9)">
+            <LuchoRevisa uid="e4" habla={hablaL} cierre={parpadeo(f, [6, 58, 112])} cabeceo={cabezaL} matraca={matraca} />
+          </g>
+          {cajas(false)}
+          <g transform={`translate(${xC},${1732 + saltoC}) scale(-0.94,0.94)`}>
+            <CunadoRetrocede uid="e4" expresion={nervioso ? 'preocupado' : 'canchero'} habla={hablaC} cierre={parpadeo(f, [18, 100, 124])} cabeceo={encoge + 3 * (hablaC ?? 0)} alza={alza} />
+          </g>
+          {cajas(true)}
+          {estrella > 0.02 ? (
+            <g opacity={Math.min(1, estrella)}>
+              <Golpe x={924} y={1422} s={0.7 * estrella} />
+              <path d="M930 1196 q46 -20 94 2 M960 1166 q30 -10 56 2" fill="none" stroke={L} strokeWidth={8} strokeLinecap="round" />
+            </g>
+          ) : null}
+          {f >= E7.lucho - 3 ? (
+            <g transform={`translate(240,950) scale(${globoL}) translate(-240,-950)`}>
+              <Globo x={60} y={490} w={600} h={190} letra={52} cola={[240, 222, 950]} lineas={['Vamos a revisarlo', 'con calma.']} />
+            </g>
+          ) : null}
+          {f >= E7.cunado - 3 ? (
+            <g transform={`translate(780,950) scale(${globoC}) translate(-780,-950)`}>
+              <Globo x={430} y={720} w={590} h={180} letra={50} cola={[760, 782, 950]} lineas={['Yo dije que podía', 'ser eléctrico.']} />
+            </g>
+          ) : null}
+        </g>
+      </svg>
+      <AbsoluteFill style={{ transform: `scale(${0.9 + 0.1 * cartel})`, transformOrigin: '540px 290px' }}>
+        <Cartel top={200}>Llega Don Lucho,<br /><span style={{ color: AZ, fontStyle: 'italic' }}>el maestro del taller.</span></Cartel>
+      </AbsoluteFill>
+      <div style={{ position: 'absolute', right: 90, top: 410, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
     </AbsoluteFill>
   );
 };

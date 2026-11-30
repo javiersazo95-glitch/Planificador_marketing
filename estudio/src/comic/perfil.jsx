@@ -435,15 +435,18 @@ const ManoApoyada = ({ x, y, piel, rot = 0 }) => (
 );
 
 /* ===================== EL CUNADO retrocede incomodo y empuja las cajas ===================== */
-export const CunadoRetrocede = ({ expresion = 'preocupado', habla = null, uid = 'p' }) => {
-  const e = EXPRESIONES[expresion];
+export const CunadoRetrocede = ({ expresion = 'preocupado', habla = null, uid = 'p', cierre = 0, cabeceo = 0, alza = 1 }) => {
+  const e = cara(expresion, cierre);
+  const atras = mezcla([96, -420], [160, -566], alza), codoAtras = mezcla([66, -420], [100, -484], alza);
+  const frente = mezcla([92, -392], [130, -446], alza), codo = mezcla([-8, -402], [24, -416], alza);
+  const baja = 92 * (1 - alza);
   const piel = '#D59A6A', camisa = '#D9463E', pant = '#B79B6C';
   return (
     <g>
       <Sombra rx={200} />
       {/* brazo de atras, mano abierta: «yo no fui» */}
-      <BrazoLado hombro={[-14, -528]} codo={[100, -484]} muneca={[160, -566]} piel="#BE855A" manga="#B93931" corta mano={null} r={[31, 23, 16]} />
-      <ManoAlto x={160} y={-566} piel="#BE855A" rot={22} s={1.05} />
+      <BrazoLado hombro={[-14, -528]} codo={codoAtras} muneca={atras} piel="#BE855A" manga="#B93931" corta mano={null} r={[31, 23, 16]} />
+      <ManoAlto x={atras[0]} y={atras[1]} piel="#BE855A" rot={22 + baja} s={1.05} />
       <Pierna cadera={[-30, -322]} rodilla={[-70, -178]} tobillo={[-62, -44]} color="#9C8158" zapato="#653F25" suela="#3D2718" />
       <Union color={pant} formas={['M-94 -326 a82 62 0 1 0 164 0 a82 62 0 1 0 -164 0 Z', 'M-56 -392 C-112 -410 -164 -374 -162 -320 C-160 -270 -124 -244 -80 -250 C-42 -260 -4 -294 -2 -328 Z', tramo([8, -318], 56, [74, -190], 40), tramo([74, -190], 40, [96, -68], 29)]} />
       {/* pie de adelante dando el paso hacia atras: se calza sobre el tobillo */}
@@ -452,16 +455,16 @@ export const CunadoRetrocede = ({ expresion = 'preocupado', habla = null, uid = 
       <path d="M-112 -246 Q-86 -244 -64 -262" {...linea} strokeWidth={5} />
       <path d={tramo([-40, -572], 46, [-38, -646], 40)} fill={piel} {...S} />
       <g transform="rotate(-12 0 -330)"><TorsoCunado uid={uid} /></g>
-      <g transform="translate(-34,-716) rotate(-6)"><CabezaCunado e={e} habla={habla} uid={uid} mirada={[0.8, -0.1]} /></g>
-      <BrazoLado hombro={[-48, -522]} codo={[24, -416]} muneca={[130, -446]} piel={piel} manga={camisa} corta tapa mano={null} r={[34, 25, 18]} />
-      <ManoAlto x={130} y={-446} piel={piel} rot={30} s={1.15} />
+      <g transform={`translate(-34,-716) rotate(${-6 + cabeceo})`}><CabezaCunado e={e} habla={habla} uid={uid} mirada={[0.8, -0.1]} /></g>
+      <BrazoLado hombro={[-48, -522]} codo={codo} muneca={frente} piel={piel} manga={camisa} corta tapa mano={null} r={[34, 25, 18]} />
+      <ManoAlto x={frente[0]} y={frente[1]} piel={piel} rot={30 + baja} s={1.15} />
     </g>
   );
 };
 
 /* ===================== DON LUCHO revisa el motor con matraca y dado ===================== */
-export const LuchoRevisa = ({ expresion = 'feliz', habla = null, uid = 'p' }) => {
-  const e = EXPRESIONES[expresion];
+export const LuchoRevisa = ({ expresion = 'feliz', habla = null, uid = 'p', cierre = 0, cabeceo = 0, matraca = 0 }) => {
+  const e = cara(expresion, cierre);
   const piel = '#B9784F', cana = '#D7D9E0', azul = '#0F4EC2', azulSombra = '#0B3C98';
   const torso = 'M-70 -344 C-106 -420 -102 -536 -52 -592 Q-24 -620 16 -612 C60 -602 82 -560 88 -516 C112 -470 112 -396 88 -328 Q12 -302 -70 -344 Z';
   return (
@@ -471,7 +474,7 @@ export const LuchoRevisa = ({ expresion = 'feliz', habla = null, uid = 'p' }) =>
       <BrazoLado hombro={[130, -482]} codo={[190, -420]} muneca={[286, -435]} piel="#A66B45" manga="#A66B45" mano={null} r={[32, 25, 21]} />
       {/* boca de la manga corta, asomada por delante del pecho */}
       <path d="M138 -496 C168 -478 190 -464 213 -448 Q221 -423 209 -396 L150 -386 Z" fill="#B7C1D6" {...S} />
-      <ManoMatraca x={352} y={-446} piel="#A66B45" />
+      <g transform={matraca ? `rotate(${matraca} 290 -436)` : undefined}><ManoMatraca x={352} y={-446} piel="#A66B45" /></g>
       <Pierna cadera={[-26, -322]} rodilla={[-62, -180]} tobillo={[-96, -44]} color={azulSombra} zapato="#46362A" suela="#1F1813" />
       <Union color={azul} formas={['M-78 -330 a74 58 0 1 0 148 0 a74 58 0 1 0 -148 0 Z', tramo([8, -318], 54, [32, -172], 40), tramo([32, -172], 40, [8, -44], 30)]} />
       <Zapato x={8} color="#5B4636" suela="#2E241D" />
@@ -490,7 +493,7 @@ export const LuchoRevisa = ({ expresion = 'feliz', habla = null, uid = 'p' }) =>
         <circle cx={46} cy={-506} r={11} fill={AM} {...S} strokeWidth={4} />
       </g>
       {/* cabeza de perfil */}
-      <g transform="translate(244,-602) rotate(8)">
+      <g transform={`translate(244,-602) rotate(${8 + cabeceo})`}>
         <path d="M-92 -10 C-98 -80 -48 -112 6 -110 C66 -108 90 -74 86 -30 C84 -6 88 20 86 46 C82 90 50 114 12 112 C-30 110 -58 90 -70 66 C-86 46 -90 20 -92 -10 Z" fill={piel} {...S} />
         <path d="M-90 -44 C-112 -6 -102 50 -66 68 C-62 44 -40 38 -44 16 C-30 -8 -42 -34 -60 -46 Z" fill={cana} {...S} />
         <OrejaLado x={-44} y={16} piel={piel} s={1.15} />
