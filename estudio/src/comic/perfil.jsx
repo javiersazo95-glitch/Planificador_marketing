@@ -294,8 +294,10 @@ const ManoCelular = ({ piel, k = 1.24 }) => {
 };
 
 /* ===================== SEBA de perfil, mira el celular ===================== */
-export const SebaCelular = ({ expresion = 'feliz', habla = null, uid = 'p' }) => {
-  const e = EXPRESIONES[expresion];
+export const SebaCelular = ({ expresion = 'feliz', habla = null, uid = 'p', cierre = 0, cabeceo = 0, brazo = 0, toque = 0 }) => {
+  const e = cara(expresion, cierre);
+  /* brazo: grados que baja el celular desde la pose aprobada; toque: cuanto se hunde al tocar la pantalla */
+  const gira = brazo ? `rotate(${brazo} -14 -540)` : undefined;
   const piel = '#EDB48C', poleron = '#2E7D6B', jean = '#4C6A92';
   return (
     <g>
@@ -309,12 +311,14 @@ export const SebaCelular = ({ expresion = 'feliz', habla = null, uid = 'p' }) =>
       <path d="M-30 -596 Q8 -560 52 -588 Q30 -612 4 -610 Q-18 -610 -30 -596 Z" fill="#256757" {...S} />
       <path d="M42 -576 Q58 -540 52 -496" {...linea} stroke="#fff" strokeWidth={9} />
       {/* cabeza inclinada mirando la pantalla */}
-      <g transform="translate(34,-716) rotate(9)"><CabezaSeba e={e} habla={habla} uid={uid} mirada={[0.75, 0.55]} /></g>
+      <g transform={`translate(34,-716) rotate(${9 + cabeceo})`}><CabezaSeba e={e} habla={habla} uid={uid} mirada={[0.75, 0.55]} /></g>
       {/* brazo derecho (el de adelante): codo pegado al cuerpo y el celular frente a la cara */}
+      <g transform={gira}>
       <BrazoLado hombro={[-14, -540]} codo={[24, -398]} muneca={[94, -451]} piel={piel} manga={poleron} mano={null} tapa r={[36, 27, 19]} />
       {/* puno recto de la manga, donde nace la mano */}
       <path d="M77 -466 L102 -486 L129 -447 L103 -431 Z" fill="#215C4F" {...S} />
-      <ManoCelular piel={piel} />
+      <g transform={toque ? `translate(${toque * 3},${toque * 5})` : undefined}><ManoCelular piel={piel} /></g>
+      </g>
     </g>
   );
 };

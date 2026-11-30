@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, delayRender, continueRender, Img, staticFile } from 'remotion';
 import { Entrada, AutoCapo, Caja, CajaAbierta, Boleta, Globo, Cartel } from './cap1.jsx';
-import { CunadoInclinado, SebaRasca, SebaSentado, CataMuestra } from './perfil.jsx';
+import { CunadoInclinado, SebaRasca, SebaSentado, SebaCelular, CataMuestra } from './perfil.jsx';
 import { L } from './personaje.jsx';
 import HABLA from './habla.json';
 
@@ -228,6 +228,64 @@ export const Cap1E3 = () => {
         <div style={{ position: 'absolute', left: 110, top: 652, background: AM, border: `7px solid ${L}`, padding: '4px 24px', fontSize: 36, fontWeight: 800, transform: `rotate(-2deg) scale(${direccion})`, boxShadow: `7px 7px 0 ${L}` }}>repuestop.cl/fallas</div>
       ) : null}
       <div style={{ position: 'absolute', right: 70, top: 112, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- escena 4: Seba abre RepuesTop: «Voy a contar lo que le pasa» y la camara entra al celular ---------- */
+export const E4 = { total: 100, voz: 14, toques: [58, 66, 74], entra: 80 };
+
+export const Cap1E4 = () => {
+  useFuente();
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const rebote = (desde, damping = 12, stiffness = 180) => spring({ frame: f - desde, fps, config: { damping, stiffness, mass: 0.7 } });
+  const tramo = (en, a) => interpolate(f, en, a, { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const habla = boca('v4', f, E4.voz);
+  const fin = E4.voz + HABLA.v4.length;
+  // saca el celular, mira a quien mira el video mientras habla y despues baja la vista para escribir
+  const sube = spring({ frame: f - 2, fps, config: { damping: 12, stiffness: 110, mass: 0.8 } });
+  const brazo = 30 * (1 - sube);
+  const cabeceo = tramo([0, 8, E4.voz - 2, E4.voz + 4, fin - 2, fin + 8], [-6, -6, 0, -5, -5, 3]) + 3 * (habla ?? 0);
+  const toque = E4.toques.reduce((m, a) => (f >= a && f < a + 6 ? Math.sin(((f - a) / 6) * Math.PI) : m), 0);
+  const globo = rebote(E4.voz - 3, 17, 220);
+  const cartel = rebote(-4, 12, 170);
+  // camara: acercamiento suave y al final entra a la pantalla del celular
+  const celular = [623, 1197];
+  const mete = tramo([E4.entra, E4.total - 2], [0, 1]) ** 2.2;
+  const zoom = 1 + 0.04 * tramo([0, E4.entra], [0, 1]) + 8 * mete;
+  const cx = celular[0] + (540 - celular[0]) * Math.min(1, mete * 1.6);
+  const cy = celular[1] + (960 - celular[1]) * Math.min(1, mete * 1.6);
+  const fuera = tramo([E4.entra - 4, E4.entra + 2], [1, 0]);
+  const sinGlobo = tramo([E4.entra - 9, E4.entra - 2], [1, 0]);
+  const blanco = tramo([E4.total - 7, E4.total - 1], [0, 1]);
+  return (
+    <AbsoluteFill style={{ fontFamily: FUENTE, color: L, background: '#BFE0F7' }}>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+        <g transform={`translate(${cx},${cy}) scale(${zoom}) translate(${-celular[0]},${-celular[1]})`}>
+          <Entrada />
+          <g transform={`translate(400,1850) scale(1.2,${1.2 * (1 + 0.005 * Math.sin(f / 9))})`}>
+            <SebaCelular uid="cel" habla={habla} cierre={parpadeo(f, [6, 54])} cabeceo={cabeceo} brazo={brazo} toque={toque} />
+          </g>
+          {/* aros donde toca la pantalla */}
+          {E4.toques.map((a) => (f >= a + 2 && f < a + 14 ? (
+            <g key={a} fill="none" opacity={1 - (f - a - 2) / 12}>
+              <circle cx={624} cy={1180} r={10 + (f - a - 2) * 4} stroke={L} strokeWidth={11} />
+              <circle cx={624} cy={1180} r={10 + (f - a - 2) * 4} stroke={AM} strokeWidth={6} />
+            </g>
+          ) : null))}
+          {f >= E4.voz - 3 ? (
+            <g opacity={sinGlobo} transform={`translate(660,1062) scale(${globo}) translate(-660,-1062)`}>
+              <Globo x={440} y={520} w={580} h={190} letra={52} cola={[680, 614, 1062]} lineas={['Voy a contar', 'lo que le pasa.']} />
+            </g>
+          ) : null}
+        </g>
+      </svg>
+      <AbsoluteFill style={{ opacity: fuera, transform: `scale(${0.9 + 0.1 * cartel})`, transformOrigin: '540px 280px' }}>
+        <Cartel top={190}>Seba abre RepuesTop<br /><span style={{ color: AZ, fontStyle: 'italic' }}>y cuenta la falla.</span></Cartel>
+      </AbsoluteFill>
+      <div style={{ opacity: fuera, position: 'absolute', right: 90, top: 400, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
+      <AbsoluteFill style={{ background: '#fff', opacity: blanco }} />
     </AbsoluteFill>
   );
 };
