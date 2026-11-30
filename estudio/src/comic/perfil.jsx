@@ -320,8 +320,10 @@ export const SebaCelular = ({ expresion = 'feliz', habla = null, uid = 'p' }) =>
 };
 
 /* ===================== CATA de perfil, muestra el celular ===================== */
-export const CataMuestra = ({ expresion = 'feliz', habla = null, uid = 'p' }) => {
-  const e = EXPRESIONES[expresion];
+export const CataMuestra = ({ expresion = 'feliz', habla = null, uid = 'p', cierre = 0, cabeceo = 0, brazo = 0 }) => {
+  const e = cara(expresion, cierre);
+  /* brazo: grados que baja el celular desde la pose aprobada (gira desde el hombro) */
+  const gira = brazo ? `rotate(${brazo} -4 -508)` : undefined;
   const piel = '#9A6240', pelo = '#1F1512', pant = '#26324F', sombra = '#D9A900';
   const chaqueta = 'M-48 -330 C-58 -410 -70 -498 -44 -540 Q-26 -568 2 -570 L22 -568 C52 -556 68 -522 66 -486 C64 -448 48 -420 48 -388 L52 -330 Q2 -316 -48 -330 Z';
   return (
@@ -340,7 +342,7 @@ export const CataMuestra = ({ expresion = 'feliz', habla = null, uid = 'p' }) =>
       {/* solapa: una sola pieza, limpia */}
       <path d="M-20 -566 Q2 -556 24 -569 L50 -546 L22 -526 Q12 -548 -20 -566 Z" fill={sombra} {...S} />
       {/* cabeza de perfil */}
-      <g transform="translate(14,-694)">
+      <g transform={`translate(14,-694) rotate(${cabeceo})`}>
         {/* cola de pelo */}
         <path d="M-84 -78 C-152 -110 -206 -50 -178 18 C-164 52 -176 80 -206 94 C-148 124 -94 82 -100 34 C-106 4 -96 -18 -76 -30 Z" fill={pelo} {...S} />
         <path d="M-86 -10 C-90 -78 -40 -108 10 -104 C62 -100 82 -64 80 -24 C78 -4 82 14 80 40 C76 80 52 108 20 108 C-20 108 -48 90 -62 66 C-76 48 -84 20 -86 -10 Z" fill={piel} {...S} />
@@ -356,7 +358,7 @@ export const CataMuestra = ({ expresion = 'feliz', habla = null, uid = 'p' }) =>
         <BocaLado x={56} y={72} habla={habla} tipo={e.boca} />
       </g>
       {/* brazo de adelante con el celular a la vista */}
-      <BrazoLado hombro={[-4, -508]} codo={[48, -414]} muneca={[136, -438]} piel={piel} manga={AM} puno={sombra} mano={null} tapa r={[29, 22, 16]} />
+      <g transform={gira}><BrazoLado hombro={[-4, -508]} codo={[48, -414]} muneca={[136, -438]} piel={piel} manga={AM} puno={sombra} mano={null} tapa r={[29, 22, 16]} /></g>
       {/* cartera: la correa pasa por el hombro y el bolso descansa en la cadera */}
       <path d="M-16 -561 C-40 -536 -56 -470 -64 -388" {...linea} strokeWidth={21} />
       <path d="M-16 -561 C-40 -536 -56 -470 -64 -388" {...linea} stroke="#0F4EC2" strokeWidth={9} />
@@ -364,6 +366,7 @@ export const CataMuestra = ({ expresion = 'feliz', habla = null, uid = 'p' }) =>
       <path d="M-112 -388 Q-66 -402 -20 -388 L-24 -356 Q-66 -330 -108 -356 Z" fill="#0B3C98" {...S} />
       <circle cx={-66} cy={-348} r={9} fill={AM} {...S} strokeWidth={4} />
       {/* mano y celular */}
+      <g transform={gira}>
       <path d="M126 -452 C142 -478 190 -470 196 -444 C192 -418 150 -410 130 -424 Z" fill={piel} {...S} />
       <g transform="translate(184,-490) rotate(9)" {...S}>
         <rect x={-44} y={-82} width={88} height={164} rx={17} fill={L} />
@@ -374,6 +377,7 @@ export const CataMuestra = ({ expresion = 'feliz', habla = null, uid = 'p' }) =>
       </g>
       {[-478, -452].map((y) => <path key={y} d={tramo([222, y], 10, [204, y + 4], 11)} fill={piel} {...S} />)}
       <path d={tramo([142, -438], 15, [170, -466], 11)} fill={piel} {...S} />
+      </g>
     </g>
   );
 };

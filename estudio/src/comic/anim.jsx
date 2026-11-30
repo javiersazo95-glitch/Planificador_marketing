@@ -1,9 +1,9 @@
 // Movimiento del capitulo 1, escena por escena. Parte de los dibujos aprobados (cap1.jsx / perfil.jsx):
 // solo se mueven boca, parpados, cabeza, manos, objetos y camara. La boca sigue la voz (habla.json).
 import React, { useEffect, useState } from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, delayRender, continueRender } from 'remotion';
+import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, delayRender, continueRender, Img, staticFile } from 'remotion';
 import { Entrada, AutoCapo, Caja, CajaAbierta, Boleta, Globo, Cartel } from './cap1.jsx';
-import { CunadoInclinado, SebaRasca, SebaSentado } from './perfil.jsx';
+import { CunadoInclinado, SebaRasca, SebaSentado, CataMuestra } from './perfil.jsx';
 import { L } from './personaje.jsx';
 import HABLA from './habla.json';
 
@@ -163,6 +163,71 @@ export const Cap1E2 = () => {
       </svg>
       <Cartel top={200}>{palabra(0, 'Batería,')} {palabra(1, 'bujías,')} {palabra(2, 'filtro…')}<br /><span style={{ color: AZ, fontStyle: 'italic' }}>{palabra(3, 'y nada.')}</span></Cartel>
       <div style={{ position: 'absolute', right: 90, top: 410, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- escena 3: Cata muestra Fallas: «Cuenta la falla en RepuesTop antes de comprar otro repuesto» ---------- */
+export const E3 = { total: 128, pantalla: 12, voz: 18, linea2: 26, linea3: 56 };
+
+export const Cap1E3 = () => {
+  useFuente();
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const rebote = (desde, damping = 12, stiffness = 180) => spring({ frame: f - desde, fps, config: { damping, stiffness, mass: 0.7 } });
+  const tramo = (en, a) => interpolate(f, en, a, { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const habla = boca('v3', f, E3.voz);
+  const nombre = E3.voz + E3.linea2; // cuadro en que dice «RepuesTop»
+  // Cata levanta el celular y marca con el brazo el nombre y el final de la frase
+  const sube = spring({ frame: f - 3, fps, config: { damping: 10, stiffness: 120, mass: 0.8 } });
+  const golpe = (en) => (f >= en && f < en + 12 ? -7 * Math.sin(((f - en) / 12) * Math.PI) : 0);
+  const brazo = 34 * (1 - sube) + golpe(nombre) + golpe(E3.voz + E3.linea3);
+  const cabeceo = -2 * Math.sin(f / 11) + 4 * (habla ?? 0);
+  // Seba deja de rascarse y se sorprende al ver la pantalla
+  const ve = E3.pantalla + 8;
+  const sorprendido = f >= ve;
+  const brinco = f >= ve && f < ve + 10 ? -26 * Math.sin(((f - ve) / 10) * Math.PI) : 0;
+  const ganas = tramo([ve - 3, ve + 1], [1, 0]);
+  const rasca = [7 * Math.sin(f * 1.25) * ganas, 9 * Math.sin(f * 1.25 + 0.9) * ganas];
+  const inclina = tramo([ve, ve + 8, nombre + 4, nombre + 14], [0, -4, -4, 5]);
+  const respira = (fase) => 1 + 0.005 * Math.sin(f / 9 + fase);
+  const zoom = 1 + 0.028 * tramo([0, E3.total], [0, 1]);
+  const globo = rebote(E3.voz - 3, 17, 220);
+  const panel = spring({ frame: f - E3.pantalla, fps, config: { damping: 19, stiffness: 130, mass: 0.8 } });
+  const direccion = rebote(nombre, 11, 200);
+  const linea = (en, texto) => <tspan opacity={tramo([en - 1, en + 4], [0, 1])}>{texto}</tspan>;
+  return (
+    <AbsoluteFill style={{ fontFamily: FUENTE, color: L, background: '#BFE0F7' }}>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+        <g transform={`translate(540,1300) scale(${zoom}) translate(-540,-1300)`}>
+          <Entrada />
+          <g transform={`translate(868,${1850 + brinco}) scale(-0.95,${0.95 * respira(1.7)})`}>
+            <SebaRasca uid="e3" expresion={sorprendido ? 'sorpresa' : 'preocupado'} cierre={parpadeo(f, [8, 66, 112])} cabeceo={inclina} rasca={rasca} />
+          </g>
+          <g transform={`translate(262,1850) scale(1.12,${1.12 * respira(0)})`}>
+            <CataMuestra uid="e3" habla={habla} cierre={parpadeo(f, [34, 104])} cabeceo={cabeceo} brazo={brazo} />
+          </g>
+          {f >= E3.voz - 3 ? (
+            <g transform={`translate(430,1110) scale(${globo}) translate(-430,-1110)`}>
+              <Globo x={396} y={745} w={634} h={240} letra={47} cola={[500, 418, 1128]} lineas={[
+                linea(E3.voz, 'Cuenta la falla en'), linea(nombre, 'RepuesTop antes de'), linea(E3.voz + E3.linea3, 'comprar otro repuesto.'),
+              ]} />
+            </g>
+          ) : null}
+        </g>
+      </svg>
+      {/* la pantalla real de Fallas sale del celular de Cata y se agranda */}
+      {f >= E3.pantalla ? (
+        <AbsoluteFill style={{ transformOrigin: '468px 1301px', transform: `scale(${panel}) rotate(${(1 - panel) * 14}deg)` }}>
+          <div style={{ position: 'absolute', left: 70, top: 180, width: 920, border: `10px solid ${L}`, borderRadius: 42, overflow: 'hidden', background: '#fff', boxShadow: `12px 12px 0 ${L}`, lineHeight: 0 }}>
+            <Img src={staticFile('comic/fallas_arriba.png')} style={{ width: 920, display: 'block' }} />
+          </div>
+        </AbsoluteFill>
+      ) : null}
+      {f >= nombre ? (
+        <div style={{ position: 'absolute', left: 110, top: 652, background: AM, border: `7px solid ${L}`, padding: '4px 24px', fontSize: 36, fontWeight: 800, transform: `rotate(-2deg) scale(${direccion})`, boxShadow: `7px 7px 0 ${L}` }}>repuestop.cl/fallas</div>
+      ) : null}
+      <div style={{ position: 'absolute', right: 70, top: 112, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
     </AbsoluteFill>
   );
 };

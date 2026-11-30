@@ -14,7 +14,7 @@ import { EscenaMeson, ESCENA_MESON_FRAMES } from './reel_tiendas.jsx';
 import { ReelTiendas, REEL_TIENDAS_FRAMES } from './reel_tiendas_b.jsx';
 import { PortadaTiendas, PortadaTalleres } from './portadas_reels.jsx';
 import { EscenaTaller, ESCENA_TALLER_FRAMES } from './reel_talleres.jsx';
-import { Cap1E1, E1, Cap1E2, E2 } from './comic/anim.jsx';
+import { Cap1E1, E1, Cap1E2, E2, Cap1E3, E3 } from './comic/anim.jsx';
 import { registerRoot, Composition, Still, AbsoluteFill, Sequence, Img, staticFile, useCurrentFrame, interpolate } from 'remotion';
 
 // Paleta oficial de redes (13-nov): azul #0F4EC2, azul noche #1B2440, gris #3B4A5E, amarillo #F8C805, blanco.
@@ -93,6 +93,7 @@ const Raiz = () => (
     <Composition id="ReelManual" component={ReelManual} width={1080} height={1920} fps={FPS} durationInFrames={MANUAL_FRAMES} />
     <Composition id="ReelPatenteProd" component={ReelPatenteProd} width={1080} height={1920} fps={FPS} durationInFrames={PATENTE_PROD_FRAMES} />
     <Composition id="Cap1E2" component={Cap1E2} width={1080} height={1920} fps={FPS} durationInFrames={E2.total} />
+    <Composition id="Cap1E3" component={Cap1E3} width={1080} height={1920} fps={FPS} durationInFrames={E3.total} />
     <Composition id="Cap1E1" component={Cap1E1} width={1080} height={1920} fps={FPS} durationInFrames={E1.total} />
     <Still id="Lamina" component={Lamina} width={1080} height={1350} />
   </>
