@@ -1,0 +1,40 @@
+"""Pone voz y efectos a las escenas animadas del comic (capitulo 1), una por una para aprobarlas.
+
+out/comic/e<N>_mudo.mp4 -> out/comic/e<N>.mp4. Los tiempos van en segundos y calzan con src/comic/anim.jsx.
+Render: npx remotion render src/index.jsx Cap1E1 out/comic/e1_mudo.mp4 --browser-executable="C:/Program Files/Google/Chrome/Application/chrome.exe" --gl=swangle
+Uso (desde estudio/):  python -I mezclar_comic.py 1
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+SFX = AQUI.parent / ".claude/skills/publicidad-repuestop/plantillas/sfx"
+VOZ = AQUI / "public" / "comic" / "voz"
+OUT = AQUI / "out" / "comic"
+
+# escena: (duracion, [(voz, segundo)], [(efecto, segundo, dB)])
+ESCENAS = {
+    1: (3.5, [("v1", 39 / 30)], [("sello", 5 / 30, -14), ("pop", 14 / 30, -12), ("pop", 20 / 30, -11), ("pop", 26 / 30, -10), ("pop", 36 / 30, -15)]),
+}
+
+
+def mezclar(n):
+    total, voces, efectos = ESCENAS[n]
+    ent = ["-i", OUT / f"e{n}_mudo.mp4"]
+    fil, et = [], []
+    pistas = [(VOZ / f"{v}.mp3", t, 0) for v, t in voces] + [(SFX / f"{e}.wav", t, db) for e, t, db in efectos]
+    for k, (arch, t, db) in enumerate(pistas, 1):
+        ent += ["-i", arch]
+        ms = int(t * 1000)
+        fil.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={db}dB,adelay={ms}|{ms}[p{k}]")
+        et.append(f"[p{k}]")
+    fil.append("".join(et) + f"amix=inputs={len(et)}:normalize=0,apad=whole_dur={total},alimiter=limit=0.8,atrim=0:{total}[a]")
+    salida = OUT / f"e{n}.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *map(str, ent), "-filter_complex", ";".join(fil), "-map", "0:v", "-map", "[a]",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", str(total), str(salida)], check=True)
+    print("listo:", salida)
+
+
+if __name__ == "__main__":
+    mezclar(int(sys.argv[1]))

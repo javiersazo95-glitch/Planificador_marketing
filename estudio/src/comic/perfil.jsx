@@ -56,10 +56,24 @@ const BrazoLado = ({ hombro, codo, muneca, piel, manga, corta, puno, mano, rot =
   );
 };
 
+/* cara con parpadeo: cierre 0 = la expresion tal como se aprobo, 1 = ojo cerrado */
+const cara = (expresion, cierre = 0) => {
+  const e = EXPRESIONES[expresion];
+  return cierre ? { ...e, parpado: e.parpado + (0.97 - e.parpado) * cierre } : e;
+};
+
 /* un solo ojo, visto de lado */
 const Ojo = ({ x, y, rx, ry, e, piel, id, mirada, pestanas = false }) => {
   const tapa = y - ry + 2 * ry * e.parpado;
   const px = x + mirada[0] * (rx - e.pupila - 5), py = y + mirada[1] * (ry - e.pupila - 6) + (e.parpado > 0.3 ? 8 : 0);
+  /* ojo cerrado (solo en el parpadeo animado): parpado completo y una linea curva */
+  if (e.parpado > 0.9) return (
+    <g>
+      <ellipse cx={x} cy={y} rx={rx} ry={ry} fill={piel} stroke={L} strokeWidth={G} />
+      <path d={`M${x - rx + 2} ${y + ry * 0.12} Q${x} ${y + ry * 0.5} ${x + rx - 2} ${y + ry * 0.12}`} {...linea} />
+      {pestanas ? <path d={`M${x + rx * 0.6} ${y - ry * 0.78} l14 -15 M${x + rx * 0.9} ${y - ry * 0.45} l18 -8`} {...linea} /> : null}
+    </g>
+  );
   return (
     <g>
       <clipPath id={id}><ellipse cx={x} cy={y} rx={rx} ry={ry} /></clipPath>
@@ -149,8 +163,8 @@ const CabezaCunado = ({ e, habla, uid, mirada = [0.7, 0.25] }) => {
 };
 
 /* ===================== EL CUNADO inclinado sobre el motor ===================== */
-export const CunadoInclinado = ({ expresion = 'canchero', habla = null, inclina = 40, uid = 'p' }) => {
-  const e = EXPRESIONES[expresion];
+export const CunadoInclinado = ({ expresion = 'canchero', habla = null, inclina = 40, uid = 'p', cierre = 0, cabeceo = 0, gesto = [0, 0] }) => {
+  const e = cara(expresion, cierre);
   const piel = '#D59A6A', pelo = '#241B18', camisa = '#D9463E', pant = '#B79B6C', pantAtras = '#9C8158';
   return (
     <g>
@@ -166,9 +180,9 @@ export const CunadoInclinado = ({ expresion = 'canchero', habla = null, inclina 
       <path d={tramo([160, -512], 46, [248, -570], 40)} fill={piel} {...S} />
       <g transform={`rotate(${inclina} 0 -330)`}><TorsoCunado uid={uid} /></g>
       {/* cabeza de perfil */}
-      <g transform="translate(282,-606) rotate(10)"><CabezaCunado e={e} habla={habla} uid={uid} /></g>
+      <g transform={`translate(282,-606) rotate(${10 + cabeceo})`}><CabezaCunado e={e} habla={habla} uid={uid} /></g>
       {/* brazo de adelante: apunta dentro del motor */}
-      <BrazoLado hombro={[134, -486]} codo={[222, -424]} muneca={[312, -410]} piel={piel} manga={camisa} corta tapa mano="senala" rot={36} r={[34, 25, 18]} />
+      <BrazoLado hombro={[134, -486]} codo={[222 + gesto[0] * 0.4, -424 + gesto[1] * 0.4]} muneca={[312 + gesto[0], -410 + gesto[1]]} piel={piel} manga={camisa} corta tapa mano="senala" rot={36 + gesto[1] * 0.5} r={[34, 25, 18]} />
     </g>
   );
 };
@@ -191,8 +205,8 @@ const CabezaSeba = ({ e, habla, uid, mirada = [0.75, -0.2] }) => {
 };
 
 /* ===================== SEBA de perfil, rascandose la cabeza ===================== */
-export const SebaRasca = ({ expresion = 'preocupado', habla = null, uid = 'p' }) => {
-  const e = EXPRESIONES[expresion];
+export const SebaRasca = ({ expresion = 'preocupado', habla = null, uid = 'p', cierre = 0, cabeceo = 0, rasca = [0, 0] }) => {
+  const e = cara(expresion, cierre);
   const piel = '#EDB48C', poleron = '#2E7D6B', jean = '#4C6A92';
   return (
     <g>
@@ -210,9 +224,9 @@ export const SebaRasca = ({ expresion = 'preocupado', habla = null, uid = 'p' })
       <path d="M-30 -596 Q8 -560 52 -588 Q30 -612 4 -610 Q-18 -610 -30 -596 Z" fill="#256757" {...S} />
       <path d="M42 -576 Q58 -540 52 -496" {...linea} stroke="#fff" strokeWidth={9} />
       {/* cabeza de perfil */}
-      <g transform="translate(20,-724) rotate(-4)"><CabezaSeba e={e} habla={habla} uid={uid} /></g>
+      <g transform={`translate(20,-724) rotate(${-4 + cabeceo})`}><CabezaSeba e={e} habla={habla} uid={uid} /></g>
       {/* brazo de adelante: se rasca la nuca */}
-      <BrazoLado hombro={[-14, -540]} codo={[-146, -558]} muneca={[-108, -682]} piel={piel} manga={poleron} puno="#215C4F" mano="abierta" rot={214} flip tapa r={[36, 27, 19]} />
+      <BrazoLado hombro={[-14, -540]} codo={[-146, -558]} muneca={[-108 + rasca[0], -682 + rasca[1]]} piel={piel} manga={poleron} puno="#215C4F" mano="abierta" rot={214 + rasca[0] * 0.8} flip tapa r={[36, 27, 19]} />
     </g>
   );
 };

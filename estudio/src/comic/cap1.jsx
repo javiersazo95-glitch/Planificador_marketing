@@ -76,7 +76,7 @@ export const AutoCapo = ({ color = '#3F86C9', sombra = '#2F6DA8' }) => (
 );
 
 /* Cajas de repuestos ya comprados */
-const Caja = ({ x, y, rot = 0, n }) => (
+export const Caja = ({ x, y, rot = 0, n }) => (
   <g transform={`translate(${x},${y}) rotate(${rot})`} {...S}>
     <rect x={-72} y={-92} width={144} height={92} rx={8} fill="#C99763" />
     <rect x={-16} y={-92} width={32} height={34} fill="#E7C99A" strokeWidth={5} />

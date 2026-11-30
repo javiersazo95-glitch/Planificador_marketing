@@ -71,13 +71,15 @@ POV 2 **aprobado** el 29-nov: `cap1_pov2_diagnostico.png`. Con eso quedan aproba
 
 | Orden | Personaje | Voz (ElevenLabs) | Frase | Estado |
 |---|---|---|---|---|
-| 1 | Cuñado | Cristian Cornejo | «Eso es el alternador.» (el globo dice «Es el alternador.»: igualarlo) | Grabada (R1) · `01_cunado_eso_es_el_alternador.mp3` |
+| 1 | Cuñado | Cristian Cornejo | «Eso es el alternador.» (en el video el globo ya dice lo mismo) | Grabada (R1) · `01_cunado_eso_es_el_alternador.mp3` |
 | 2 | Seba | Ignacio – Natural Chilean, unhurried pace | «Ya cambié… tres.» | Grabada (R1) · `02_seba_ya_cambie_tres.mp3` |
-| 3 | Cata | Catalina – Chilean Spanish | «Cuenta la falla en RepuesTop antes de comprar otro repuesto.» (escribir «Repués Top» al generar) | Generada 29-nov, por aprobar · `03_cata_cuenta_la_falla.mp3` |
-| 4 | Seba | Ignacio – Natural Chilean | «Voy a contar lo que le pasa.» | Generada 29-nov, por aprobar · `04_seba_voy_a_contar.mp3` |
-| 6 | Seba | Ignacio – Natural Chilean | «¡Ya me llegó un diagnóstico!» | Generada 29-nov, por aprobar · `06_seba_ya_me_llego_diagnostico.mp3` |
-| 7 | Don Lucho | A: Diego – Deep Narrative (recomendada) o B: Edgar – Rich, Serious and Steady | «Vamos a revisarlo con calma.» | Por elegir · `07_lucho_vamos_a_revisarlo_A_diego.mp3` / `..._B_edgar.mp3` |
-| 7 | Cuñado | Cristian Cornejo | «Yo dije que podía ser eléctrico.» Debe cerrar con punto final, sin sonar a pregunta | Rehecha 29-nov (el tono baja al final), por aprobar · `07_cunado_yo_dije_electrico_v2.mp3`. La toma vieja `07_cunado_yo_dije_electrico.mp3` no se usa |
+| 3 | Cata | Catalina – Chilean Spanish | «Cuenta la falla en RepuesTop antes de comprar otro repuesto.» (escribir «Repués Top» al generar) | Aprobada 30-nov · `03_cata_cuenta_la_falla.mp3` |
+| 4 | Seba | Ignacio – Natural Chilean | «Voy a contar lo que le pasa.» | Aprobada 30-nov · `04_seba_voy_a_contar.mp3` |
+| 6 | Seba | Ignacio – Natural Chilean | «¡Ya me llegó un diagnóstico!» | Aprobada 30-nov · `06_seba_ya_me_llego_diagnostico.mp3` |
+| 7 | Don Lucho | Diego – Deep Narrative (opción A, elegida) | «Vamos a revisarlo con calma.» | Aprobada 30-nov · `07_lucho_vamos_a_revisarlo_A_diego.mp3` |
+| 7 | Cuñado | Cristian Cornejo | «Yo dije que podía ser eléctrico.» Debe cerrar con punto final, sin sonar a pregunta | Rehecha 29-nov (el tono baja al final), aprobada 30-nov · `07_cunado_yo_dije_electrico_v2.mp3`. La toma vieja `07_cunado_yo_dije_electrico.mp3` no se usa |
 
 El POV 5 va sin voz (sonido de teclado). Cierre L2 ya tiene voz. Sin narrador. Copias en Drive `contenido/2026-11-26-reel-comic-cap1/voces/`.
 
+## Movimiento (30-nov)
+Se anima escena por escena y se aprueba cada una. Código `estudio/src/comic/anim.jsx` (boca según `habla.json`, hecho con `python -I comic_habla.py`); voces en `estudio/public/comic/voz/`; sonido `estudio/mezclar_comic.py`. Videos en Drive `.../2026-11-26-reel-comic-cap1/movimiento/`. Escena 1: en revisión (`cap1_mov_escena1.mp4`).
