@@ -9,9 +9,13 @@
   "estado": "en_produccion",
   "archivos": [
     "conocimiento/personajes_comic.md",
-    "estudio/src/comic/cap1.jsx"
+    "estudio/src/comic/anim.jsx",
+    "estudio/mezclar_comic.py",
+    "estudio/montar_comic.py",
+    "contenido/2026-11-26-reel-comic-cap1/final/reel_comic_cap1_v1.mp4",
+    "contenido/2026-11-26-reel-comic-cap1/final/texto_post.md"
   ],
-  "notas": "Escena 1 de 5 en revision. Se aprueba escena por escena.",
+  "notas": "30-nov: video completo v1 (32 s) en revision, Drive contenido/2026-11-26-reel-comic-cap1/final/. No publicar hasta el si del equipo y hasta que haya al menos un taller publicado en produccion (30-nov: 0).",
   "resultado": null,
   "historial": [
     {
