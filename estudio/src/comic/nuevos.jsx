@@ -36,72 +36,84 @@ const NAVY = '#1E2F5C', NAVY2 = '#16244A', CAPA = '#2563D9', CAPA2 = '#1A47A8';
 export const Repuestin = ({ expresion = 'feliz', habla = null, uid = 'r', mirada = [0.35, 0], vuelo = 0 }) => {
   const e = EXPRESIONES[expresion];
   const id = `repuestin-${expresion}-${uid}`;
-  const piel = '#F2C29A', pelo = '#FAFBFD', peloS = '#C9CFDA', cana = '#FFFFFF', canaS = '#C9CFDA', cejas = '#F1F3F7';
-  const h = [[-112, -548], [118, -548]];
+  const piel = '#F5C9A0', blanco = '#FFFFFF', gris = '#C9CFDA';
+  const h = [[-114, -552], [120, -552]];
   const comun = { piel, manga: NAVY, puno: NAVY2 };
-  const pa = { codo: [h[0][0] - 96, h[0][1] + 94], muneca: [h[0][0] - 14, h[0][1] + 162], mano: 'puno' };
-  const pb = { codo: [h[1][0] + 92, h[1][1] + 78], muneca: [h[1][0] + 128, h[1][1] - 12], mano: 'pulgar' };
+  /* como la mascota: pulgar arriba con la mano de la izquierda y la otra en la cintura */
+  const pa = { codo: [-200, -468], muneca: [-178, -592], mano: 'pulgar', flip: true };
+  const pb = { codo: [216, -452], muneca: [140, -384], mano: 'puno', flip: true };
   const ola = vuelo * 30;
+  const ojosCerrados = e.boca === 'risa' && habla === null;
   return (
     <g>
-      <Sombra rx={200} />
-      {/* capa: sale de los hombros y flamea hacia atras (izquierda) */}
-      <path d={`M-100 -566 C-200 -470 ${-290 - ola} -300 ${-330 - ola} -120 Q${-250 - ola} -150 ${-200 - ola} -96 Q${-140} -140 -90 -110 L-60 -300 Z`} fill={CAPA} {...S} />
-      <path d={`M-96 -540 C-170 -440 ${-230 - ola} -310 ${-262 - ola} -150`} {...linea} stroke={CAPA2} strokeWidth={14} />
-      {/* piernas del overol, con bolsillos */}
-      <Tubo d="M-60 -330 L-66 -50" color={NAVY} w={92} />
-      <Tubo d="M60 -330 L66 -50" color={NAVY} w={92} />
-      <rect x={-102} y={-250} width={50} height={64} rx={8} fill={NAVY2} {...S} strokeWidth={5} />
-      <rect x={70} y={-250} width={50} height={64} rx={8} fill={NAVY2} {...S} strokeWidth={5} />
-      <path d="M-66 -120 L-66 -60 M66 -120 L66 -60" {...linea} stroke="#C9D3EA" strokeWidth={4} />
-      <Zapato x={-66} color="#5B4030" suela="#2E241D" />
-      <Zapato x={72} color="#5B4030" suela="#2E241D" />
+      <Sombra rx={210} />
+      {/* capa: flamea hacia la derecha, forro mas claro */}
+      <path d={`M112 -570 C230 -530 ${310 + ola} -410 ${350 + ola} -250 C${320 + ola} -226 ${282 + ola} -256 ${250 + ola} -226 C${222 + ola / 2} -200 190 -238 160 -236 L140 -330 Z`} fill={CAPA} {...S} />
+      <path d={`M140 -540 C220 -500 ${280 + ola} -400 ${312 + ola} -280`} {...linea} stroke="#5B92F0" strokeWidth={14} />
+      <path d="M-104 -570 C-172 -470 -196 -320 -188 -186 Q-156 -206 -126 -186 L-112 -320 Z" fill={CAPA2} {...S} />
+      {/* piernas del overol: linea blanca al costado y bolsillos */}
+      <Tubo d="M-62 -330 L-68 -50" color={NAVY} w={96} />
+      <Tubo d="M62 -330 L68 -50" color={NAVY} w={96} />
+      <path d="M-106 -320 L-112 -64 M106 -320 L112 -64" {...linea} stroke="#E8EDF7" strokeWidth={6} />
+      <rect x={-108} y={-262} width={52} height={66} rx={8} fill={NAVY2} {...S} strokeWidth={5} />
+      <rect x={74} y={-262} width={52} height={66} rx={8} fill={NAVY2} {...S} strokeWidth={5} />
+      <Zapato x={-68} color="#5B4030" suela="#2E241D" />
+      <Zapato x={74} color="#5B4030" suela="#2E241D" />
       <Brazo hombro={h[0]} {...pa} {...comun} />
-      {/* torso del overol: guatita redonda */}
-      <path d="M-132 -566 Q0 -606 138 -566 Q196 -430 164 -310 Q0 -276 -156 -310 Q-190 -430 -132 -566 Z" fill={NAVY} {...S} />
-      <path d="M10 -590 L14 -300" {...linea} stroke="#C9D3EA" strokeWidth={5} />
-      <path d="M-160 -336 Q2 -300 168 -336 L166 -304 Q2 -268 -158 -304 Z" fill={NAVY2} {...S} />
-      <rect x={-6} y={-338} width={34} height={30} rx={5} fill="#C7CDD8" {...S} strokeWidth={5} />
-      {/* bolsillo del pecho con llave y lapiz, y nombre */}
-      <path d="M-96 -486 L-84 -540 L-64 -538 L-74 -484 Z" fill="#C7CDD8" {...S} strokeWidth={5} />
-      <circle cx={-80} cy={-548} r={14} fill="none" stroke={L} strokeWidth={14} /><circle cx={-80} cy={-548} r={14} fill="none" stroke="#C7CDD8" strokeWidth={6} />
-      <rect x={-54} y={-532} width={14} height={50} rx={4} fill={AM} {...S} strokeWidth={4} />
-      <rect x={-118} y={-492} width={108} height={70} rx={8} fill={NAVY2} {...S} strokeWidth={5} />
-      <rect x={-112} y={-478} width={96} height={30} rx={5} fill="#fff" stroke={L} strokeWidth={4} />
-      <text x={-64} y={-456} textAnchor="middle" fontFamily={FUENTE} fontWeight={800} fontSize={17} fill={AZ}>Repuestín</text>
-      {/* parche de la marca */}
-      <rect x={42} y={-496} width={96} height={62} rx={8} fill="#fff" stroke={L} strokeWidth={5} />
-      <LogoOficial x={90} y={-474} w={56} />
-      <NombreMarca x={90} y={-444} size={15} />
-      {/* cuello del overol y broche de la capa */}
-      <path d="M-70 -590 L6 -536 L-14 -604 Z M90 -590 L18 -536 L36 -606 Z" fill={NAVY} {...S} />
-      <circle cx={12} cy={-574} r={32} fill="#fff" {...S} />
-      <LogoOficial x={12} y={-574} w={46} />
+      {/* torso del overol, guatita redonda, lineas blancas a los costados */}
+      <path d="M-138 -572 Q0 -614 144 -572 Q206 -432 172 -306 Q0 -270 -164 -306 Q-198 -432 -138 -572 Z" fill={NAVY} {...S} />
+      <path d="M-150 -524 Q-182 -420 -164 -318 M160 -524 Q192 -420 172 -318" {...linea} stroke="#E8EDF7" strokeWidth={6} />
+      <path d="M10 -594 L14 -300" {...linea} stroke="#3A4C80" strokeWidth={6} />
+      <path d="M-166 -338 Q2 -300 174 -338 L172 -304 Q2 -266 -164 -304 Z" fill={NAVY2} {...S} />
+      <rect x={-6} y={-340} width={34} height={32} rx={5} fill={NAVY} {...S} strokeWidth={5} />
+      {/* bolsillo del pecho con llave y lapices, y nombre */}
+      <path d="M-98 -486 L-86 -540 L-66 -538 L-76 -484 Z" fill="#C7CDD8" {...S} strokeWidth={5} />
+      <circle cx={-82} cy={-548} r={14} fill="none" stroke={L} strokeWidth={14} /><circle cx={-82} cy={-548} r={14} fill="none" stroke="#C7CDD8" strokeWidth={6} />
+      <rect x={-56} y={-534} width={12} height={50} rx={4} fill={AM} {...S} strokeWidth={4} />
+      <rect x={-40} y={-526} width={12} height={42} rx={4} fill={AM} {...S} strokeWidth={4} />
+      <rect x={-120} y={-492} width={110} height={70} rx={8} fill={AM} {...S} strokeWidth={5} />
+      <rect x={-114} y={-478} width={98} height={30} rx={5} fill="#fff" stroke={L} strokeWidth={4} />
+      <text x={-65} y={-456} textAnchor="middle" fontFamily={FUENTE} fontWeight={800} fontSize={17} fill={NAVY}>Repuestín</text>
+      <rect x={44} y={-498} width={98} height={64} rx={8} fill="#fff" stroke={L} strokeWidth={5} />
+      <LogoOficial x={93} y={-476} w={56} />
+      <NombreMarca x={93} y={-446} size={15} />
+      {/* cuello y broche de la capa */}
+      <path d="M-104 -566 Q-40 -540 6 -536 Q60 -540 122 -566 Q60 -592 8 -594 Q-50 -592 -104 -566 Z" fill={CAPA} {...S} />
+      <path d="M-70 -590 L6 -540 L-14 -606 Z M90 -590 L18 -540 L36 -608 Z" fill={NAVY} {...S} />
+      <ellipse cx={12} cy={-552} rx={36} ry={28} fill={CAPA2} {...S} />
+      <ellipse cx={12} cy={-552} rx={26} ry={19} fill="#fff" />
+      <LogoOficial x={12} y={-552} w={40} />
       <Brazo hombro={h[1]} {...pb} {...comun} tapa />
-      {/* pelo de atras: abundante, entrecano, asoma bajo la gorra hasta la nuca */}
-      <path d="M-112 -806 C-152 -804 -164 -768 -150 -748 C-166 -730 -158 -694 -132 -688 C-116 -674 -100 -688 -96 -704 C-84 -730 -80 -772 -66 -806 Z" fill={pelo} {...S} />
-      <path d="M-136 -776 Q-146 -762 -138 -748 M-140 -726 Q-146 -710 -134 -700" {...linea} stroke={peloS} strokeWidth={5} />
-      {/* cabeza redonda, mas juvenil */}
-      <ellipse cx={12} cy={-722} rx={118} ry={122} fill={piel} {...S} />
-      <path d="M-104 -806 C-110 -776 -102 -738 -90 -716 C-80 -742 -76 -778 -64 -806 Z" fill={pelo} {...S} />
-      <path d="M-126 -760 Q-130 -732 -118 -706" {...linea} stroke={peloS} strokeWidth={5} />
-      <path d="M102 -806 C130 -796 138 -766 128 -742 C138 -736 132 -718 120 -720 C114 -742 106 -768 92 -792 Z" fill={pelo} {...S} />
-      <path d="M-100 -720 C-126 -732 -134 -692 -112 -678 C-100 -672 -92 -686 -92 -698 Z" fill={piel} {...S} />
-      <Ojos x={-8} y={-750} rx={36} ry={40} sep={72} piel={piel} e={e} id={id} mirada={mirada} />
-      {/* gorra a la medida de la cabeza: copa blanca con el logo oficial, panel y visera azules */}
-      <path d="M-112 -804 C-118 -876 -56 -900 14 -900 C88 -898 130 -864 128 -808 Q10 -836 -112 -804 Z" fill="#fff" {...S} />
-      <path d="M-112 -804 C-118 -860 -100 -884 -72 -894 C-86 -862 -88 -832 -82 -812 Z" fill={NAVY} {...S} />
-      <path d="M-6 -822 Q80 -852 174 -806 Q174 -788 148 -792 Q74 -814 -6 -806 Z" fill={NAVY} {...S} />
+      {/* cabeza: abuelito gordito, cara ancha */}
+      <path d="M-104 -804 C-152 -808 -172 -770 -156 -750 C-180 -734 -172 -698 -148 -696 C-162 -676 -142 -652 -116 -664 C-104 -686 -96 -720 -92 -760 Z" fill={blanco} {...S} />
+      <ellipse cx={14} cy={-722} rx={124} ry={120} fill={piel} {...S} />
+      <path d="M-138 -742 Q-150 -726 -142 -712 M-132 -688 Q-140 -676 -128 -668" {...linea} stroke={gris} strokeWidth={5} />
+      <path d="M108 -802 C140 -800 154 -772 138 -754 C152 -740 142 -716 124 -722 C118 -748 112 -772 98 -792 Z" fill={blanco} {...S} />
+      <path d="M-102 -724 C-128 -736 -136 -694 -114 -680 C-102 -674 -94 -688 -94 -700 Z" fill={piel} {...S} />
+      <circle cx={-56} cy={-686} r={26} fill="#F29C8A" opacity={0.5} />
+      <circle cx={124} cy={-688} r={18} fill="#F29C8A" opacity={0.5} />
+      {ojosCerrados ? (
+        <g {...linea} strokeWidth={9}>
+          <path d="M-46 -748 Q-18 -780 10 -748 M50 -750 Q76 -782 102 -750" />
+          <path d="M-54 -740 l-16 4 M-52 -728 l-14 12 M108 -744 l12 2" strokeWidth={5} />
+        </g>
+      ) : <Ojos x={-18} y={-752} rx={27} ry={31} sep={76} piel={piel} e={e} id={id} mirada={mirada} />}
+      {/* gorra a la medida: copa blanca con el logo oficial, panel y visera azules */}
+      <path d="M-114 -804 C-120 -876 -56 -900 14 -900 C88 -898 132 -864 130 -808 Q10 -836 -114 -804 Z" fill="#fff" {...S} />
+      <path d="M-114 -804 C-120 -860 -102 -884 -74 -894 C-88 -862 -90 -832 -84 -812 Z" fill={NAVY} {...S} />
+      <path d="M-6 -822 Q80 -852 176 -806 Q176 -788 150 -792 Q74 -814 -6 -806 Z" fill={NAVY} {...S} />
       <circle cx={14} cy={-900} r={10} fill={NAVY} {...S} strokeWidth={5} />
       <LogoOficial x={30} y={-872} w={56} />
       <NombreMarca x={30} y={-840} size={15} />
-      <Cejas x={-10} y={-796} sep={74} e={e} color={cejas} h={15} />
-      {/* nariz redonda, cachete y bigote corto y ordenado (la boca queda dentro de la cara) */}
-      <circle cx={-34} cy={-690} r={20} fill="#F29C8A" opacity={0.45} />
-      <ellipse cx={76} cy={-708} rx={34} ry={27} fill="#EBA57E" {...S} />
-      <path d="M-2 -664 C8 -690 44 -694 62 -680 C80 -694 118 -690 126 -662 C112 -670 100 -656 84 -662 C72 -652 58 -660 52 -664 C40 -652 20 -658 14 -662 C6 -654 0 -656 -2 -664 Z" fill={cana} {...S} />
-      <path d="M26 -674 Q42 -680 54 -674 M74 -674 Q92 -682 108 -672" {...linea} stroke={canaS} strokeWidth={5} />
-      <Boca x={44} y={-640} tipo={e.boca} habla={habla} s={0.7} />
+      {/* cejas blancas tupidas */}
+      <Cejas x={-18} y={-796} sep={76} e={e} color={blanco} h={22} w={62} />
+      {/* nariz grande y redonda */}
+      <ellipse cx={48} cy={-704} rx={44} ry={38} fill="#F0A47F" {...S} />
+      <ellipse cx={34} cy={-718} rx={12} ry={8} fill="#fff" opacity={0.6} />
+      {/* boca abierta y bigote blanco grande, con las puntas hacia arriba */}
+      <Boca x={46} y={-642} tipo={e.boca} habla={habla} s={0.66} />
+      <path d="M46 -684 C30 -700 -6 -698 -24 -684 C-44 -694 -66 -690 -74 -674 C-88 -680 -96 -694 -88 -702 C-104 -696 -104 -670 -84 -660 C-96 -646 -78 -634 -60 -642 C-40 -628 -10 -636 4 -646 C20 -636 36 -640 46 -650 C56 -640 72 -636 88 -646 C102 -636 132 -628 152 -642 C170 -634 186 -646 178 -660 C194 -668 196 -694 182 -702 C184 -690 176 -680 166 -674 C158 -690 136 -694 116 -684 C98 -698 62 -700 46 -684 Z" fill={blanco} {...S} />
+      <path d="M-4 -668 Q16 -676 34 -668 M62 -668 Q82 -678 104 -666 M-50 -664 Q-64 -660 -70 -652 M124 -662 Q144 -660 156 -652" {...linea} stroke={gris} strokeWidth={5} />
     </g>
   );
 };
@@ -132,7 +144,7 @@ export const LaminaCap1Nuevo = () => (
     <Tarjeta x={50} nombre="Don Cobra" rol="Mecánico que cobra de más" color="#D9463E" nuevo nota="El Cuñado convertido: delantal sucio, billetes en el bolsillo y pulsera de oro. Cara de malo: cejas en V y bigote enroscado.">
       <Personaje quien="cunado" expresion="picaro" pose="cintura" estafa uid="lam" mirada={[0.7, 0.3]} />
     </Tarjeta>
-    <Tarjeta x={510} nombre="Repuestín" rol="El héroe de RepuesTop" color={CAPA} nuevo nota="La mascota de la marca, más joven, con capa azul. Reemplaza a Cata: le muestra a Seba cómo pedir un diagnóstico.">
+    <Tarjeta x={510} nombre="Repuestín" rol="El héroe de RepuesTop" color={CAPA} nuevo nota="La mascota de la marca en el estilo del cómic, con capa azul. Reemplaza a Cata: le muestra a Seba cómo pedir un diagnóstico.">
       <Repuestin uid="lam" />
     </Tarjeta>
     <Tarjeta x={970} nombre="Seba" rol="El dueño del auto" color="#2E7D6B" nota="Sin cambios. Le cree al último que le habló.">
