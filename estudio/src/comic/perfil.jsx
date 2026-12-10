@@ -107,13 +107,14 @@ const OrejaLado = ({ x, y, piel, s = 1 }) => (
 const BocaLado = ({ x, y, habla, tipo }) => {
   if (habla !== null) return <path d={`M${x - 30} ${y} L${x + 20} ${y - 8} Q${x + 8} ${y + 8 + habla * 28} ${x - 12} ${y + 4 + habla * 20} Z`} fill="#5A1F2E" {...S} />;
   if (tipo === 'risa') return <path d={`M${x - 36} ${y - 8} Q${x - 8} ${y + 6} ${x + 20} ${y - 8} Q${x + 8} ${y + 28} ${x - 14} ${y + 24} Q${x - 30} ${y + 14} ${x - 36} ${y - 8} Z`} fill="#5A1F2E" {...S} />;
+  if (tipo === 'dientes') return (<g><path d={`M${x - 38} ${y - 10} Q${x - 8} ${y + 6} ${x + 24} ${y - 14} Q${x + 14} ${y + 22} ${x - 12} ${y + 20} Q${x - 32} ${y + 12} ${x - 38} ${y - 10} Z`} fill="#fff" {...S} /><path d={`M${x - 32} ${y + 2} Q${x - 6} ${y + 12} ${x + 18} ${y - 2} M${x - 22} ${y - 2} L${x - 20} ${y + 16} M${x - 6} ${y} L${x - 5} ${y + 19} M${x + 9} ${y - 5} L${x + 8} ${y + 14}`} {...linea} strokeWidth={4} /></g>);
   if (tipo === 'o') return <ellipse cx={x - 18} cy={y} rx={13} ry={18} fill="#5A1F2E" {...S} />;
   if (tipo === 'mueca') return <path d={`M${x - 34} ${y + 6} Q${x - 20} ${y - 8} ${x - 6} ${y + 4} Q${x + 8} ${y + 14} ${x + 20} ${y - 2}`} {...linea} />;
   return <path d={`M${x - 34} ${y - 8} Q${x - 24} ${y + 12} ${x + 20} ${y}`} {...linea} />;
 };
 
 /* torso del Cunado de lado, derecho. La cadera queda en (0,-330) */
-const TorsoCunado = ({ uid }) => {
+const TorsoCunado = ({ uid, estafa = false }) => {
   const camisa = '#D9463E';
   const torso = 'M-82 -342 C-124 -420 -118 -540 -58 -598 Q-26 -626 18 -620 C66 -612 82 -560 90 -524 C152 -486 168 -384 118 -318 Q20 -286 -82 -342 Z';
   const flores = [[-70, -470], [40, -430], [-48, -388], [96, -440], [66, -352], [2, -468]];
@@ -130,6 +131,12 @@ const TorsoCunado = ({ uid }) => {
         {/* tapeta y botones por el borde de adelante */}
         <path d="M58 -592 C70 -540 134 -478 134 -396 Q132 -350 106 -318" {...linea} strokeWidth={5} />
         {[[88, -522], [124, -460], [134, -386]].map(([x, y]) => <circle key={y} cx={x + 6} cy={y} r={7} fill="#fff" stroke={L} strokeWidth={4} />)}
+        {estafa ? (<g>
+          {/* babero del delantal sucio (mecanico que cobra de mas) */}
+          <path d="M22 -600 L-46 -606" {...linea} stroke={L} strokeWidth={24} /><path d="M22 -600 L-46 -606" {...linea} stroke="#6B4A33" strokeWidth={12} />
+          <path d="M18 -604 C62 -592 124 -500 142 -420 Q148 -372 126 -334 L40 -346 C40 -424 30 -520 18 -604 Z" fill="#6B4A33" {...S} />
+          <ellipse cx={92} cy={-470} rx={16} ry={10} fill="#3E2A1C" opacity={0.75} /><ellipse cx={70} cy={-392} rx={12} ry={8} fill="#3E2A1C" opacity={0.75} />
+        </g>) : null}
         <path d="M-92 -358 Q20 -304 130 -340 L116 -306 Q20 -270 -80 -322 Z" fill="#5A3A22" {...S} />
         <rect x={76} y={-336} width={40} height={32} rx={6} fill={AM} {...S} />
         {/* cuello de la camisa */}
@@ -139,7 +146,7 @@ const TorsoCunado = ({ uid }) => {
 };
 
 /* cabeza del Cunado de perfil. (0,0) = centro de la cabeza */
-const CabezaCunado = ({ e, habla, uid, mirada = [0.7, 0.25] }) => {
+const CabezaCunado = ({ e, habla, uid, mirada = [0.7, 0.25], estafa = false }) => {
   const piel = '#D59A6A', pelo = '#241B18';
   return (
     <g>
@@ -157,13 +164,18 @@ const CabezaCunado = ({ e, habla, uid, mirada = [0.7, 0.25] }) => {
         <path d="M80 -14 C100 -4 144 12 140 34 C136 56 104 52 84 46" fill={piel} {...S} />
         <path d="M44 64 C50 40 82 34 98 46 C114 38 132 50 130 76 C116 66 106 76 92 68 C76 80 58 70 44 64 Z" fill={pelo} {...S} />
         <BocaLado x={84} y={92} habla={habla} tipo={e.boca} />
+        {estafa ? (<g>
+          <path d="M24 14 Q46 24 68 12" {...linea} strokeWidth={5} opacity={0.55} />
+          <path d="M126 72 C148 70 158 50 146 40 C136 34 128 44 136 50 M46 64 C30 64 22 48 32 40 C40 34 48 42 42 48" {...linea} stroke={L} strokeWidth={20} />
+          <path d="M126 72 C148 70 158 50 146 40 C136 34 128 44 136 50 M46 64 C30 64 22 48 32 40 C40 34 48 42 42 48" {...linea} stroke={pelo} strokeWidth={9} />
+        </g>) : null}
       {e.gota ? <Gota x={96} y={-96} /> : null}
     </g>
   );
 };
 
 /* ===================== EL CUNADO inclinado sobre el motor ===================== */
-export const CunadoInclinado = ({ expresion = 'canchero', habla = null, inclina = 40, uid = 'p', cierre = 0, cabeceo = 0, gesto = [0, 0] }) => {
+export const CunadoInclinado = ({ expresion = 'canchero', habla = null, inclina = 40, uid = 'p', cierre = 0, cabeceo = 0, gesto = [0, 0], estafa = false }) => {
   const e = cara(expresion, cierre);
   const piel = '#D59A6A', pelo = '#241B18', camisa = '#D9463E', pant = '#B79B6C', pantAtras = '#9C8158';
   return (
@@ -176,13 +188,27 @@ export const CunadoInclinado = ({ expresion = 'canchero', habla = null, inclina 
       <Zapato x={4} color="#7A4E2E" suela="#4F321F" />
       <path d="M-122 -352 L-74 -332 Q-70 -298 -90 -288 Q-118 -294 -122 -352 Z" {...linea} strokeWidth={5} opacity={0.6} />
       <path d="M-90 -252 Q-64 -250 -44 -268" {...linea} strokeWidth={5} />
+      {estafa ? (<g>
+        {/* falda del delantal, cuelga del cinturon; bolsillo con billetes, llave y destornillador */}
+        <path d="M-8 -318 L104 -250 L118 -88 Q56 -70 -6 -90 Z" fill="#6B4A33" {...S} />
+        <ellipse cx={36} cy={-150} rx={18} ry={11} fill="#3E2A1C" opacity={0.75} />
+        <g transform="translate(58,-214) rotate(-12)"><rect x={-24} y={-52} width={50} height={80} rx={4} fill="#7FC46A" {...S} strokeWidth={5} /><circle cx={1} cy={-18} r={11} fill="none" stroke="#3E8A3A" strokeWidth={4} /></g>
+        <g transform="translate(80,-212) rotate(12)"><rect x={-22} y={-50} width={48} height={78} rx={4} fill="#93D37C" {...S} strokeWidth={5} /></g>
+        <path d="M34 -196 L26 -262" {...linea} stroke={L} strokeWidth={20} /><path d="M34 -196 L26 -262" {...linea} stroke="#E5483A" strokeWidth={9} />
+        <path d="M20 -206 L106 -200 L110 -132 Q62 -122 18 -134 Z" fill="#7A5640" {...S} />
+      </g>) : null}
       {/* cuello */}
       <path d={tramo([160, -512], 46, [248, -570], 40)} fill={piel} {...S} />
-      <g transform={`rotate(${inclina} 0 -330)`}><TorsoCunado uid={uid} /></g>
+      <g transform={`rotate(${inclina} 0 -330)`}><TorsoCunado uid={uid} estafa={estafa} /></g>
       {/* cabeza de perfil */}
-      <g transform={`translate(282,-606) rotate(${10 + cabeceo})`}><CabezaCunado e={e} habla={habla} uid={uid} /></g>
+      <g transform={`translate(282,-606) rotate(${10 + cabeceo})`}><CabezaCunado e={e} habla={habla} uid={uid} estafa={estafa} /></g>
       {/* brazo de adelante: apunta dentro del motor */}
       <BrazoLado hombro={[134, -486]} codo={[222 + gesto[0] * 0.4, -424 + gesto[1] * 0.4]} muneca={[312 + gesto[0], -410 + gesto[1]]} piel={piel} manga={camisa} corta tapa mano="senala" rot={36 + gesto[1] * 0.5} r={[34, 25, 18]} />
+      {estafa ? (() => {
+        const c = [222 + gesto[0] * 0.4, -424 + gesto[1] * 0.4], m = [312 + gesto[0], -410 + gesto[1]];
+        const b = mezcla(c, m, 0.8), ang = Math.atan2(m[1] - c[1], m[0] - c[0]) * 180 / Math.PI + 90;
+        return <g transform={`translate(${b[0]},${b[1]}) rotate(${ang})`}>{[-18, -6, 6, 18].map((d) => <circle key={d} cx={d} cy={0} r={7} fill="#F2C230" stroke={L} strokeWidth={4} />)}</g>;
+      })() : null}
     </g>
   );
 };
