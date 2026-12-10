@@ -33,7 +33,7 @@ export const NombreMarca = ({ x, y, size }) => (
 const NAVY = '#1E2F5C', NAVY2 = '#16244A', CAPA = '#2563D9', CAPA2 = '#1A47A8';
 
 /* ===================== REPUESTIN con capa ===================== */
-export const Repuestin = ({ expresion = 'feliz', habla = null, uid = 'r', mirada = [0.35, 0], vuelo = 0 }) => {
+export const Repuestin = ({ expresion = 'feliz', habla = null, uid = 'r', mirada = [0.35, 0], vuelo = 0, pose = 'pulgar', capa = 'der', sombra = true }) => {
   const e = EXPRESIONES[expresion];
   const id = `repuestin-${expresion}-${uid}`;
   const piel = '#F5C9A0', blanco = '#FFFFFF', gris = '#C9CFDA';
@@ -41,15 +41,18 @@ export const Repuestin = ({ expresion = 'feliz', habla = null, uid = 'r', mirada
   const comun = { piel, manga: NAVY, puno: NAVY2 };
   /* como la mascota: pulgar arriba con la mano de la izquierda y la otra en la cintura */
   const pa = { codo: [-200, -468], muneca: [-178, -592], mano: 'pulgar', flip: true };
-  const pb = { codo: [216, -452], muneca: [140, -384], mano: 'puno', flip: true };
+  /* pose 'celular': el brazo de adelante ofrece el celular con la app */
+  const pb = pose === 'celular' ? { codo: [224, -476], muneca: [300, -548], mano: 'puno', rot: -20 } : { codo: [216, -452], muneca: [140, -384], mano: 'puno', flip: true };
   const ola = vuelo * 30;
   const ojosCerrados = e.boca === 'risa' && habla === null;
   return (
     <g>
-      <Sombra rx={210} />
+      {sombra ? <Sombra rx={210} /> : null}
       {/* capa: cae de los dos hombros por detras del cuerpo y flamea a la derecha */}
+      <g transform={capa === 'izq' ? 'translate(24,0) scale(-1,1)' : undefined}>
       <path d={`M-112 -574 L124 -574 C244 -540 ${330 + ola} -410 ${372 + ola} -240 C${332 + ola} -224 ${300 + ola} -250 ${268 + ola} -222 C${236 + ola / 2} -196 200 -230 160 -200 C80 -170 0 -190 -60 -170 C-120 -150 -170 -192 -206 -168 C-216 -320 -186 -470 -112 -574 Z`} fill={CAPA} {...S} />
       <path d={`M150 -540 C232 -500 ${290 + ola} -400 ${324 + ola} -276 M-130 -520 C-170 -440 -186 -330 -184 -220`} {...linea} stroke="#5B92F0" strokeWidth={14} />
+      </g>
 
       {/* piernas del overol: linea blanca al costado y bolsillos */}
       <Tubo d="M-62 -330 L-68 -50" color={NAVY} w={96} />
@@ -83,7 +86,17 @@ export const Repuestin = ({ expresion = 'feliz', habla = null, uid = 'r', mirada
       <ellipse cx={12} cy={-552} rx={36} ry={28} fill={CAPA2} {...S} />
       <ellipse cx={12} cy={-552} rx={26} ry={19} fill="#fff" />
       <LogoOficial x={12} y={-552} w={40} />
+      {pose === 'celular' ? (
+        <g transform="translate(318,-612) rotate(14)">
+          <rect x={-46} y={-84} width={92} height={160} rx={16} fill={L} />
+          <rect x={-36} y={-72} width={72} height={128} rx={8} fill="#fff" />
+          <rect x={-30} y={-64} width={60} height={34} rx={6} fill="#E8650F" />
+          {[-18, -2, 14].map((x) => <circle key={x} cx={x} cy={-12} r={6} fill={AZ} />)}
+          <rect x={-30} y={4} width={60} height={10} rx={4} fill="#C9D3EA" /><rect x={-30} y={22} width={44} height={10} rx={4} fill="#C9D3EA" />
+        </g>
+      ) : null}
       <Brazo hombro={h[1]} {...pb} {...comun} tapa />
+
       {/* cabeza: abuelito gordito, cara ancha */}
       <path d="M-100 -808 C-134 -804 -146 -770 -136 -746 C-150 -730 -144 -702 -122 -698 C-110 -686 -98 -698 -96 -712 C-90 -740 -88 -776 -80 -808 Z" fill={blanco} {...S} />
       <ellipse cx={14} cy={-722} rx={124} ry={120} fill={piel} {...S} />

@@ -5,6 +5,7 @@ import { AbsoluteFill } from 'remotion';
 import { CunadoInclinado, SebaRasca, SebaSentado } from './perfil.jsx';
 import { Entrada, AutoCapo, Globo, Cartel, CajaAbierta, Boleta } from './cap1.jsx';
 import { L, G } from './personaje.jsx';
+import { Repuestin } from './nuevos.jsx';
 
 const FUENTE = "'Plus Jakarta Sans','Segoe UI',Arial,sans-serif";
 const MANO = "'Patrick Hand','Comic Neue','Segoe Print',cursive";
@@ -104,5 +105,33 @@ export const Escena2N = () => (
     </svg>
     <Cartel top={200}>Batería, bujías, filtro…<br /><span style={{ color: AZ, fontStyle: 'italic' }}>y nada.</span></Cartel>
     <div style={{ position: 'absolute', right: 90, top: 410, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
+  </AbsoluteFill>
+);
+
+/* ===================== ESCENA 3: llega Repuestin volando y le muestra la app a Seba ===================== */
+const Chip = ({ children }) => (
+  <div style={{ background: '#fff', border: `6px solid ${L}`, borderRadius: 999, padding: '3px 14px', fontSize: 27, fontWeight: 800, boxShadow: `5px 5px 0 ${L}`, whiteSpace: 'nowrap' }}>
+    <span style={{ color: '#1E9E5A' }}>✓</span> {children}
+  </div>
+);
+export const Escena3N = ({ pantalla }) => (
+  <AbsoluteFill style={{ fontFamily: FUENTE, color: L }}>
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <Entrada />
+      {/* lineas de velocidad: viene volando desde la izquierda */}
+      {[[10, 1250, 120], [0, 1360, 150], [20, 1470, 110]].map(([x, y, w], i) => <path key={i} d={`M${x} ${y} L${x + w} ${y}`} stroke="#fff" strokeWidth={16} strokeLinecap="round" />)}
+      <ellipse cx={300} cy={1862} rx={150} ry={18} fill={L} opacity={0.14} />
+      <g transform="translate(280,1730) rotate(-6) scale(0.84)"><Repuestin uid="n3" pose="celular" capa="izq" vuelo={1} sombra={false} /></g>
+      <g transform="translate(868,1850) scale(-0.95,0.95)"><SebaRasca expresion="sorpresa" uid="n3" /></g>
+      <Globo x={420} y={790} w={620} h={210} letra={44} cola={[520, 344, 1112]} lineas={['No tienes por qué aguantar', 'a un mecánico que', 'te cobra de más.']} />
+    </svg>
+    <div style={{ position: 'absolute', left: 70, top: 160, width: 920, border: `10px solid ${L}`, borderRadius: 42, overflow: 'hidden', background: '#fff', boxShadow: `12px 12px 0 ${L}`, lineHeight: 0 }}>
+      <img src={pantalla} style={{ width: 920, display: 'block' }} />
+    </div>
+    <div style={{ position: 'absolute', left: 110, top: 628, background: AM, border: `7px solid ${L}`, padding: '4px 24px', fontSize: 36, fontWeight: 800, transform: 'rotate(-2deg)', boxShadow: `7px 7px 0 ${L}` }}>repuestop.cl/fallas</div>
+    <div style={{ position: 'absolute', left: 60, top: 712, width: 960, display: 'flex', justifyContent: 'center', gap: 10 }}>
+      <Chip>Talleres acreditados</Chip><Chip>Con opiniones</Chip><Chip>Agendas tu hora</Chip>
+    </div>
+    <div style={{ position: 'absolute', right: 70, top: 96, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
   </AbsoluteFill>
 );
