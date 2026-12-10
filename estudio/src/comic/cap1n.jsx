@@ -156,45 +156,56 @@ export const Escena7N = () => (
   </AbsoluteFill>
 );
 
-/* ---------- el mismo auto con el capo cerrado, andando, con Seba al volante. (0,0) = suelo bajo el parachoques ---------- */
+/* ---------- auto de Seba con el capo cerrado, andando (hatchback tipo Yaris, proporciones de una foto real de lado:
+   largo = 2,35 x alto, rueda = 38 % del alto, entre ejes = 70 % del largo). (0,0) = suelo bajo el parachoques; mira a la derecha ---------- */
 export const AutoAndando = ({ color = '#3F86C9', sombra = '#2F6DA8', habla = null, uid = 'a' }) => {
-  const vidrio = 'M-622 -574 Q-596 -572 -576 -548 L-436 -356 L-700 -356 L-700 -574 Z';
+  const cuerpo = 'M-12 -80 Q6 -92 2 -150 L-6 -250 Q-14 -300 -64 -326 L-400 -400 L-584 -533 Q-860 -566 -1131 -522 L-1215 -508 L-1232 -470 L-1280 -340 L-1294 -230 L-1292 -100 Q-1288 -76 -1260 -74 L-1245 -74 A128 128 0 0 1 -989 -74 L-333 -74 A128 128 0 0 1 -77 -74 Z';
+  const vidrioDel = 'M-444 -352 L-574 -506 Q-650 -518 -746 -520 L-746 -356 Z';
+  const vidrioTras = 'M-770 -520 Q-950 -528 -1106 -510 L-1148 -444 L-1084 -374 L-770 -358 Z';
   return (
     <g {...S}>
-      <ellipse cx={-520} cy={4} rx={640} ry={34} fill={L} opacity={0.22} stroke="none" />
+      <ellipse cx={-650} cy={4} rx={690} ry={30} fill={L} opacity={0.22} stroke="none" />
       {/* humo del escape y lineas de velocidad */}
-      {[[-1330, -110, 46], [-1420, -140, 60], [-1530, -120, 40]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#E6E9EF" strokeWidth={6} />)}
-      {[[-1500, -420, 220], [-1560, -300, 260], [-1480, -200, 160]].map(([x, y, w], i) => <path key={i} d={`M${x} ${y} L${x + w} ${y}`} stroke="#fff" strokeWidth={20} fill="none" />)}
-      {/* cabina */}
-      <path d="M-1250 -330 L-1250 -590 Q-1240 -610 -1180 -612 L-640 -612 Q-590 -606 -560 -570 L-388 -338 Z" fill={color} />
-      <path d={vidrio} fill="#CDE8FA" />
-      <rect x={-1180} y={-574} width={440} height={218} rx={18} fill="#CDE8FA" />
-      {/* Seba manejando, feliz, visto de lado por el vidrio de adelante */}
-      <clipPath id={`vidrio-${uid}`}><path d={vidrio} /></clipPath>
-      <g clipPath={`url(#vidrio-${uid})`}>
-        <path d="M-700 -356 C-702 -400 -680 -420 -640 -420 C-600 -420 -584 -396 -580 -356 Z" fill="#2E7D6B" />
-        <g transform="translate(-616,-470) scale(0.52)"><CabezaSeba e={EXPRESIONES.feliz} habla={habla} uid={uid} mirada={[0.8, 0]} /></g>
-        <ellipse cx={-492} cy={-404} rx={14} ry={46} transform="rotate(-18 -492 -404)" fill="none" stroke={L} strokeWidth={12} />
-        <circle cx={-500} cy={-388} r={14} fill="#EDB48C" strokeWidth={5} />
+      {[[-1350, -96, 40], [-1440, -126, 54], [-1548, -104, 36]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#E6E9EF" strokeWidth={6} />)}
+      {[[-1560, -420, 200], [-1620, -300, 240], [-1540, -200, 150]].map(([x, y, w], i) => <path key={i} d={`M${x} ${y} L${x + w} ${y}`} stroke="#fff" strokeWidth={20} fill="none" />)}
+      {/* carroceria */}
+      <clipPath id={`cuerpo-${uid}`}><path d={cuerpo} /></clipPath>
+      <path d={cuerpo} fill={color} />
+      <g clipPath={`url(#cuerpo-${uid})`} stroke="none">
+        <rect x={-1300} y={-150} width={1310} height={80} fill={sombra} />
+        <path d="M-1300 -150 L10 -150" stroke={L} strokeWidth={5} opacity={0.5} />
       </g>
-      <path d={vidrio} fill="none" />
-      <path d="M-1120 -540 L-1040 -450" fill="none" stroke="#fff" strokeWidth={12} />
-      {/* carroceria con el capo cerrado */}
-      <path d="M-1260 -80 L-1260 -330 Q-1250 -344 -1220 -344 L-392 -340 L-52 -304 Q18 -292 24 -226 L34 -118 Q34 -74 -14 -70 L-80 -70 Q-92 -262 -232 -262 Q-372 -262 -386 -70 Z" fill={color} />
-      <path d="M-384 -338 Q-220 -330 -60 -300" fill="none" strokeWidth={5} opacity={0.6} />
-      <path d="M-1260 -130 L-380 -130 L-386 -70 L-1260 -70 Z" fill={sombra} />
-      <path d="M-440 -340 L-440 -132 M-720 -340 L-720 -132" fill="none" strokeWidth={5} />
-      <rect x={-690} y={-300} width={70} height={18} rx={9} fill="#C7CDD8" />
-      <path d="M-452 -356 Q-440 -412 -384 -400 Q-366 -372 -386 -352 Z" fill={sombra} />
-      <path d="M-52 -282 Q10 -276 14 -230 L-36 -226 Q-58 -250 -52 -282 Z" fill="#FFF1B8" />
-      <path d="M-66 -132 L36 -134 Q48 -76 -10 -70 L-76 -70 Z" fill="#C7CDD8" />
-      {[-233, -1030].map((x) => (
+      {/* vidrios; Seba manejando, feliz, por el vidrio de adelante */}
+      <path d={vidrioTras} fill="#CDE8FA" />
+      <path d="M-860 -510 L-930 -400" stroke="#fff" strokeWidth={12} fill="none" />
+      <path d={vidrioDel} fill="#CDE8FA" />
+      <clipPath id={`vidrio-${uid}`}><path d={vidrioDel} /></clipPath>
+      <g clipPath={`url(#vidrio-${uid})`}>
+        <path d="M-720 -356 C-722 -396 -700 -414 -664 -414 C-628 -414 -612 -392 -608 -356 Z" fill="#2E7D6B" />
+        <g transform="translate(-650,-446) scale(0.42)"><CabezaSeba e={EXPRESIONES.feliz} habla={habla} uid={uid} mirada={[0.8, 0]} /></g>
+        <ellipse cx={-534} cy={-398} rx={11} ry={38} transform="rotate(-20 -534 -398)" fill="none" stroke={L} strokeWidth={11} />
+        <circle cx={-540} cy={-384} r={12} fill="#EDB48C" strokeWidth={5} />
+      </g>
+      <path d={vidrioDel} fill="none" />
+      <path d={cuerpo} fill="none" />
+      {/* lineas de puertas, capo, manillas, espejo, focos */}
+      <path d="M-60 -302 Q-220 -340 -384 -380" fill="none" strokeWidth={5} opacity={0.5} />
+      <path d="M-352 -340 Q-350 -200 -340 -84 M-758 -358 L-758 -84 M-1092 -378 Q-1096 -240 -1080 -120" fill="none" strokeWidth={5} />
+      <rect x={-716} y={-312} width={64} height={16} rx={8} fill="#C7CDD8" />
+      <rect x={-1058} y={-322} width={60} height={16} rx={8} fill="#C7CDD8" />
+      <path d="M-446 -366 Q-478 -392 -500 -370 Q-494 -346 -456 -348 Z" fill={sombra} />
+      <path d="M-12 -262 Q-22 -302 -72 -322 L-128 -312 Q-66 -284 -44 -252 Z" fill="#FFF1B8" />
+      <path d="M-1280 -336 L-1262 -392 L-1240 -392 L-1250 -322 Z" fill="#E5483A" />
+      <path d="M-1215 -508 L-1250 -500 L-1232 -470" fill={sombra} />
+      <path d="M-40 -130 L4 -132 Q8 -92 -12 -84 L-54 -84 Z" fill="#26324F" />
+      {/* ruedas: 38 % del alto, como en la foto */}
+      {[-205, -1117].map((x) => (
         <g key={x}>
-          <circle cx={x} cy={-116} r={120} fill="#26262E" />
-          <circle cx={x} cy={-116} r={68} fill="#D9DEE8" />
-          {[0, 72, 144, 216, 288].map((r) => <path key={r} d={`M${x} -134 L${x} -170`} transform={`rotate(${r + 20} ${x} -116)`} strokeWidth={15} stroke="#7B8798" />)}
-          <circle cx={x} cy={-116} r={20} fill="#7B8798" />
-          <path d={`M${x - 150} -60 A160 160 0 0 1 ${x - 120} -200`} fill="none" stroke="#fff" strokeWidth={10} />
+          <circle cx={x} cy={-104} r={104} fill="#26262E" />
+          <circle cx={x} cy={-104} r={60} fill="#D9DEE8" />
+          {[0, 72, 144, 216, 288].map((r) => <path key={r} d={`M${x} -120 L${x} -152`} transform={`rotate(${r + 20} ${x} -104)`} strokeWidth={13} stroke="#7B8798" />)}
+          <circle cx={x} cy={-104} r={18} fill="#7B8798" />
+          <path d={`M${x - 132} -54 A140 140 0 0 1 ${x - 104} -178`} fill="none" stroke="#fff" strokeWidth={10} />
         </g>
       ))}
     </g>
@@ -206,9 +217,9 @@ export const Escena8N = () => (
   <AbsoluteFill style={{ fontFamily: FUENTE, color: L }}>
     <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <Entrada />
-      <g transform="translate(1060,1520) scale(0.72)"><AutoAndando uid="n8" /></g>
-      <g transform="translate(250,1880) scale(0.7)"><Repuestin uid="n8" /></g>
-      <Globo x={26} y={900} w={680} h={190} letra={44} cola={[210, 250, 1262]} lineas={['Con RepuesTop, encuentra', 'talleres acreditados.']} />
+      <g transform="translate(1062,1450) scale(0.64)"><AutoAndando uid="n8" /></g>
+      <g transform="translate(170,1890) scale(0.6)"><Repuestin uid="n8" /></g>
+      <Globo x={26} y={880} w={680} h={190} letra={44} cola={[200, 196, 1318]} lineas={['Con RepuesTop, encuentra', 'talleres acreditados.']} />
     </svg>
     <Cartel top={200}>Seba ya anda<br /><span style={{ color: AZ, fontStyle: 'italic' }}>tranquilo.</span></Cartel>
     <div style={{ position: 'absolute', right: 90, top: 410, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
