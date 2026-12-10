@@ -134,7 +134,14 @@ const Cunado = ({ e, pose, habla, id, mirada, inclina = 0, cabeza = 0, estafa = 
       <g transform="translate(36,-862) rotate(-4)" {...S}><rect x={-68} y={-20} width={60} height={34} rx={14} fill="#26324F" /><rect x={8} y={-20} width={64} height={34} rx={14} fill="#26324F" /><path d="M-8 -8 L8 -8" /><path d="M-56 -10 L-40 -10" stroke="#fff" strokeWidth={6} /></g>
       <path d="M44 -724 C58 -750 124 -738 126 -708 C128 -678 80 -682 56 -690" fill={piel} {...S} />
       <path d="M-2 -668 C16 -696 52 -690 62 -678 C80 -694 124 -688 130 -658 C100 -668 84 -656 62 -662 C36 -648 20 -668 -2 -668 Z" fill={pelo} {...S} />
-      <Boca x={50} y={-634} tipo={e.boca} habla={habla} s={0.9} />
+      {estafa ? (<g>
+        {/* ojeras, sombra de barba y bigote con las puntas enroscadas: cara de malo */}
+        <path d="M-32 -708 Q-2 -694 28 -708 M44 -706 Q72 -692 102 -708" {...linea} strokeWidth={5} opacity={0.55} />
+        <path d="M-92 -664 C-60 -628 -24 -650 8 -630 C50 -640 104 -616 138 -650 C150 -600 100 -582 50 -582 C-20 -580 -96 -596 -92 -664 Z" fill={pelo} opacity={0.16} />
+        <path d="M4 -668 C-20 -672 -34 -694 -20 -708 C-8 -716 4 -702 -6 -694" {...linea} stroke={L} strokeWidth={22} /><path d="M4 -668 C-20 -672 -34 -694 -20 -708 C-8 -716 4 -702 -6 -694" {...linea} stroke={pelo} strokeWidth={10} />
+        <path d="M126 -660 C152 -666 164 -690 150 -704 C138 -712 126 -698 136 -690" {...linea} stroke={L} strokeWidth={22} /><path d="M126 -660 C152 -666 164 -690 150 -704 C138 -712 126 -698 136 -690" {...linea} stroke={pelo} strokeWidth={10} />
+      </g>) : null}
+      <Boca x={50} y={-634} tipo={e.boca} habla={habla} s={estafa && !habla ? 1.0 : 0.9} />
       {e.gota ? <Gota x={-60} y={-836} /> : null}
       </g>
       </g>

@@ -13,7 +13,7 @@ export const EXPRESIONES = {
   preocupado: { parpado: 0.12, cejaA: -20, cejaB: 20,  alza: -8,  pupila: 8,  boca: 'mueca', gota: true },
   canchero:   { parpado: 0.48, cejaA: 4,   cejaB: -12, alza: -4,  pupila: 11, boca: 'ladeada' },
   enojado:    { parpado: 0.28, cejaA: 20,  cejaB: -20, alza: 8,   pupila: 9,  boca: 'abajo' },
-  picaro:     { parpado: 0.46, cejaA: 18,  cejaB: -18, alza: 6,   pupila: 10, boca: 'dientes' },
+  picaro:     { parpado: 0.52, cejaA: 30,  cejaB: -30, alza: 12,  pupila: 9,  boca: 'dientes' },
 };
 
 /* Trazo grueso con borde: sirve para brazos y piernas en cualquier pose */

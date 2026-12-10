@@ -88,7 +88,7 @@ Se anima escena por escena y se aprueba cada una. Código `estudio/src/comic/ani
 
 ## Enfoque nuevo del capítulo 1 (10-dic-2026, propuesta en revisión)
 El usuario pidió cambios al video v1: el Cuñado pasa a ser un **mecánico que cobra de más** (referencia: mecánico pícaro con delantal sucio y billetes) y **Repuestín con capa** reemplaza a Cata.
-- Lámina: Drive `.../escenas/cap1n_personajes_v1.png` y `cap1n_caras_v1.png` (`node estudio/render_nuevos.mjs`; código `estudio/src/comic/nuevos.jsx`; el estafador es `<Personaje quien="cunado" estafa expresion="picaro" />`, y las escenas aprobadas no cambian). Nombre propuesto: «Don Cobra». En revisión.
+- Lámina: Drive `.../escenas/cap1n_personajes_v1.png` y `cap1n_caras_v1.png` (`node estudio/render_nuevos.mjs`; código `estudio/src/comic/nuevos.jsx`; el estafador es `<Personaje quien="cunado" estafa expresion="picaro" />`, y las escenas aprobadas no cambian). Nombre propuesto: «Don Cobra». v1 corregida el 10-dic: Don Cobra más malvado (cejas en V, ojeras, bigote enroscado) y Repuestín más joven (pelo y bigote gris corto) con la boca dentro de la cara; en revisión `cap1n_personajes_v2.png` y `cap1n_caras_v2.png`.
 - Palabras: «talleres acreditados» (no «certificados»: la página dice acreditados y verificados); «que te cobra de más» (no «usurero»). Las opiniones y la agenda están verificadas (producto.md). No prometer «no gastarás dinero».
 
 | # | Escena | Voz / texto | Trabajo |

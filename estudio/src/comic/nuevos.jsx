@@ -24,7 +24,7 @@ const NAVY = '#1E2F5C', NAVY2 = '#16244A', CAPA = '#2563D9', CAPA2 = '#1A47A8';
 export const Repuestin = ({ expresion = 'feliz', habla = null, uid = 'r', mirada = [0.35, 0], vuelo = 0 }) => {
   const e = EXPRESIONES[expresion];
   const id = `repuestin-${expresion}-${uid}`;
-  const piel = '#F2C29A', cana = '#FFFFFF', canaS = '#D7DCE6';
+  const piel = '#F2C29A', cana = '#C9CFDA', canaS = '#A3ABBB', cejas = '#5E6678';
   const h = [[-112, -548], [118, -548]];
   const comun = { piel, manga: NAVY, puno: NAVY2 };
   const pa = { codo: [h[0][0] - 96, h[0][1] + 94], muneca: [h[0][0] - 14, h[0][1] + 162], mano: 'puno' };
@@ -66,13 +66,13 @@ export const Repuestin = ({ expresion = 'feliz', habla = null, uid = 'r', mirada
       <circle cx={12} cy={-574} r={30} fill={CAPA2} {...S} />
       <AutoLogo x={12} y={-572} s={0.55} color="#fff" w={7} />
       <Brazo hombro={h[1]} {...pb} {...comun} tapa />
-      {/* cabeza redonda de abuelito */}
-      <ellipse cx={12} cy={-726} rx={114} ry={118} fill={piel} {...S} />
-      <path d="M-108 -742 C-150 -740 -152 -660 -112 -640 C-118 -666 -96 -680 -98 -700 C-88 -716 -96 -738 -108 -742 Z" fill={cana} {...S} />
-      <path d="M118 -770 C150 -760 150 -704 124 -690 C126 -712 112 -726 118 -770 Z" fill={cana} {...S} />
-      <path d="M-100 -718 C-126 -730 -134 -690 -112 -676 C-100 -670 -92 -684 -92 -696 Z" fill={piel} {...S} />
-      <Ojos x={-6} y={-752} rx={32} ry={34} sep={68} piel={piel} e={e} id={id} mirada={mirada} />
-      <Cejas x={-8} y={-800} sep={70} e={e} color={cana} h={20} />
+      {/* cabeza redonda, mas juvenil: pelo corto entrecano y cara llena */}
+      <ellipse cx={12} cy={-722} rx={118} ry={122} fill={piel} {...S} />
+      <path d="M-104 -770 C-128 -750 -126 -700 -108 -686 C-104 -712 -92 -728 -90 -752 Z" fill={cana} {...S} />
+      <path d="M112 -786 C132 -770 132 -736 120 -722 C118 -744 110 -760 104 -780 Z" fill={cana} {...S} />
+      <path d="M-100 -720 C-126 -732 -134 -692 -112 -678 C-100 -672 -92 -686 -92 -698 Z" fill={piel} {...S} />
+      <Ojos x={-8} y={-750} rx={36} ry={40} sep={72} piel={piel} e={e} id={id} mirada={mirada} />
+      <Cejas x={-10} y={-802} sep={74} e={e} color={cejas} h={16} />
       {/* gorra blanca con visera azul y el logo */}
       <path d="M-112 -790 C-120 -912 -40 -936 16 -934 C96 -930 130 -874 124 -800 Q10 -836 -112 -790 Z" fill="#fff" {...S} />
       <path d="M-112 -790 C-120 -870 -98 -902 -70 -918 C-86 -880 -88 -836 -80 -800 Z" fill={NAVY} {...S} />
@@ -80,12 +80,12 @@ export const Repuestin = ({ expresion = 'feliz', habla = null, uid = 'r', mirada
       <circle cx={16} cy={-934} r={12} fill={NAVY} {...S} strokeWidth={5} />
       <AutoLogo x={30} y={-888} s={0.62} w={8} />
       <text x={30} y={-846} textAnchor="middle" fontFamily={FUENTE} fontWeight={800} fontSize={22} fill={AZ}>RepuesTop</text>
-      {/* nariz redonda, cachetes y bigote blanco grande */}
-      <circle cx={-30} cy={-688} r={22} fill="#F29C8A" opacity={0.55} />
-      <ellipse cx={82} cy={-700} rx={40} ry={32} fill="#EBA57E" {...S} />
-      <path d="M-30 -646 C-18 -690 40 -694 72 -672 C100 -694 156 -682 160 -636 C140 -650 128 -630 108 -642 C92 -624 72 -640 64 -646 C46 -624 22 -640 12 -646 C0 -632 -14 -636 -30 -646 Z" fill={cana} {...S} />
-      <path d="M20 -660 Q44 -670 60 -662 M86 -662 Q110 -672 130 -660" {...linea} stroke={canaS} strokeWidth={6} />
-      <Boca x={64} y={-622} tipo={e.boca} habla={habla} s={0.78} />
+      {/* nariz redonda, cachete y bigote corto y ordenado (la boca queda dentro de la cara) */}
+      <circle cx={-34} cy={-690} r={20} fill="#F29C8A" opacity={0.45} />
+      <ellipse cx={76} cy={-708} rx={34} ry={27} fill="#EBA57E" {...S} />
+      <path d="M-2 -664 C8 -690 44 -694 62 -680 C80 -694 118 -690 126 -662 C112 -670 100 -656 84 -662 C72 -652 58 -660 52 -664 C40 -652 20 -658 14 -662 C6 -654 0 -656 -2 -664 Z" fill={cana} {...S} />
+      <path d="M26 -674 Q42 -680 54 -674 M74 -674 Q92 -682 108 -672" {...linea} stroke={canaS} strokeWidth={5} />
+      <Boca x={44} y={-640} tipo={e.boca} habla={habla} s={0.7} />
     </g>
   );
 };
@@ -113,10 +113,10 @@ export const LaminaCap1Nuevo = () => (
   <AbsoluteFill style={{ background: '#FFF6DF', fontFamily: FUENTE, color: L }}>
     <div style={{ position: 'absolute', left: 60, top: 36, fontSize: 64, fontWeight: 800 }}>Capítulo 1 · personajes del enfoque nuevo</div>
     <div style={{ position: 'absolute', left: 62, top: 118, fontSize: 30, fontWeight: 600, color: '#3B4A5E' }}>«El auto de Seba» · propuesta para aprobar (10-dic)</div>
-    <Tarjeta x={50} nombre="Don Cobra" rol="Mecánico que cobra de más" color="#D9463E" nuevo nota="El Cuñado convertido: delantal sucio, billetes en el bolsillo y pulsera de oro. Sonrisa pícara.">
-      <Personaje quien="cunado" expresion="picaro" pose="cintura" estafa uid="lam" />
+    <Tarjeta x={50} nombre="Don Cobra" rol="Mecánico que cobra de más" color="#D9463E" nuevo nota="El Cuñado convertido: delantal sucio, billetes en el bolsillo y pulsera de oro. Cara de malo: cejas en V y bigote enroscado.">
+      <Personaje quien="cunado" expresion="picaro" pose="cintura" estafa uid="lam" mirada={[0.7, 0.3]} />
     </Tarjeta>
-    <Tarjeta x={510} nombre="Repuestín" rol="El héroe de RepuesTop" color={CAPA} nuevo nota="La mascota de la marca, con capa azul. Reemplaza a Cata: le muestra a Seba cómo pedir un diagnóstico.">
+    <Tarjeta x={510} nombre="Repuestín" rol="El héroe de RepuesTop" color={CAPA} nuevo nota="La mascota de la marca, más joven, con capa azul. Reemplaza a Cata: le muestra a Seba cómo pedir un diagnóstico.">
       <Repuestin uid="lam" />
     </Tarjeta>
     <Tarjeta x={970} nombre="Seba" rol="El dueño del auto" color="#2E7D6B" nota="Sin cambios. Le cree al último que le habló.">
@@ -134,7 +134,7 @@ export const CarasNuevos = () => {
   return (
     <AbsoluteFill style={{ background: '#FFF6DF', fontFamily: FUENTE, color: L }}>
       {ex.map((n, j) => <div key={n} style={{ position: 'absolute', left: 260 + j * 300, top: 20, width: 280, textAlign: 'center', fontSize: 30, fontWeight: 800 }}>{n}</div>)}
-      {[['Don Cobra', (n) => <Personaje quien="cunado" expresion={n} pose="quieto" estafa uid="cara" />], ['Repuestín', (n) => <Repuestin expresion={n} uid={`cara${n}`} />]].map(([nom, f], i) => (
+      {[['Don Cobra', (n) => <Personaje quien="cunado" expresion={n} pose="quieto" estafa uid="cara" />], ['Repuestín', (n) => <Repuestin expresion={n === 'picaro' ? 'neutro' : n} uid={`cara${n}`} />]].map(([nom, f], i) => (
         <React.Fragment key={nom}>
           <div style={{ position: 'absolute', left: 30, top: 180 + i * 320, width: 220, fontSize: 34, fontWeight: 800 }}>{nom}</div>
           {ex.map((n, j) => (
