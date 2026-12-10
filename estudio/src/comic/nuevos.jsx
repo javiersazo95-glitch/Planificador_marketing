@@ -47,10 +47,10 @@ export const Repuestin = ({ expresion = 'feliz', habla = null, uid = 'r', mirada
   return (
     <g>
       <Sombra rx={210} />
-      {/* capa: flamea hacia la derecha, forro mas claro */}
-      <path d={`M112 -570 C230 -530 ${310 + ola} -410 ${350 + ola} -250 C${320 + ola} -226 ${282 + ola} -256 ${250 + ola} -226 C${222 + ola / 2} -200 190 -238 160 -236 L140 -330 Z`} fill={CAPA} {...S} />
-      <path d={`M140 -540 C220 -500 ${280 + ola} -400 ${312 + ola} -280`} {...linea} stroke="#5B92F0" strokeWidth={14} />
-      <path d="M-104 -570 C-172 -470 -196 -320 -188 -186 Q-156 -206 -126 -186 L-112 -320 Z" fill={CAPA2} {...S} />
+      {/* capa: cae de los dos hombros por detras del cuerpo y flamea a la derecha */}
+      <path d={`M-112 -574 L124 -574 C244 -540 ${330 + ola} -410 ${372 + ola} -240 C${332 + ola} -224 ${300 + ola} -250 ${268 + ola} -222 C${236 + ola / 2} -196 200 -230 160 -200 C80 -170 0 -190 -60 -170 C-120 -150 -170 -192 -206 -168 C-216 -320 -186 -470 -112 -574 Z`} fill={CAPA} {...S} />
+      <path d={`M150 -540 C232 -500 ${290 + ola} -400 ${324 + ola} -276 M-130 -520 C-170 -440 -186 -330 -184 -220`} {...linea} stroke="#5B92F0" strokeWidth={14} />
+
       {/* piernas del overol: linea blanca al costado y bolsillos */}
       <Tubo d="M-62 -330 L-68 -50" color={NAVY} w={96} />
       <Tubo d="M62 -330 L68 -50" color={NAVY} w={96} />
@@ -64,6 +64,8 @@ export const Repuestin = ({ expresion = 'feliz', habla = null, uid = 'r', mirada
       <path d="M-138 -572 Q0 -614 144 -572 Q206 -432 172 -306 Q0 -270 -164 -306 Q-198 -432 -138 -572 Z" fill={NAVY} {...S} />
       <path d="M-150 -524 Q-182 -420 -164 -318 M160 -524 Q192 -420 172 -318" {...linea} stroke="#E8EDF7" strokeWidth={6} />
       <path d="M10 -594 L14 -300" {...linea} stroke="#3A4C80" strokeWidth={6} />
+      {/* la capa pasa sobre los hombros y se abrocha en el cuello */}
+      <path d="M0 -560 Q-60 -584 -120 -574 Q-142 -556 -134 -526 Q-70 -546 0 -546 Z M24 -560 Q84 -584 128 -574 Q150 -556 142 -526 Q86 -546 24 -546 Z" fill={CAPA} {...S} />
       <path d="M-166 -338 Q2 -300 174 -338 L172 -304 Q2 -266 -164 -304 Z" fill={NAVY2} {...S} />
       <rect x={-6} y={-340} width={34} height={32} rx={5} fill={NAVY} {...S} strokeWidth={5} />
       {/* bolsillo del pecho con llave y lapices, y nombre */}
@@ -77,8 +79,6 @@ export const Repuestin = ({ expresion = 'feliz', habla = null, uid = 'r', mirada
       <rect x={44} y={-498} width={98} height={64} rx={8} fill="#fff" stroke={L} strokeWidth={5} />
       <LogoOficial x={93} y={-476} w={56} />
       <NombreMarca x={93} y={-446} size={15} />
-      {/* cuello y broche de la capa */}
-      <path d="M-104 -566 Q-40 -540 6 -536 Q60 -540 122 -566 Q60 -592 8 -594 Q-50 -592 -104 -566 Z" fill={CAPA} {...S} />
       <path d="M-70 -590 L6 -540 L-14 -606 Z M90 -590 L18 -540 L36 -608 Z" fill={NAVY} {...S} />
       <ellipse cx={12} cy={-552} rx={36} ry={28} fill={CAPA2} {...S} />
       <ellipse cx={12} cy={-552} rx={26} ry={19} fill="#fff" />
@@ -94,26 +94,29 @@ export const Repuestin = ({ expresion = 'feliz', habla = null, uid = 'r', mirada
       <circle cx={124} cy={-688} r={18} fill="#F29C8A" opacity={0.5} />
       {ojosCerrados ? (
         <g {...linea} strokeWidth={9}>
-          <path d="M-46 -748 Q-18 -780 10 -748 M50 -750 Q76 -782 102 -750" />
-          <path d="M-54 -740 l-16 4 M-52 -728 l-14 12 M108 -744 l12 2" strokeWidth={5} />
+          <path d="M-46 -742 Q-18 -774 10 -742 M50 -744 Q76 -776 102 -744" />
+          <path d="M-54 -734 l-16 4 M-52 -722 l-14 12 M108 -738 l12 2" strokeWidth={5} />
         </g>
-      ) : <Ojos x={-18} y={-752} rx={27} ry={31} sep={76} piel={piel} e={e} id={id} mirada={mirada} />}
+      ) : <Ojos x={-18} y={-746} rx={27} ry={31} sep={76} piel={piel} e={e} id={id} mirada={mirada} />}
       {/* gorra a la medida: copa blanca con el logo oficial, panel y visera azules */}
-      <path d="M-114 -804 C-120 -876 -56 -900 14 -900 C88 -898 132 -864 130 -808 Q10 -836 -114 -804 Z" fill="#fff" {...S} />
-      <path d="M-114 -804 C-120 -860 -102 -884 -74 -894 C-88 -862 -90 -832 -84 -812 Z" fill={NAVY} {...S} />
-      <path d="M-6 -822 Q80 -852 176 -806 Q176 -788 150 -792 Q74 -814 -6 -806 Z" fill={NAVY} {...S} />
-      <circle cx={14} cy={-900} r={10} fill={NAVY} {...S} strokeWidth={5} />
-      <LogoOficial x={30} y={-872} w={56} />
-      <NombreMarca x={30} y={-840} size={15} />
+      {/* encajada en la cabeza: el borde baja hasta el pelo, sin espacio */}
+      <path d="M-120 -780 C-130 -862 -60 -886 14 -886 C94 -884 142 -852 138 -794 Q10 -820 -120 -780 Z" fill="#fff" {...S} />
+      <path d="M14 -886 C-56 -886 -128 -864 -120 -780 Q-98 -788 -72 -792 C-74 -836 -42 -876 14 -886 Z" fill={NAVY} {...S} />
+      <path d="M-4 -808 Q82 -838 182 -790 Q182 -772 156 -776 Q76 -798 -4 -792 Z" fill={NAVY} {...S} />
+      <circle cx={14} cy={-886} r={10} fill={NAVY} {...S} strokeWidth={5} />
+      <LogoOficial x={34} y={-858} w={54} />
+      <NombreMarca x={34} y={-829} size={14} />
       {/* cejas blancas tupidas */}
-      <Cejas x={-18} y={-796} sep={76} e={e} color={blanco} h={22} w={62} />
+      <Cejas x={-18} y={-786} sep={76} e={e} color={blanco} h={22} w={62} />
       {/* nariz grande y redonda */}
       <ellipse cx={48} cy={-704} rx={44} ry={38} fill="#F0A47F" {...S} />
       <ellipse cx={34} cy={-718} rx={12} ry={8} fill="#fff" opacity={0.6} />
       {/* boca abierta y bigote blanco grande, con las puntas hacia arriba */}
       <Boca x={46} y={-642} tipo={e.boca} habla={habla} s={0.66} />
+      <g transform="translate(46 -666) scale(0.82 0.88) translate(-46 666)">
       <path d="M46 -684 C30 -700 -6 -698 -24 -684 C-44 -694 -66 -690 -74 -674 C-88 -680 -96 -694 -88 -702 C-104 -696 -104 -670 -84 -660 C-96 -646 -78 -634 -60 -642 C-40 -628 -10 -636 4 -646 C20 -636 36 -640 46 -650 C56 -640 72 -636 88 -646 C102 -636 132 -628 152 -642 C170 -634 186 -646 178 -660 C194 -668 196 -694 182 -702 C184 -690 176 -680 166 -674 C158 -690 136 -694 116 -684 C98 -698 62 -700 46 -684 Z" fill={blanco} {...S} />
       <path d="M-4 -668 Q16 -676 34 -668 M62 -668 Q82 -678 104 -666 M-50 -664 Q-64 -660 -70 -652 M124 -662 Q144 -660 156 -652" {...linea} stroke={gris} strokeWidth={5} />
+      </g>
     </g>
   );
 };
