@@ -74,7 +74,7 @@ export const Escena1N = () => (
   <AbsoluteFill style={{ fontFamily: FUENTE, color: L }}>
     <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <Entrada />
-      <g transform="translate(726,1480)"><AutoCapo /></g>
+      <g transform="translate(726,1480)"><AutoAndando capo quieto uid="c1" /></g>
       <g transform="translate(868,1500) scale(-1,1)"><CunadoInclinado uid="n1" estafa expresion="picaro" /></g>
       <g transform="translate(208,1850) scale(1.0)"><SebaRasca uid="n1" /></g>
       <g transform="translate(600,1400)"><Lista /></g>
@@ -94,7 +94,7 @@ export const Escena2N = () => (
   <AbsoluteFill style={{ fontFamily: FUENTE, color: L }}>
     <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <Entrada />
-      <g transform="translate(784,1420) scale(0.8)"><AutoCapo /></g>
+      <g transform="translate(784,1420) scale(0.8)"><AutoAndando capo quieto uid="c2" /></g>
       <g transform="translate(898,1436) scale(-0.8,0.8)"><CunadoInclinado uid="n2" estafa expresion="picaro" /></g>
       <CajaAbierta x={900} y={1622} n={3} tipo="filtro" s={0.95} rot={3} />
       <g transform="translate(330,1832) scale(1.42)"><SebaSentado uid="n2" /></g>
@@ -141,7 +141,7 @@ export const Escena7N = () => (
   <AbsoluteFill style={{ fontFamily: FUENTE, color: L }}>
     <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <Entrada />
-      <g transform="translate(330,1632) scale(0.9)"><AutoCapo /></g>
+      <g transform="translate(330,1632) scale(0.9)"><AutoAndando capo quieto uid="c7" /></g>
       <g transform="translate(452,1652) scale(-0.9,0.9)"><LuchoRevisa uid="n7" /></g>
       <CajaAbierta x={968} y={1352} n={3} tipo="filtro" s={0.78} rot={34} />
       <CajaAbierta x={992} y={1540} n={2} tipo="bujias" s={0.76} rot={-38} />
@@ -158,7 +158,8 @@ export const Escena7N = () => (
 
 /* ---------- auto de Seba con el capo cerrado, andando (hatchback tipo Yaris, proporciones de una foto real de lado:
    largo = 2,35 x alto, rueda = 38 % del alto, entre ejes = 70 % del largo). (0,0) = suelo bajo el parachoques; mira a la derecha ---------- */
-export const AutoAndando = ({ color = '#3F86C9', sombra = '#2F6DA8', habla = null, uid = 'a' }) => {
+/* capo: capo levantado con el motor a la vista (escenas 1, 2 y 7). quieto: sin humo, sin lineas y sin nadie adentro */
+export const AutoAndando = ({ color = '#3F86C9', sombra = '#2F6DA8', habla = null, uid = 'a', capo = false, quieto = false }) => {
   const cuerpo = 'M-12 -80 Q6 -92 2 -150 L-6 -250 Q-14 -300 -64 -326 L-400 -400 L-584 -533 Q-860 -566 -1131 -522 L-1215 -508 L-1232 -470 L-1280 -340 L-1294 -230 L-1292 -100 Q-1288 -76 -1260 -74 L-1245 -74 A128 128 0 0 1 -989 -74 L-333 -74 A128 128 0 0 1 -77 -74 Z';
   const vidrioDel = 'M-444 -352 L-574 -506 Q-650 -518 -746 -520 L-746 -356 Z';
   const vidrioTras = 'M-770 -520 Q-920 -529 -1046 -517 L-1046 -373 L-770 -358 Z';
@@ -168,8 +169,8 @@ export const AutoAndando = ({ color = '#3F86C9', sombra = '#2F6DA8', habla = nul
     <g {...S}>
       <ellipse cx={-650} cy={4} rx={690} ry={30} fill={L} opacity={0.22} stroke="none" />
       {/* humo del escape y lineas de velocidad */}
-      {[[-1350, -96, 40], [-1440, -126, 54], [-1548, -104, 36]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#E6E9EF" strokeWidth={6} />)}
-      {[[-1560, -420, 200], [-1620, -300, 240], [-1540, -200, 150]].map(([x, y, w], i) => <path key={i} d={`M${x} ${y} L${x + w} ${y}`} stroke="#fff" strokeWidth={20} fill="none" />)}
+      {quieto ? null : [[-1350, -96, 40], [-1440, -126, 54], [-1548, -104, 36]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#E6E9EF" strokeWidth={6} />)}
+      {quieto ? null : [[-1560, -420, 200], [-1620, -300, 240], [-1540, -200, 150]].map(([x, y, w], i) => <path key={i} d={`M${x} ${y} L${x + w} ${y}`} stroke="#fff" strokeWidth={20} fill="none" />)}
       {/* carroceria */}
       <clipPath id={`cuerpo-${uid}`}><path d={cuerpo} /></clipPath>
       <path d={cuerpo} fill={color} />
@@ -183,7 +184,7 @@ export const AutoAndando = ({ color = '#3F86C9', sombra = '#2F6DA8', habla = nul
       <path d="M-860 -510 L-930 -400" stroke="#fff" strokeWidth={12} fill="none" />
       <path d={vidrioDel} fill="#CDE8FA" />
       <clipPath id={`vidrio-${uid}`}><path d={vidrioDel} /></clipPath>
-      <g clipPath={`url(#vidrio-${uid})`}>
+      <g clipPath={`url(#vidrio-${uid})`} display={quieto ? 'none' : undefined}>
         <path d="M-720 -356 C-722 -396 -700 -414 -664 -414 C-628 -414 -612 -392 -608 -356 Z" fill="#2E7D6B" />
         <g transform="translate(-650,-446) scale(0.42)"><CabezaSeba e={EXPRESIONES.feliz} habla={habla} uid={uid} mirada={[0.8, 0]} /></g>
         <ellipse cx={-534} cy={-398} rx={11} ry={38} transform="rotate(-20 -534 -398)" fill="none" stroke={L} strokeWidth={11} />
@@ -192,7 +193,7 @@ export const AutoAndando = ({ color = '#3F86C9', sombra = '#2F6DA8', habla = nul
       <path d={vidrioDel} fill="none" />
       <path d={cuerpo} fill="none" />
       {/* lineas de puertas, capo, manillas, espejo, focos */}
-      <path d="M-60 -302 Q-220 -340 -384 -380" fill="none" strokeWidth={5} opacity={0.5} />
+      {capo ? null : <path d="M-60 -302 Q-220 -340 -384 -380" fill="none" strokeWidth={5} opacity={0.5} />}
       <path d="M-352 -340 Q-350 -200 -340 -84 M-758 -358 L-758 -84 M-1057 -376 Q-1066 -250 -1036 -168" fill="none" strokeWidth={5} />
       <rect x={-716} y={-312} width={64} height={16} rx={8} fill="#C7CDD8" />
       <rect x={-1022} y={-320} width={60} height={16} rx={8} fill="#C7CDD8" />
@@ -201,6 +202,24 @@ export const AutoAndando = ({ color = '#3F86C9', sombra = '#2F6DA8', habla = nul
       <path d="M-1280 -336 L-1262 -392 L-1240 -392 L-1250 -322 Z" fill="#E5483A" />
       <path d="M-1215 -508 L-1250 -500 L-1232 -470" fill={sombra} />
       <path d="M-40 -130 L4 -132 Q8 -92 -12 -84 L-54 -84 Z" fill="#26324F" />
+      {capo ? (<g>
+        {/* hueco del motor a lo largo del capo abierto, con piezas a la vista */}
+        <clipPath id={`motor-${uid}`}><path d="M-392 -394 L-70 -322 L-46 -294 L-386 -354 Z" /></clipPath>
+        <path d="M-392 -394 L-70 -322 L-46 -294 L-386 -354 Z" fill="#26324F" />
+        <g clipPath={`url(#motor-${uid})`}>
+          <rect x={-352} y={-392} width={96} height={50} rx={12} fill="#7B8798" />
+          {[-338, -312, -286].map((x) => <rect key={x} x={x} y={-396} width={16} height={20} rx={5} fill="#C7CDD8" />)}
+          <path d="M-252 -366 C-220 -398 -190 -348 -160 -364" fill="none" strokeWidth={14} />
+          <circle cx={-208} cy={-344} r={28} fill="#C7CDD8" /><circle cx={-208} cy={-344} r={10} fill={AM} />
+          <rect x={-150} y={-364} width={56} height={46} rx={8} fill="#454C5E" /><rect x={-140} y={-372} width={12} height={14} fill="#E5483A" />
+        </g>
+        {/* orilla del otro costado */}
+        <path d="M-400 -402 L-392 -414 L-72 -340 Q-52 -328 -46 -294 L-70 -322 L-392 -394 Z" fill={color} />
+        {/* capo levantado, angosto visto de lado (como el aprobado), con su varilla */}
+        <path d="M-396 -394 L-262 -760 Q-242 -788 -216 -766 L-210 -750 L-352 -398 Z" fill={color} />
+        <path d="M-370 -410 L-248 -738 L-232 -734 L-354 -416 Z" fill={sombra} strokeWidth={5} />
+        <path d="M-84 -330 L-318 -520" fill="none" strokeWidth={16} /><path d="M-84 -330 L-318 -520" fill="none" stroke="#C7CDD8" strokeWidth={6} />
+      </g>) : null}
       {/* ruedas: 38 % del alto, como en la foto */}
       {[-205, -1117].map((x) => (
         <g key={x}>
@@ -208,7 +227,7 @@ export const AutoAndando = ({ color = '#3F86C9', sombra = '#2F6DA8', habla = nul
           <circle cx={x} cy={-104} r={60} fill="#D9DEE8" />
           {[0, 72, 144, 216, 288].map((r) => <path key={r} d={`M${x} -120 L${x} -152`} transform={`rotate(${r + 20} ${x} -104)`} strokeWidth={13} stroke="#7B8798" />)}
           <circle cx={x} cy={-104} r={18} fill="#7B8798" />
-          <path d={`M${x - 132} -54 A140 140 0 0 1 ${x - 104} -178`} fill="none" stroke="#fff" strokeWidth={10} />
+          {quieto ? null : <path d={`M${x - 132} -54 A140 140 0 0 1 ${x - 104} -178`} fill="none" stroke="#fff" strokeWidth={10} />}
         </g>
       ))}
     </g>
