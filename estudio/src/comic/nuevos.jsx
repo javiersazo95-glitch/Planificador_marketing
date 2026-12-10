@@ -36,7 +36,7 @@ const NAVY = '#1E2F5C', NAVY2 = '#16244A', CAPA = '#2563D9', CAPA2 = '#1A47A8';
 export const Repuestin = ({ expresion = 'feliz', habla = null, uid = 'r', mirada = [0.35, 0], vuelo = 0 }) => {
   const e = EXPRESIONES[expresion];
   const id = `repuestin-${expresion}-${uid}`;
-  const piel = '#F2C29A', pelo = '#4E4440', peloS = '#7E726C', cana = '#5E534E', canaS = '#8C807A', cejas = '#3E3532';
+  const piel = '#F2C29A', pelo = '#FAFBFD', peloS = '#C9CFDA', cana = '#FFFFFF', canaS = '#C9CFDA', cejas = '#F1F3F7';
   const h = [[-112, -548], [118, -548]];
   const comun = { piel, manga: NAVY, puno: NAVY2 };
   const pa = { codo: [h[0][0] - 96, h[0][1] + 94], muneca: [h[0][0] - 14, h[0][1] + 162], mano: 'puno' };
@@ -79,12 +79,13 @@ export const Repuestin = ({ expresion = 'feliz', habla = null, uid = 'r', mirada
       <LogoOficial x={12} y={-574} w={46} />
       <Brazo hombro={h[1]} {...pb} {...comun} tapa />
       {/* pelo de atras: abundante, entrecano, asoma bajo la gorra hasta la nuca */}
-      <path d="M-112 -806 C-148 -792 -154 -722 -128 -690 C-114 -676 -100 -688 -96 -704 C-84 -730 -80 -772 -66 -806 Z" fill={pelo} {...S} />
+      <path d="M-112 -806 C-152 -804 -164 -768 -150 -748 C-166 -730 -158 -694 -132 -688 C-116 -674 -100 -688 -96 -704 C-84 -730 -80 -772 -66 -806 Z" fill={pelo} {...S} />
+      <path d="M-136 -776 Q-146 -762 -138 -748 M-140 -726 Q-146 -710 -134 -700" {...linea} stroke={peloS} strokeWidth={5} />
       {/* cabeza redonda, mas juvenil */}
       <ellipse cx={12} cy={-722} rx={118} ry={122} fill={piel} {...S} />
       <path d="M-104 -806 C-110 -776 -102 -738 -90 -716 C-80 -742 -76 -778 -64 -806 Z" fill={pelo} {...S} />
       <path d="M-126 -760 Q-130 -732 -118 -706" {...linea} stroke={peloS} strokeWidth={5} />
-      <path d="M104 -804 C126 -790 130 -756 122 -736 C114 -750 106 -770 94 -790 Z" fill={pelo} {...S} />
+      <path d="M102 -806 C130 -796 138 -766 128 -742 C138 -736 132 -718 120 -720 C114 -742 106 -768 92 -792 Z" fill={pelo} {...S} />
       <path d="M-100 -720 C-126 -732 -134 -692 -112 -678 C-100 -672 -92 -686 -92 -698 Z" fill={piel} {...S} />
       <Ojos x={-8} y={-750} rx={36} ry={40} sep={72} piel={piel} e={e} id={id} mirada={mirada} />
       {/* gorra a la medida de la cabeza: copa blanca con el logo oficial, panel y visera azules */}
