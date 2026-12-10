@@ -2,6 +2,7 @@
 // Pies en (0,0). Para mirar a la izquierda, envolver en scale(-1,1).
 import React from 'react';
 import { L, G, EXPRESIONES, Mano, Gota, Sombra, Zapato } from './personaje.jsx';
+export { cara };
 
 const AM = '#F8C805';
 const S = { stroke: L, strokeWidth: G, strokeLinejoin: 'round', strokeLinecap: 'round' };
@@ -214,7 +215,7 @@ export const CunadoInclinado = ({ expresion = 'canchero', habla = null, inclina 
 };
 
 /* cabeza de Seba de perfil. (0,0) = centro de la cabeza */
-const CabezaSeba = ({ e, habla, uid, mirada = [0.75, -0.2] }) => {
+export const CabezaSeba = ({ e, habla, uid, mirada = [0.75, -0.2] }) => {
   const piel = '#EDB48C', pelo = '#4A2C1D';
   return (
     <g>

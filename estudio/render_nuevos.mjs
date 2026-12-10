@@ -16,8 +16,8 @@ await build({
     contents: `import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { LaminaCap1Nuevo, CarasNuevos } from './nuevos.jsx';
-import { Escena1N, Escena2N, Escena3N, Escena7N } from './cap1n.jsx';
-const C = { LaminaCap1Nuevo, CarasNuevos, Escena1N, Escena2N, Escena3N, Escena7N };
+import { Escena1N, Escena2N, Escena3N, Escena7N, Escena8N } from './cap1n.jsx';
+const C = { LaminaCap1Nuevo, CarasNuevos, Escena1N, Escena2N, Escena3N, Escena7N, Escena8N };
 export const html = (n, p = {}) => renderToStaticMarkup(React.createElement(C[n], p));`,
     resolveDir: join(aqui, 'src/comic'), loader: 'jsx',
   },
@@ -36,7 +36,7 @@ const foto = async (cuerpo, ancho, alto, archivo, transparente = false) => {
   console.log(join(salida, archivo));
 };
 
-if (process.argv[3] === 'escenas') { await foto(m.html('Escena1N'), 1080, 1920, 'cap1n_escena1.png'); await foto(m.html('Escena2N'), 1080, 1920, 'cap1n_escena2.png'); await foto(m.html('Escena3N', { pantalla: 'data:image/png;base64,' + readFileSync(join(aqui, 'public/comic/fallas_arriba.png'), 'base64') }), 1080, 1920, 'cap1n_escena3.png'); await foto(m.html('Escena7N'), 1080, 1920, 'cap1n_escena7.png'); await nav.close(); rmSync(tmp); process.exit(0); }
+if (process.argv[3] === 'escenas') { await foto(m.html('Escena1N'), 1080, 1920, 'cap1n_escena1.png'); await foto(m.html('Escena2N'), 1080, 1920, 'cap1n_escena2.png'); await foto(m.html('Escena3N', { pantalla: 'data:image/png;base64,' + readFileSync(join(aqui, 'public/comic/fallas_arriba.png'), 'base64') }), 1080, 1920, 'cap1n_escena3.png'); await foto(m.html('Escena7N'), 1080, 1920, 'cap1n_escena7.png'); await foto(m.html('Escena8N'), 1080, 1920, 'cap1n_escena8.png'); await nav.close(); rmSync(tmp); process.exit(0); }
 await foto(m.html('LaminaCap1Nuevo'), 1880, 1180, 'cap1n_personajes.png');
 await foto(m.html('CarasNuevos'), 1800, 720, 'cap1n_caras.png');
 await nav.close();

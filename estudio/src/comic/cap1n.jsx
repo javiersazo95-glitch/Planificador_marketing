@@ -2,9 +2,9 @@
 // Se aprueba escena por escena. Reusa el fondo, el auto y a Seba de las escenas aprobadas.
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { CunadoInclinado, SebaRasca, SebaSentado, LuchoRevisa, CunadoRetrocede } from './perfil.jsx';
+import { CunadoInclinado, SebaRasca, SebaSentado, LuchoRevisa, CunadoRetrocede, CabezaSeba } from './perfil.jsx';
 import { Entrada, AutoCapo, Globo, Cartel, CajaAbierta, Boleta, Golpe } from './cap1.jsx';
-import { L, G } from './personaje.jsx';
+import { L, G, EXPRESIONES } from './personaje.jsx';
 import { Repuestin } from './nuevos.jsx';
 
 const FUENTE = "'Plus Jakarta Sans','Segoe UI',Arial,sans-serif";
@@ -152,6 +152,65 @@ export const Escena7N = () => (
       <Globo x={60} y={520} w={600} h={190} letra={52} cola={[240, 222, 950]} lineas={['Vamos a revisarlo', 'con calma.']} />
     </svg>
     <Cartel top={200}>Llega Don Lucho,<br /><span style={{ color: AZ, fontStyle: 'italic' }}>de un taller acreditado.</span></Cartel>
+    <div style={{ position: 'absolute', right: 90, top: 410, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
+  </AbsoluteFill>
+);
+
+/* ---------- el mismo auto con el capo cerrado, andando, con Seba al volante. (0,0) = suelo bajo el parachoques ---------- */
+export const AutoAndando = ({ color = '#3F86C9', sombra = '#2F6DA8', habla = null, uid = 'a' }) => {
+  const vidrio = 'M-622 -574 Q-596 -572 -576 -548 L-436 -356 L-700 -356 L-700 -574 Z';
+  return (
+    <g {...S}>
+      <ellipse cx={-520} cy={4} rx={640} ry={34} fill={L} opacity={0.22} stroke="none" />
+      {/* humo del escape y lineas de velocidad */}
+      {[[-1330, -110, 46], [-1420, -140, 60], [-1530, -120, 40]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#E6E9EF" strokeWidth={6} />)}
+      {[[-1500, -420, 220], [-1560, -300, 260], [-1480, -200, 160]].map(([x, y, w], i) => <path key={i} d={`M${x} ${y} L${x + w} ${y}`} stroke="#fff" strokeWidth={20} fill="none" />)}
+      {/* cabina */}
+      <path d="M-1250 -330 L-1250 -590 Q-1240 -610 -1180 -612 L-640 -612 Q-590 -606 -560 -570 L-388 -338 Z" fill={color} />
+      <path d={vidrio} fill="#CDE8FA" />
+      <rect x={-1180} y={-574} width={440} height={218} rx={18} fill="#CDE8FA" />
+      {/* Seba manejando, feliz, visto de lado por el vidrio de adelante */}
+      <clipPath id={`vidrio-${uid}`}><path d={vidrio} /></clipPath>
+      <g clipPath={`url(#vidrio-${uid})`}>
+        <path d="M-700 -356 C-702 -400 -680 -420 -640 -420 C-600 -420 -584 -396 -580 -356 Z" fill="#2E7D6B" />
+        <g transform="translate(-616,-470) scale(0.52)"><CabezaSeba e={EXPRESIONES.feliz} habla={habla} uid={uid} mirada={[0.8, 0]} /></g>
+        <ellipse cx={-492} cy={-404} rx={14} ry={46} transform="rotate(-18 -492 -404)" fill="none" stroke={L} strokeWidth={12} />
+        <circle cx={-500} cy={-388} r={14} fill="#EDB48C" strokeWidth={5} />
+      </g>
+      <path d={vidrio} fill="none" />
+      <path d="M-1120 -540 L-1040 -450" fill="none" stroke="#fff" strokeWidth={12} />
+      {/* carroceria con el capo cerrado */}
+      <path d="M-1260 -80 L-1260 -330 Q-1250 -344 -1220 -344 L-392 -340 L-52 -304 Q18 -292 24 -226 L34 -118 Q34 -74 -14 -70 L-80 -70 Q-92 -262 -232 -262 Q-372 -262 -386 -70 Z" fill={color} />
+      <path d="M-384 -338 Q-220 -330 -60 -300" fill="none" strokeWidth={5} opacity={0.6} />
+      <path d="M-1260 -130 L-380 -130 L-386 -70 L-1260 -70 Z" fill={sombra} />
+      <path d="M-440 -340 L-440 -132 M-720 -340 L-720 -132" fill="none" strokeWidth={5} />
+      <rect x={-690} y={-300} width={70} height={18} rx={9} fill="#C7CDD8" />
+      <path d="M-452 -356 Q-440 -412 -384 -400 Q-366 -372 -386 -352 Z" fill={sombra} />
+      <path d="M-52 -282 Q10 -276 14 -230 L-36 -226 Q-58 -250 -52 -282 Z" fill="#FFF1B8" />
+      <path d="M-66 -132 L36 -134 Q48 -76 -10 -70 L-76 -70 Z" fill="#C7CDD8" />
+      {[-233, -1030].map((x) => (
+        <g key={x}>
+          <circle cx={x} cy={-116} r={120} fill="#26262E" />
+          <circle cx={x} cy={-116} r={68} fill="#D9DEE8" />
+          {[0, 72, 144, 216, 288].map((r) => <path key={r} d={`M${x} -134 L${x} -170`} transform={`rotate(${r + 20} ${x} -116)`} strokeWidth={15} stroke="#7B8798" />)}
+          <circle cx={x} cy={-116} r={20} fill="#7B8798" />
+          <path d={`M${x - 150} -60 A160 160 0 0 1 ${x - 120} -200`} fill="none" stroke="#fff" strokeWidth={10} />
+        </g>
+      ))}
+    </g>
+  );
+};
+
+/* ===================== ESCENA 8: Seba se va andando; Repuestin cierra con el mensaje ===================== */
+export const Escena8N = () => (
+  <AbsoluteFill style={{ fontFamily: FUENTE, color: L }}>
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <Entrada />
+      <g transform="translate(1060,1520) scale(0.72)"><AutoAndando uid="n8" /></g>
+      <g transform="translate(250,1880) scale(0.7)"><Repuestin uid="n8" /></g>
+      <Globo x={26} y={900} w={680} h={190} letra={44} cola={[210, 250, 1262]} lineas={['Con RepuesTop, encuentra', 'talleres acreditados.']} />
+    </svg>
+    <Cartel top={200}>Seba ya anda<br /><span style={{ color: AZ, fontStyle: 'italic' }}>tranquilo.</span></Cartel>
     <div style={{ position: 'absolute', right: 90, top: 410, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
   </AbsoluteFill>
 );
