@@ -85,29 +85,29 @@ export const Repuestin = ({ expresion = 'feliz', habla = null, uid = 'r', mirada
       <LogoOficial x={12} y={-552} w={40} />
       <Brazo hombro={h[1]} {...pb} {...comun} tapa />
       {/* cabeza: abuelito gordito, cara ancha */}
-      <path d="M-104 -804 C-152 -808 -172 -770 -156 -750 C-180 -734 -172 -698 -148 -696 C-162 -676 -142 -652 -116 -664 C-104 -686 -96 -720 -92 -760 Z" fill={blanco} {...S} />
+      <path d="M-98 -782 C-128 -780 -140 -756 -132 -738 C-146 -724 -140 -698 -120 -694 C-110 -682 -98 -694 -96 -708 C-90 -732 -88 -760 -80 -782 Z" fill={blanco} {...S} />
       <ellipse cx={14} cy={-722} rx={124} ry={120} fill={piel} {...S} />
-      <path d="M-138 -742 Q-150 -726 -142 -712 M-132 -688 Q-140 -676 -128 -668" {...linea} stroke={gris} strokeWidth={5} />
-      <path d="M108 -802 C140 -800 154 -772 138 -754 C152 -740 142 -716 124 -722 C118 -748 112 -772 98 -792 Z" fill={blanco} {...S} />
+      <path d="M-124 -746 Q-132 -734 -126 -722 M-118 -712 Q-124 -704 -116 -698" {...linea} stroke={gris} strokeWidth={5} />
+      <path d="M110 -784 C130 -780 138 -760 130 -746 C138 -736 130 -722 118 -724 C114 -744 108 -764 98 -782 Z" fill={blanco} {...S} />
       <path d="M-102 -724 C-128 -736 -136 -694 -114 -680 C-102 -674 -94 -688 -94 -700 Z" fill={piel} {...S} />
       <circle cx={-56} cy={-686} r={26} fill="#F29C8A" opacity={0.5} />
       <circle cx={124} cy={-688} r={18} fill="#F29C8A" opacity={0.5} />
       {ojosCerrados ? (
         <g {...linea} strokeWidth={9}>
-          <path d="M-46 -742 Q-18 -774 10 -742 M50 -744 Q76 -776 102 -744" />
-          <path d="M-54 -734 l-16 4 M-52 -722 l-14 12 M108 -738 l12 2" strokeWidth={5} />
+          <path d="M-46 -734 Q-18 -766 10 -734 M50 -736 Q76 -768 102 -736" />
+          <path d="M-54 -726 l-16 4 M-52 -714 l-14 12 M108 -730 l12 2" strokeWidth={5} />
         </g>
-      ) : <Ojos x={-18} y={-746} rx={27} ry={31} sep={76} piel={piel} e={e} id={id} mirada={mirada} />}
+      ) : <Ojos x={-18} y={-738} rx={27} ry={31} sep={76} piel={piel} e={e} id={id} mirada={mirada} />}
       {/* gorra a la medida: copa blanca con el logo oficial, panel y visera azules */}
-      {/* encajada en la cabeza: el borde baja hasta el pelo, sin espacio */}
-      <path d="M-120 -780 C-130 -862 -60 -886 14 -886 C94 -884 142 -852 138 -794 Q10 -820 -120 -780 Z" fill="#fff" {...S} />
-      <path d="M14 -886 C-56 -886 -128 -864 -120 -780 Q-98 -788 -72 -792 C-74 -836 -42 -876 14 -886 Z" fill={NAVY} {...S} />
-      <path d="M-4 -808 Q82 -838 182 -790 Q182 -772 156 -776 Q76 -798 -4 -792 Z" fill={NAVY} {...S} />
-      <circle cx={14} cy={-886} r={10} fill={NAVY} {...S} strokeWidth={5} />
-      <LogoOficial x={34} y={-858} w={54} />
-      <NombreMarca x={34} y={-829} size={14} />
+      <Cejas x={-18} y={-772} sep={76} e={e} color={blanco} h={20} w={60} />
+      {/* gorra pegada a la cabeza (apenas mas grande que el craneo); su borde aprieta el pelo */}
+      <path d="M-110 -779 A136 140 0 0 1 138 -779 Q14 -798 -110 -779 Z" fill="#fff" {...S} />
+      <path d="M14 -862 A136 140 0 0 0 -110 -779 Q-88 -784 -64 -787 C-62 -826 -32 -856 14 -862 Z" fill={NAVY} {...S} />
+      <path d="M-2 -792 Q84 -814 184 -770 Q184 -752 158 -756 Q78 -778 -2 -776 Z" fill={NAVY} {...S} />
+      <circle cx={14} cy={-862} r={9} fill={NAVY} {...S} strokeWidth={5} />
+      <LogoOficial x={36} y={-842} w={48} />
+      <NombreMarca x={36} y={-814} size={13} />
       {/* cejas blancas tupidas */}
-      <Cejas x={-18} y={-786} sep={76} e={e} color={blanco} h={22} w={62} />
       {/* nariz grande y redonda */}
       <ellipse cx={48} cy={-704} rx={44} ry={38} fill="#F0A47F" {...S} />
       <ellipse cx={34} cy={-718} rx={12} ry={8} fill="#fff" opacity={0.6} />
