@@ -13,6 +13,7 @@ export const EXPRESIONES = {
   preocupado: { parpado: 0.12, cejaA: -20, cejaB: 20,  alza: -8,  pupila: 8,  boca: 'mueca', gota: true },
   canchero:   { parpado: 0.48, cejaA: 4,   cejaB: -12, alza: -4,  pupila: 11, boca: 'ladeada' },
   enojado:    { parpado: 0.28, cejaA: 20,  cejaB: -20, alza: 8,   pupila: 9,  boca: 'abajo' },
+  picaro:     { parpado: 0.46, cejaA: 18,  cejaB: -18, alza: 6,   pupila: 10, boca: 'dientes' },
 };
 
 /* Trazo grueso con borde: sirve para brazos y piernas en cualquier pose */
@@ -106,6 +107,9 @@ export const Boca = ({ x, y, tipo, habla = null, s = 1, labio = null }) => {
     c = (<g><path d="M-52 -8 Q0 8 54 -14 Q44 46 2 48 Q-40 46 -52 -8 Z" {...lleno} />
       <path d="M-42 -3 Q0 10 44 -9 L40 6 Q0 22 -36 10 Z" fill="#fff" /><path d="M-22 40 Q4 20 28 38 Q4 52 -22 40 Z" fill="#E86A6A" />
       <path d="M-52 -8 Q0 8 54 -14 Q44 46 2 48 Q-40 46 -52 -8 Z" fill="none" stroke={L} strokeWidth={G} strokeLinejoin="round" /></g>);
+  } else if (tipo === 'dientes') {
+    c = (<g><path d="M-58 -12 Q0 12 62 -22 Q52 34 2 36 Q-46 34 -58 -12 Z" fill="#fff" stroke={L} strokeWidth={G} strokeLinejoin="round" />
+      <path d="M-52 8 Q2 24 56 0 M-32 -2 L-30 30 M-8 4 L-7 35 M18 2 L18 34 M40 -8 L38 26" fill="none" stroke={L} strokeWidth={4} strokeLinecap="round" /></g>);
   } else if (tipo === 'o') c = <ellipse cx={0} cy={14} rx={20} ry={28} {...lleno} />;
   else if (tipo === 'mueca') c = <path d="M-38 16 Q-22 -2 -6 12 Q10 24 22 8 Q30 0 40 8" fill="none" {...trazo} />;
   else if (tipo === 'ladeada') c = <path d="M-34 10 Q10 22 44 -14 M36 -22 Q48 -16 52 -4" fill="none" {...trazo} />;

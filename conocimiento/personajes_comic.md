@@ -85,3 +85,20 @@ El POV 5 va sin voz (sonido de teclado). Cierre L2 ya tiene voz. Sin narrador. C
 Se anima escena por escena y se aprueba cada una. Código `estudio/src/comic/anim.jsx` (boca según `habla.json`, hecho con `python -I comic_habla.py`); voces en `estudio/public/comic/voz/`; sonido `estudio/mezclar_comic.py`. Videos en Drive `.../2026-11-26-reel-comic-cap1/movimiento/`. Escena 1 **aprobada** el 30-nov (`cap1_mov_escena1.mp4`). Escena 2 **aprobada** el 30-nov (`cap1_mov_escena2.mp4`). Escena 3 **aprobada** el 30-nov (`cap1_mov_escena3.mp4`). Escena 4 (Seba y su celular; termina entrando a la pantalla) **aprobada** el 30-nov (`cap1_mov_escena4.mp4`). Vistas de la app **aprobadas** el 30-nov: `cap1_mov_escena5_app_falla.mp4` y `cap1_mov_escena6_app_diagnostico.mp4` (composiciones `Cap1P1` y `Cap1P2`). Escena de Don Lucho **aprobada** el 30-nov: `cap1_mov_escena7_don_lucho.mp4`.
 
 **Video completo v1 (30-nov, en revisión):** `.../final/reel_comic_cap1_v1.mp4` y `texto_post.md`; se arma con `python -I montar_comic.py` (desde `estudio/`). Antes de publicar: el 30-nov había 0 talleres publicados en producción.
+
+## Enfoque nuevo del capítulo 1 (10-dic-2026, propuesta en revisión)
+El usuario pidió cambios al video v1: el Cuñado pasa a ser un **mecánico que cobra de más** (referencia: mecánico pícaro con delantal sucio y billetes) y **Repuestín con capa** reemplaza a Cata.
+- Lámina: Drive `.../escenas/cap1n_personajes_v1.png` y `cap1n_caras_v1.png` (`node estudio/render_nuevos.mjs`; código `estudio/src/comic/nuevos.jsx`; el estafador es `<Personaje quien="cunado" estafa expresion="picaro" />`, y las escenas aprobadas no cambian). Nombre propuesto: «Don Cobra». En revisión.
+- Palabras: «talleres acreditados» (no «certificados»: la página dice acreditados y verificados); «que te cobra de más» (no «usurero»). Las opiniones y la agenda están verificadas (producto.md). No prometer «no gastarás dinero».
+
+| # | Escena | Voz / texto | Trabajo |
+|---|---|---|---|
+| 1 | Don Cobra bajo el capó; aparece su lista: Falla grave ✓ · Piezas nuevas ✓ · Mano de obra ✓ · Total $$$$$ | Don Cobra: «Esto le va a salir caro.» Texto: «Tercera visita al mecánico… y el auto sigue igual.» | Redibujar |
+| 2 | Seba con las cajas (actual) | Seba: «Ya cambié… tres.» | Delantal a Don Cobra al fondo |
+| 3 | Repuestín llega volando con capa y muestra Fallas en el celular | «No tienes por qué aguantar a un mecánico que te cobra de más. Cuenta tu falla en RepuesTop.» Texto: Talleres acreditados ✓ Con opiniones ✓ Agendas tu hora ✓ | Nueva |
+| 4–6 | Seba con su celular, escribe la falla, llega el diagnóstico (actuales) | Voces actuales de Seba | Sin cambios (más cortas) |
+| 7 | Llega Don Lucho; Don Cobra se va y bota las cajas | Lucho: «Vamos a revisarlo con calma.» | Delantal a Don Cobra; sale «Yo dije que podía ser eléctrico» |
+| 8 | Seba enciende el auto y se va andando | Repuestín: «Con RepuesTop, encuentra talleres acreditados.» | Nueva |
+| 9 | Cierre L2 | Actual | — |
+
+Unos 27 s (v1: 32 s). Voz de Repuestín por elegir (Diego ya es Don Lucho).

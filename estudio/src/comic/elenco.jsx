@@ -74,7 +74,31 @@ const Seba = ({ e, pose, habla, id, mirada }) => {
 };
 
 /* ===================== 2. EL CUNADO, "sabe de autos" ===================== */
-const Cunado = ({ e, pose, habla, id, mirada, inclina = 0, cabeza = 0 }) => {
+/* Delantal sucio del mecanico estafador, con billetes y herramientas en el bolsillo */
+const Delantal = () => (
+  <g>
+    <path d="M-44 -586 L-58 -470 M78 -586 L92 -470" {...linea} stroke={L} strokeWidth={26} /><path d="M-44 -586 L-58 -470 M78 -586 L92 -470" {...linea} stroke="#6B4A33" strokeWidth={14} />
+    <path d="M-70 -480 L106 -480 L112 -352 Q168 -340 160 -300 L150 -130 Q4 -110 -138 -130 L-146 -300 Q-152 -342 -76 -352 Z" fill="#6B4A33" {...S} />
+    {[[-90, -230, 26, 16], [90, -170, 22, 14], [40, -430, 16, 10], [-40, -150, 18, 12]].map(([x, y, a, b], i) => <ellipse key={i} cx={x} cy={y} rx={a} ry={b} fill="#3E2A1C" opacity={0.75} transform={`rotate(${i * 40} ${x} ${y})`} />)}
+    {/* bolsillo con billetes, llave y destornillador */}
+    <g transform="translate(-6,-292) rotate(-14)"><rect x={-26} y={-58} width={60} height={96} rx={4} fill="#7FC46A" {...S} strokeWidth={5} /><circle cx={4} cy={-20} r={13} fill="none" stroke="#3E8A3A" strokeWidth={4} /></g>
+    <g transform="translate(26,-296) rotate(10)"><rect x={-26} y={-60} width={60} height={96} rx={4} fill="#93D37C" {...S} strokeWidth={5} /><circle cx={4} cy={-22} r={13} fill="none" stroke="#3E8A3A" strokeWidth={4} /></g>
+    <path d="M70 -260 L82 -350" {...linea} stroke={L} strokeWidth={22} /><path d="M70 -260 L82 -350" {...linea} stroke="#C7CDD8" strokeWidth={10} />
+    <path d="M82 -350 m-18 -2 a20 20 0 1 1 36 4 l-10 -8 l-8 8 Z" fill="#C7CDD8" {...S} strokeWidth={5} />
+    <path d="M-60 -266 L-72 -330" {...linea} stroke={L} strokeWidth={22} /><path d="M-60 -266 L-72 -330" {...linea} stroke="#E5483A" strokeWidth={10} />
+    <path d="M-104 -280 L120 -280 L116 -176 Q4 -164 -100 -176 Z" fill="#7A5640" {...S} />
+    <path d="M10 -280 L10 -172" {...linea} strokeWidth={5} />
+  </g>
+);
+
+/* Pulsera de oro cerca de la muneca del brazo de adelante */
+const Pulsera = ({ p }) => {
+  const t = 0.8, x = p.codo[0] + (p.muneca[0] - p.codo[0]) * t, y = p.codo[1] + (p.muneca[1] - p.codo[1]) * t;
+  const ang = Math.atan2(p.muneca[1] - p.codo[1], p.muneca[0] - p.codo[0]) * 180 / Math.PI;
+  return <g transform={`translate(${x},${y}) rotate(${ang + 90})`}>{[-24, -12, 0, 12, 24].map((d) => <circle key={d} cx={d} cy={0} r={8} fill="#F2C230" stroke={L} strokeWidth={4} />)}</g>;
+};
+
+const Cunado = ({ e, pose, habla, id, mirada, inclina = 0, cabeza = 0, estafa = false }) => {
   const piel = '#D59A6A', pelo = '#241B18', camisa = '#D9463E';
   const br = dosBrazos([[-112, -540], [114, -534]], pose, { piel, manga: camisa, corta: true }, true);
   return (
@@ -93,7 +117,9 @@ const Cunado = ({ e, pose, habla, id, mirada, inclina = 0, cabeza = 0 }) => {
       <path d="M-150 -318 Q4 -278 162 -316 L156 -282 Q4 -244 -146 -284 Z" fill="#5A3A22" {...S} />
       <rect x={4} y={-290} width={50} height={38} rx={6} fill={AM} {...S} />
       <path d="M-48 -590 L16 -540 L-6 -602 Z M76 -590 L16 -540 L40 -604 Z" fill={camisa} {...S} />
+      {estafa ? <Delantal /> : null}
       {br.b}
+      {estafa ? <Pulsera p={br.p.b} /> : null}
       <g transform={`rotate(${cabeza} 20 -610)`}>
       {/* cabeza: mandibula ancha */}
       <path d="M-100 -776 C-98 -866 -34 -886 24 -882 C96 -878 112 -830 112 -764 C146 -716 154 -636 108 -612 C62 -586 -40 -588 -82 -618 C-122 -648 -102 -716 -100 -776 Z" fill={piel} {...S} />
@@ -278,9 +304,9 @@ export const ELENCO_COMIC = {
 };
 
 /* Un personaje listo para usar: <Personaje quien="cata" expresion="feliz" pose="senala" /> */
-export const Personaje = ({ quien, expresion, pose, habla = null, espejo = false, mirada = [0.35, 0], uid = '', inclina = 0, cabeza = 0 }) => {
+export const Personaje = ({ quien, expresion, pose, habla = null, espejo = false, mirada = [0.35, 0], uid = '', inclina = 0, cabeza = 0, estafa = false }) => {
   const p = ELENCO_COMIC[quien];
   const e = EXPRESIONES[expresion || p.expr];
   const id = `${quien}-${expresion || p.expr}-${typeof pose === 'object' && pose ? 'libre' : pose || p.pose}-${uid}`;
-  return <g transform={espejo ? 'scale(-1,1)' : undefined}><p.C e={e} pose={pose || p.pose} habla={habla} id={id} mirada={mirada} inclina={inclina} cabeza={cabeza} /></g>;
+  return <g transform={espejo ? 'scale(-1,1)' : undefined}><p.C e={e} pose={pose || p.pose} habla={habla} id={id} mirada={mirada} inclina={inclina} cabeza={cabeza} estafa={estafa} /></g>;
 };
