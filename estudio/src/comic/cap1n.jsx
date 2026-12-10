@@ -2,8 +2,8 @@
 // Se aprueba escena por escena. Reusa el fondo, el auto y a Seba de las escenas aprobadas.
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { CunadoInclinado, SebaRasca } from './perfil.jsx';
-import { Entrada, AutoCapo, Globo, Cartel } from './cap1.jsx';
+import { CunadoInclinado, SebaRasca, SebaSentado } from './perfil.jsx';
+import { Entrada, AutoCapo, Globo, Cartel, CajaAbierta, Boleta } from './cap1.jsx';
 import { L, G } from './personaje.jsx';
 
 const FUENTE = "'Plus Jakarta Sans','Segoe UI',Arial,sans-serif";
@@ -85,5 +85,24 @@ export const Escena1N = () => (
     <Cartel>Tercera visita al mecánico<br />y <span style={{ color: AZ, fontStyle: 'italic' }}>el auto sigue igual.</span></Cartel>
     <div style={{ position: 'absolute', left: 108, top: 170, background: AM, border: `7px solid ${L}`, padding: '6px 24px', fontSize: 38, fontWeight: 800, transform: 'rotate(-3deg)', boxShadow: `7px 7px 0 ${L}` }}>CAPÍTULO 1</div>
     <div style={{ position: 'absolute', right: 90, top: 450, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
+  </AbsoluteFill>
+);
+
+/* ===================== ESCENA 2: Seba con las cajas; al fondo, Don Cobra sigue en el motor ===================== */
+export const Escena2N = () => (
+  <AbsoluteFill style={{ fontFamily: FUENTE, color: L }}>
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <Entrada />
+      <g transform="translate(784,1420) scale(0.8)"><AutoCapo /></g>
+      <g transform="translate(898,1436) scale(-0.8,0.8)"><CunadoInclinado uid="n2" estafa expresion="picaro" /></g>
+      <CajaAbierta x={900} y={1622} n={3} tipo="filtro" s={0.95} rot={3} />
+      <g transform="translate(330,1832) scale(1.42)"><SebaSentado uid="n2" /></g>
+      <Boleta x={640} y={1650} rot={-24} s={0.9} /><Boleta x={575} y={1868} rot={72} />
+      <CajaAbierta x={750} y={1852} n={1} tipo="bateria" s={1.04} rot={-3} />
+      <CajaAbierta x={944} y={1874} n={2} tipo="bujias" s={1.0} rot={4} />
+      <Globo x={90} y={490} w={600} h={140} cola={[300, 340, 720]}>Ya cambié… tres.</Globo>
+    </svg>
+    <Cartel top={200}>Batería, bujías, filtro…<br /><span style={{ color: AZ, fontStyle: 'italic' }}>y nada.</span></Cartel>
+    <div style={{ position: 'absolute', right: 90, top: 410, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
   </AbsoluteFill>
 );
