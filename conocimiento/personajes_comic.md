@@ -102,3 +102,11 @@ El usuario pidió cambios al video v1: el Cuñado pasa a ser un **mecánico que 
 | 9 | Cierre L2 | Actual | — |
 
 Unos 27 s (v1: 32 s). Voz de Repuestín por elegir (Diego ya es Don Lucho).
+
+**Entonación (10-dic):** al usuario le gustan las voces, no la entonación. Eligió «probar con indicaciones»: modelo Eleven v3 con
+indicaciones de actuación entre corchetes (no se leen en voz alta), 3 tomas por frase, y se elige la que mida bien con
+`python -I estudio/medir_tono.py <mp3>` (compara el final con el resto, en semitonos). Medición de las voces del v1:
+todas bajan al final salvo `v2` «Ya cambié… tres.» (plana, −0,3). Textos propuestos (el texto visible no cambia):
+- Don Cobra: «[mischievously] Esto le va a salir... caro.»
+- Seba: «[tired sigh] Ya cambié... tres.»
+- Repuestín: «[warm, confident] No tienes por qué aguantar a un mecánico que te cobra de más.» · «[cheerful] Cuenta tu falla en Repués Top.» · «[proud, friendly] Con Repués Top, encuentra talleres acreditados.»
