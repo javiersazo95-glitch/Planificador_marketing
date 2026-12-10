@@ -29,7 +29,7 @@ const nav = await chromium.launch({ channel: 'chrome', args: ['--disable-gpu'] }
 const pag = await nav.newPage();
 const foto = async (cuerpo, ancho, alto, archivo, transparente = false) => {
   await pag.setViewportSize({ width: ancho, height: alto });
-  await pag.setContent(`<!doctype html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet"><style>html,body{margin:0;width:${ancho}px;height:${alto}px;position:relative;overflow:hidden}</style><body>${cuerpo}</body>`, { waitUntil: 'networkidle' });
+  await pag.setContent(`<!doctype html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Montserrat:wght@700&display=swap" rel="stylesheet"><style>html,body{margin:0;width:${ancho}px;height:${alto}px;position:relative;overflow:hidden}</style><body>${cuerpo}</body>`, { waitUntil: 'networkidle' });
   await pag.evaluate(() => document.fonts.ready);
   await pag.screenshot({ path: join(salida, archivo), omitBackground: transparente });
   console.log(join(salida, archivo));

@@ -4,6 +4,7 @@ import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { L, G, EXPRESIONES, Brazo, Ojos, Cejas, Boca, Sombra, Tubo, Zapato } from './personaje.jsx';
 import { Personaje } from './elenco.jsx';
+import { LOGO_VB, LOGO_PATHS } from './logo_icono.js';
 
 const FUENTE = "'Plus Jakarta Sans','Segoe UI',Arial,sans-serif";
 const AZ = '#0F4EC2', AM = '#F8C805';
@@ -18,13 +19,24 @@ export const AutoLogo = ({ x = 0, y = 0, s = 1, color = AZ, w = 6 }) => (
   </g>
 );
 
+/* Logo oficial (autito con engranaje y visto bueno). (x,y) = centro, w = ancho */
+export const LogoOficial = ({ x, y, w }) => {
+  const [vx, vy, vw, vh] = LOGO_VB.split(' ').map(Number);
+  const k = w / vw;
+  return <g transform={`translate(${x - w / 2},${y - (vh * k) / 2}) scale(${k}) translate(${-vx},${-vy})`}>{LOGO_PATHS.map((p, i) => <path key={i} d={p.d} fill={p.fill} fillRule="evenodd" />)}</g>;
+};
+const MARCA = "'Montserrat','Plus Jakarta Sans',Arial,sans-serif";
+export const NombreMarca = ({ x, y, size }) => (
+  <text x={x} y={y} textAnchor="middle" fontFamily={MARCA} fontWeight={700} fontSize={size} letterSpacing={-0.3}><tspan fill="#3B4A5E">Repues</tspan><tspan fill={AZ}>Top</tspan></text>
+);
+
 const NAVY = '#1E2F5C', NAVY2 = '#16244A', CAPA = '#2563D9', CAPA2 = '#1A47A8';
 
 /* ===================== REPUESTIN con capa ===================== */
 export const Repuestin = ({ expresion = 'feliz', habla = null, uid = 'r', mirada = [0.35, 0], vuelo = 0 }) => {
   const e = EXPRESIONES[expresion];
   const id = `repuestin-${expresion}-${uid}`;
-  const piel = '#F2C29A', cana = '#C9CFDA', canaS = '#A3ABBB', cejas = '#5E6678';
+  const piel = '#F2C29A', pelo = '#4E4440', peloS = '#7E726C', cana = '#5E534E', canaS = '#8C807A', cejas = '#3E3532';
   const h = [[-112, -548], [118, -548]];
   const comun = { piel, manga: NAVY, puno: NAVY2 };
   const pa = { codo: [h[0][0] - 96, h[0][1] + 94], muneca: [h[0][0] - 14, h[0][1] + 162], mano: 'puno' };
@@ -59,27 +71,30 @@ export const Repuestin = ({ expresion = 'feliz', habla = null, uid = 'r', mirada
       <text x={-64} y={-456} textAnchor="middle" fontFamily={FUENTE} fontWeight={800} fontSize={17} fill={AZ}>Repuestín</text>
       {/* parche de la marca */}
       <rect x={42} y={-496} width={96} height={62} rx={8} fill="#fff" stroke={L} strokeWidth={5} />
-      <AutoLogo x={90} y={-472} s={0.5} w={7} />
-      <text x={90} y={-444} textAnchor="middle" fontFamily={FUENTE} fontWeight={800} fontSize={15} fill={AZ}>RepuesTop</text>
+      <LogoOficial x={90} y={-474} w={56} />
+      <NombreMarca x={90} y={-444} size={15} />
       {/* cuello del overol y broche de la capa */}
       <path d="M-70 -590 L6 -536 L-14 -604 Z M90 -590 L18 -536 L36 -606 Z" fill={NAVY} {...S} />
-      <circle cx={12} cy={-574} r={30} fill={CAPA2} {...S} />
-      <AutoLogo x={12} y={-572} s={0.55} color="#fff" w={7} />
+      <circle cx={12} cy={-574} r={32} fill="#fff" {...S} />
+      <LogoOficial x={12} y={-574} w={46} />
       <Brazo hombro={h[1]} {...pb} {...comun} tapa />
-      {/* cabeza redonda, mas juvenil: pelo corto entrecano y cara llena */}
+      {/* pelo de atras: abundante, entrecano, asoma bajo la gorra hasta la nuca */}
+      <path d="M-112 -806 C-148 -792 -154 -722 -128 -690 C-114 -676 -100 -688 -96 -704 C-84 -730 -80 -772 -66 -806 Z" fill={pelo} {...S} />
+      {/* cabeza redonda, mas juvenil */}
       <ellipse cx={12} cy={-722} rx={118} ry={122} fill={piel} {...S} />
-      <path d="M-104 -770 C-128 -750 -126 -700 -108 -686 C-104 -712 -92 -728 -90 -752 Z" fill={cana} {...S} />
-      <path d="M112 -786 C132 -770 132 -736 120 -722 C118 -744 110 -760 104 -780 Z" fill={cana} {...S} />
+      <path d="M-104 -806 C-110 -776 -102 -738 -90 -716 C-80 -742 -76 -778 -64 -806 Z" fill={pelo} {...S} />
+      <path d="M-126 -760 Q-130 -732 -118 -706" {...linea} stroke={peloS} strokeWidth={5} />
+      <path d="M104 -804 C126 -790 130 -756 122 -736 C114 -750 106 -770 94 -790 Z" fill={pelo} {...S} />
       <path d="M-100 -720 C-126 -732 -134 -692 -112 -678 C-100 -672 -92 -686 -92 -698 Z" fill={piel} {...S} />
       <Ojos x={-8} y={-750} rx={36} ry={40} sep={72} piel={piel} e={e} id={id} mirada={mirada} />
-      <Cejas x={-10} y={-802} sep={74} e={e} color={cejas} h={16} />
-      {/* gorra blanca con visera azul y el logo */}
-      <path d="M-112 -790 C-120 -912 -40 -936 16 -934 C96 -930 130 -874 124 -800 Q10 -836 -112 -790 Z" fill="#fff" {...S} />
-      <path d="M-112 -790 C-120 -870 -98 -902 -70 -918 C-86 -880 -88 -836 -80 -800 Z" fill={NAVY} {...S} />
-      <path d="M-10 -824 Q86 -862 186 -800 Q186 -778 156 -784 Q78 -816 -10 -800 Z" fill={NAVY} {...S} />
-      <circle cx={16} cy={-934} r={12} fill={NAVY} {...S} strokeWidth={5} />
-      <AutoLogo x={30} y={-888} s={0.62} w={8} />
-      <text x={30} y={-846} textAnchor="middle" fontFamily={FUENTE} fontWeight={800} fontSize={22} fill={AZ}>RepuesTop</text>
+      {/* gorra a la medida de la cabeza: copa blanca con el logo oficial, panel y visera azules */}
+      <path d="M-112 -804 C-118 -876 -56 -900 14 -900 C88 -898 130 -864 128 -808 Q10 -836 -112 -804 Z" fill="#fff" {...S} />
+      <path d="M-112 -804 C-118 -860 -100 -884 -72 -894 C-86 -862 -88 -832 -82 -812 Z" fill={NAVY} {...S} />
+      <path d="M-6 -822 Q80 -852 174 -806 Q174 -788 148 -792 Q74 -814 -6 -806 Z" fill={NAVY} {...S} />
+      <circle cx={14} cy={-900} r={10} fill={NAVY} {...S} strokeWidth={5} />
+      <LogoOficial x={30} y={-872} w={56} />
+      <NombreMarca x={30} y={-840} size={15} />
+      <Cejas x={-10} y={-796} sep={74} e={e} color={cejas} h={15} />
       {/* nariz redonda, cachete y bigote corto y ordenado (la boca queda dentro de la cara) */}
       <circle cx={-34} cy={-690} r={20} fill="#F29C8A" opacity={0.45} />
       <ellipse cx={76} cy={-708} rx={34} ry={27} fill="#EBA57E" {...S} />
