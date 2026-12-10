@@ -110,3 +110,9 @@ todas bajan al final salvo `v2` «Ya cambié… tres.» (plana, −0,3). Textos 
 - Don Cobra: «[mischievously] Esto le va a salir... caro.»
 - Seba: «[tired sigh] Ya cambié... tres.»
 - Repuestín: «[warm, confident] No tienes por qué aguantar a un mecánico que te cobra de más.» · «[cheerful] Cuenta tu falla en Repués Top.» · «[proud, friendly] Con Repués Top, encuentra talleres acreditados.»
+
+Generadas el 10-dic (sí del usuario), Eleven v3, estabilidad al medio; voz de Repuestín: **Edgar – Rich, Serious and Steady**
+(chileno). v3 entrega 2 tomas por clic. 12 tomas en `estudio/public/comic/voz/v3prueba/` y en Drive `.../voces/v3_prueba_10dic/`:
+cobra_1/2, seba_1/2, repu1_1/2, repu2_1/2 y repu2b_1/2 (con «Repués Tóp»), repu3_1/2. Todas bajan al final (−1,5 a −6,7 semitonos).
+El transcriptor oye «repuesto» en las 4 de la frase 2 (puede ser sesgo del transcriptor; confirmar de oído). Gasto: unos 260
+créditos (quedan ~6.950). Preseleccionadas: cobra_1, seba_2, repu1_1, repu2b_1, repu3_2. Falta que el usuario elija de oído.
