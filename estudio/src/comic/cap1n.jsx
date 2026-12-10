@@ -161,7 +161,9 @@ export const Escena7N = () => (
 export const AutoAndando = ({ color = '#3F86C9', sombra = '#2F6DA8', habla = null, uid = 'a' }) => {
   const cuerpo = 'M-12 -80 Q6 -92 2 -150 L-6 -250 Q-14 -300 -64 -326 L-400 -400 L-584 -533 Q-860 -566 -1131 -522 L-1215 -508 L-1232 -470 L-1280 -340 L-1294 -230 L-1292 -100 Q-1288 -76 -1260 -74 L-1245 -74 A128 128 0 0 1 -989 -74 L-333 -74 A128 128 0 0 1 -77 -74 Z';
   const vidrioDel = 'M-444 -352 L-574 -506 Q-650 -518 -746 -520 L-746 -356 Z';
-  const vidrioTras = 'M-770 -520 Q-950 -528 -1106 -510 L-1148 -444 L-1084 -374 L-770 -358 Z';
+  const vidrioTras = 'M-770 -520 Q-920 -529 -1046 -517 L-1046 -373 L-770 -358 Z';
+  /* vidrio chico fijo en la carroceria, despues del marco de la puerta trasera (como en la foto) */
+  const vidrioFijo = 'M-1068 -515 L-1104 -510 L-1146 -446 L-1068 -378 Z';
   return (
     <g {...S}>
       <ellipse cx={-650} cy={4} rx={690} ry={30} fill={L} opacity={0.22} stroke="none" />
@@ -177,6 +179,7 @@ export const AutoAndando = ({ color = '#3F86C9', sombra = '#2F6DA8', habla = nul
       </g>
       {/* vidrios; Seba manejando, feliz, por el vidrio de adelante */}
       <path d={vidrioTras} fill="#CDE8FA" />
+      <path d={vidrioFijo} fill="#8FB3D1" />
       <path d="M-860 -510 L-930 -400" stroke="#fff" strokeWidth={12} fill="none" />
       <path d={vidrioDel} fill="#CDE8FA" />
       <clipPath id={`vidrio-${uid}`}><path d={vidrioDel} /></clipPath>
@@ -190,9 +193,9 @@ export const AutoAndando = ({ color = '#3F86C9', sombra = '#2F6DA8', habla = nul
       <path d={cuerpo} fill="none" />
       {/* lineas de puertas, capo, manillas, espejo, focos */}
       <path d="M-60 -302 Q-220 -340 -384 -380" fill="none" strokeWidth={5} opacity={0.5} />
-      <path d="M-352 -340 Q-350 -200 -340 -84 M-758 -358 L-758 -84 M-1092 -378 Q-1096 -240 -1080 -120" fill="none" strokeWidth={5} />
+      <path d="M-352 -340 Q-350 -200 -340 -84 M-758 -358 L-758 -84 M-1057 -376 Q-1066 -250 -1036 -168" fill="none" strokeWidth={5} />
       <rect x={-716} y={-312} width={64} height={16} rx={8} fill="#C7CDD8" />
-      <rect x={-1058} y={-322} width={60} height={16} rx={8} fill="#C7CDD8" />
+      <rect x={-1022} y={-320} width={60} height={16} rx={8} fill="#C7CDD8" />
       <path d="M-446 -366 Q-478 -392 -500 -370 Q-494 -346 -456 -348 Z" fill={sombra} />
       <path d="M-12 -262 Q-22 -302 -72 -322 L-128 -312 Q-66 -284 -44 -252 Z" fill="#FFF1B8" />
       <path d="M-1280 -336 L-1262 -392 L-1240 -392 L-1250 -322 Z" fill="#E5483A" />
