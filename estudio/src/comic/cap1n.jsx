@@ -2,8 +2,8 @@
 // Se aprueba escena por escena. Reusa el fondo, el auto y a Seba de las escenas aprobadas.
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { CunadoInclinado, SebaRasca, SebaSentado } from './perfil.jsx';
-import { Entrada, AutoCapo, Globo, Cartel, CajaAbierta, Boleta } from './cap1.jsx';
+import { CunadoInclinado, SebaRasca, SebaSentado, LuchoRevisa, CunadoRetrocede } from './perfil.jsx';
+import { Entrada, AutoCapo, Globo, Cartel, CajaAbierta, Boleta, Golpe } from './cap1.jsx';
 import { L, G } from './personaje.jsx';
 import { Repuestin } from './nuevos.jsx';
 
@@ -133,5 +133,25 @@ export const Escena3N = ({ pantalla }) => (
       <Chip>Talleres acreditados</Chip><Chip>Con opiniones</Chip><Chip>Agendas tu hora</Chip>
     </div>
     <div style={{ position: 'absolute', right: 70, top: 96, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
+  </AbsoluteFill>
+);
+
+/* ===================== ESCENA 7: llega Don Lucho (taller acreditado); Don Cobra se va y bota las cajas ===================== */
+export const Escena7N = () => (
+  <AbsoluteFill style={{ fontFamily: FUENTE, color: L }}>
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <Entrada />
+      <g transform="translate(330,1632) scale(0.9)"><AutoCapo /></g>
+      <g transform="translate(452,1652) scale(-0.9,0.9)"><LuchoRevisa uid="n7" /></g>
+      <CajaAbierta x={968} y={1352} n={3} tipo="filtro" s={0.78} rot={34} />
+      <CajaAbierta x={992} y={1540} n={2} tipo="bujias" s={0.76} rot={-38} />
+      <CajaAbierta x={952} y={1758} n={1} tipo="bateria" s={0.86} rot={13} />
+      <g transform="translate(748,1732) scale(-0.94,0.94)"><CunadoRetrocede uid="n7" estafa /></g>
+      <Golpe x={924} y={1422} s={0.7} />
+      <path d="M930 1196 q46 -20 94 2 M960 1166 q30 -10 56 2" fill="none" {...S} strokeWidth={8} />
+      <Globo x={60} y={520} w={600} h={190} letra={52} cola={[240, 222, 950]} lineas={['Vamos a revisarlo', 'con calma.']} />
+    </svg>
+    <Cartel top={200}>Llega Don Lucho,<br /><span style={{ color: AZ, fontStyle: 'italic' }}>de un taller acreditado.</span></Cartel>
+    <div style={{ position: 'absolute', right: 90, top: 410, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
   </AbsoluteFill>
 );

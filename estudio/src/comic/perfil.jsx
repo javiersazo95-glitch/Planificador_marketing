@@ -461,7 +461,7 @@ const ManoApoyada = ({ x, y, piel, rot = 0 }) => (
 );
 
 /* ===================== EL CUNADO retrocede incomodo y empuja las cajas ===================== */
-export const CunadoRetrocede = ({ expresion = 'preocupado', habla = null, uid = 'p', cierre = 0, cabeceo = 0, alza = 1 }) => {
+export const CunadoRetrocede = ({ expresion = 'preocupado', habla = null, uid = 'p', cierre = 0, cabeceo = 0, alza = 1, estafa = false }) => {
   const e = cara(expresion, cierre);
   const atras = mezcla([96, -420], [160, -566], alza), codoAtras = mezcla([66, -420], [100, -484], alza);
   const frente = mezcla([92, -392], [130, -446], alza), codo = mezcla([-8, -402], [24, -416], alza);
@@ -479,11 +479,24 @@ export const CunadoRetrocede = ({ expresion = 'preocupado', habla = null, uid = 
       <g transform="translate(96,-68) rotate(-16) translate(0,44)"><Zapato x={0} color="#7A4E2E" suela="#4F321F" /></g>
       <path d="M-144 -340 L-96 -320 Q-92 -286 -112 -276 Q-140 -282 -144 -340 Z" {...linea} strokeWidth={5} opacity={0.6} />
       <path d="M-112 -246 Q-86 -244 -64 -262" {...linea} strokeWidth={5} />
+      {estafa ? (<g>
+        {/* falda del delantal, cuelga del cinturon; bolsillo con billetes, llave y destornillador */}
+        <path d="M-14 -336 L118 -362 L134 -168 Q66 -146 -2 -168 Z" fill="#6B4A33" {...S} />
+        <ellipse cx={22} cy={-200} rx={18} ry={11} fill="#3E2A1C" opacity={0.75} />
+        <g transform="translate(66,-282) rotate(-10)"><rect x={-24} y={-52} width={50} height={80} rx={4} fill="#7FC46A" {...S} strokeWidth={5} /><circle cx={1} cy={-18} r={11} fill="none" stroke="#3E8A3A" strokeWidth={4} /></g>
+        <g transform="translate(90,-280) rotate(14)"><rect x={-22} y={-50} width={48} height={78} rx={4} fill="#93D37C" {...S} strokeWidth={5} /></g>
+        <path d="M40 -262 L34 -328" {...linea} stroke={L} strokeWidth={20} /><path d="M40 -262 L34 -328" {...linea} stroke="#E5483A" strokeWidth={9} />
+        <path d="M18 -270 L124 -276 L128 -206 Q70 -194 20 -206 Z" fill="#7A5640" {...S} />
+      </g>) : null}
       <path d={tramo([-40, -572], 46, [-38, -646], 40)} fill={piel} {...S} />
-      <g transform="rotate(-12 0 -330)"><TorsoCunado uid={uid} /></g>
-      <g transform={`translate(-34,-716) rotate(${-6 + cabeceo})`}><CabezaCunado e={e} habla={habla} uid={uid} mirada={[0.8, -0.1]} /></g>
+      <g transform="rotate(-12 0 -330)"><TorsoCunado uid={uid} estafa={estafa} /></g>
+      <g transform={`translate(-34,-716) rotate(${-6 + cabeceo})`}><CabezaCunado e={e} habla={habla} uid={uid} mirada={[0.8, -0.1]} estafa={estafa} /></g>
       <BrazoLado hombro={[-48, -522]} codo={codo} muneca={frente} piel={piel} manga={camisa} corta tapa mano={null} r={[34, 25, 18]} />
       <ManoAlto x={frente[0]} y={frente[1]} piel={piel} rot={30 + baja} s={1.15} />
+      {estafa ? (() => {
+        const b = mezcla(codo, frente, 0.78), ang = Math.atan2(frente[1] - codo[1], frente[0] - codo[0]) * 180 / Math.PI + 90;
+        return <g transform={`translate(${b[0]},${b[1]}) rotate(${ang})`}>{[-18, -6, 6, 18].map((d) => <circle key={d} cx={d} cy={0} r={7} fill="#F2C230" stroke={L} strokeWidth={4} />)}</g>;
+      })() : null}
     </g>
   );
 };
