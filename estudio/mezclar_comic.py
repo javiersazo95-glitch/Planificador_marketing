@@ -31,6 +31,9 @@ ESCENAS = {
     # enfoque nuevo (10-dic): Don Cobra marca su lista y dice «Esto le va a salir caro.»
     "n1": (118 / 30, [("n1_cobra", 40 / 30)], [("sello", 5 / 30, -14), ("deslizar", 6 / 30, -14), ("clic", 16 / 30, -10), ("clic", 22 / 30, -10),
                                               ("clic", 28 / 30, -10), ("papel", 33 / 30, -14), ("pop", 36 / 30, -15), ("pop", 38 / 30, -16)]),
+    # Seba suspira: «Ya cambie... tres.» (Don Cobra al fondo)
+    "n2": (126 / 30, [("n2_seba", 30 / 30)], [("pop", 4 / 30, -11), ("pop", 14 / 30, -10), ("pop", 24 / 30, -9), ("sello", 35 / 30, -9),
+                                             ("papel", 8 / 30, -17), ("pop", 48 / 30, -16), ("pop", 101 / 30, -13)]),
 }
 
 
