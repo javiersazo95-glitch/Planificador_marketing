@@ -6,7 +6,7 @@
   "titulo": "Reel comic cap. 1: El diagnostico del cunado (El auto de Seba)",
   "red": "instagram,tiktok,facebook,youtube",
   "publico": "compradores",
-  "estado": "en_produccion",
+  "estado": "lista",
   "archivos": [
     "conocimiento/personajes_comic.md",
     "estudio/src/comic/anim.jsx",
@@ -25,6 +25,10 @@
     {
       "fecha": "2026-11-26",
       "estado": "en_produccion"
+    },
+    {
+      "fecha": "2026-12-11",
+      "estado": "lista"
     }
   ]
 }
