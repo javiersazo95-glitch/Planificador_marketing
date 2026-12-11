@@ -1,0 +1,21 @@
+{
+  "id": "20261211-020d",
+  "creada": "2026-12-11T19:59:14.885Z",
+  "fecha": "2026-12-12",
+  "tipo": "imagen",
+  "titulo": "Post Amortiguadores (tienda 4) con precios al 11-dic",
+  "red": "instagram,facebook,tiktok",
+  "publico": "compradores",
+  "estado": "propuesta",
+  "archivos": [
+    "contenido/2026-12-11-posts-repuestos/atd-amortiguadores"
+  ],
+  "notas": "Precios verificados 11-dic. Falta el si de la tienda",
+  "resultado": null,
+  "historial": [
+    {
+      "fecha": "2026-12-11",
+      "estado": "propuesta"
+    }
+  ]
+}
