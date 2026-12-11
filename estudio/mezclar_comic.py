@@ -34,6 +34,10 @@ ESCENAS = {
     # Seba suspira: «Ya cambie... tres.» (Don Cobra al fondo)
     "n2": (126 / 30, [("n2_seba", 30 / 30)], [("pop", 4 / 30, -11), ("pop", 14 / 30, -10), ("pop", 24 / 30, -9), ("sello", 35 / 30, -9),
                                              ("papel", 8 / 30, -17), ("pop", 48 / 30, -16), ("pop", 101 / 30, -13)]),
+    # Repuestin llega volando y muestra Fallas (dos frases)
+    "n3": (186 / 30, [("n3_repuestin_a", 20 / 30), ("n3_repuestin_b", 118 / 30)],
+           [("deslizar", 0, -10), ("deslizar", 16 / 30, -13), ("pop", 17 / 30, -17), ("pop", 116 / 30, -16), ("ding", 144 / 30, -15),
+            ("pop", 150 / 30, -15), ("pop", 156 / 30, -15), ("pop", 162 / 30, -15)]),
 }
 
 

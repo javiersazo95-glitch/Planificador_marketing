@@ -1,11 +1,12 @@
 // Movimiento del capitulo 1, enfoque nuevo (Don Cobra y Repuestin). Parte de los dibujos aprobados (cap1n.jsx):
 // solo se mueven boca, parpados, cabeza, manos, objetos y camara. La boca sigue la voz (habla.json).
 import React, { useEffect, useState } from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, delayRender, continueRender } from 'remotion';
+import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, delayRender, continueRender, Img, staticFile } from 'remotion';
 import { Entrada, Globo, Cartel, CajaAbierta, Boleta } from './cap1.jsx';
 import { CunadoInclinado, SebaRasca, SebaSentado } from './perfil.jsx';
 import { L } from './personaje.jsx';
 import { AutoAndando, Lista, Nube, Plata } from './cap1n.jsx';
+import { Repuestin } from './nuevos.jsx';
 import HABLA from './habla.json';
 
 const FUENTE = "'Plus Jakarta Sans','Segoe UI',Arial,sans-serif";
@@ -175,6 +176,100 @@ export const Cap1N2 = () => {
       </svg>
       <Cartel top={200}>{palabra(0, 'Batería,')} {palabra(1, 'bujías,')} {palabra(2, 'filtro…')}<br /><span style={{ color: AZ, fontStyle: 'italic' }}>{palabra(3, 'y nada.')}</span></Cartel>
       <div style={{ position: 'absolute', right: 90, top: 410, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- escena 3 nueva: Repuestin llega volando y le muestra Fallas a Seba ---------- */
+// voz a: «No tienes por que aguantar a un mecanico que te cobra de mas.» / voz b: «Cuenta tu falla en RepuesTop.»
+export const N3 = { total: 186, llega: 0, pantalla: 16, vozA: 20, lineasA: [0, 34, 64], vozB: 118, marca: 26, chips: [150, 156, 162] };
+
+const ChipN = ({ children, p }) => (
+  <div style={{ background: '#fff', border: `6px solid ${L}`, borderRadius: 999, padding: '3px 14px', fontSize: 27, fontWeight: 800, boxShadow: `5px 5px 0 ${L}`, whiteSpace: 'nowrap', opacity: p > 0 ? 1 : 0, transform: `scale(${0.4 + 0.6 * p})` }}>
+    <span style={{ color: '#1E9E5A' }}>✓</span> {children}
+  </div>
+);
+
+export const Cap1N3 = () => {
+  useFuente();
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const rebote = (desde, damping = 12, stiffness = 180) => spring({ frame: f - desde, fps, config: { damping, stiffness, mass: 0.7 } });
+  const t = (en, a) => tramo(f, en, a);
+  const hablaA = boca('n3_repuestin_a', f, N3.vozA);
+  const hablaB = boca('n3_repuestin_b', f, N3.vozB);
+  const habla = hablaA ?? hablaB;
+  // Repuestin entra volando desde la izquierda, frena y queda flotando; la capa flamea
+  const entra = spring({ frame: f - N3.llega, fps, config: { damping: 15, stiffness: 90, mass: 0.9 } });
+  const x = 280 - 760 * (1 - entra);
+  const flota = 12 * Math.sin(f / 9);
+  const inclina = -6 - 10 * (1 - entra) + 2 * (habla ?? 0);
+  const vuelo = 1 + 0.35 * Math.sin(f / 4) + 0.6 * (1 - entra);
+  const lineasVel = t([0, 6, 18, 26], [0, 1, 1, 0]);
+  // Seba: se rasca preocupado, ve llegar a Repuestin y se sorprende (brinco)
+  const ve = 10;
+  const sorprendido = f >= ve;
+  const brinco = f >= ve && f < ve + 10 ? -26 * Math.sin(((f - ve) / 10) * Math.PI) : 0;
+  const ganas = t([ve - 3, ve + 1], [1, 0]);
+  const rasca = [7 * Math.sin(f * 1.25) * ganas, 9 * Math.sin(f * 1.25 + 0.9) * ganas];
+  const asiente = N3.vozB + N3.marca;
+  const cabezaSeba = t([ve, ve + 8, asiente, asiente + 8, asiente + 16], [0, -4, -4, 5, 2]);
+  const respira = (fase) => 1 + 0.005 * Math.sin(f / 9 + fase);
+  const zoom = 1 + 0.028 * t([0, N3.total], [0, 1]);
+  const globoA = rebote(N3.vozA - 3, 17, 220);
+  const cambio = rebote(N3.vozB - 2, 14, 240);
+  const panel = spring({ frame: f - N3.pantalla, fps, config: { damping: 19, stiffness: 130, mass: 0.8 } });
+  const direccion = rebote(asiente, 11, 200);
+  const linea = (en, texto) => <tspan opacity={t([en - 1, en + 4], [0, 1])}>{texto}</tspan>;
+  const [la, lb, lc] = N3.lineasA.map((d) => N3.vozA + d);
+  const enA = f < N3.vozB - 2;
+  return (
+    <AbsoluteFill style={{ fontFamily: FUENTE, color: L, background: '#BFE0F7' }}>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+        <g transform={`translate(540,1300) scale(${zoom}) translate(-540,-1300)`}>
+          <Entrada />
+          <g opacity={lineasVel}>
+            {[[10, 1250, 120], [0, 1360, 150], [20, 1470, 110]].map(([lx, ly, w], i) => <path key={i} d={`M${lx + x - 280} ${ly} L${lx + x - 280 + w} ${ly}`} stroke="#fff" strokeWidth={16} strokeLinecap="round" />)}
+          </g>
+          <ellipse cx={x + 20} cy={1862} rx={150 - 0.6 * flota} ry={18} fill={L} opacity={0.14 * entra} />
+          <g transform={`translate(${x},${1730 + flota}) rotate(${inclina}) scale(0.84)`}>
+            <Repuestin uid="n3" pose="celular" capa="izq" vuelo={vuelo} sombra={false} habla={habla} />
+          </g>
+          <g transform={`translate(868,${1850 + brinco}) scale(-0.95,${0.95 * respira(1.7)})`}>
+            <SebaRasca expresion={sorprendido ? 'sorpresa' : 'preocupado'} uid="n3" cierre={parpadeo(f, [6, 80, 150])} cabeceo={cabezaSeba} rasca={rasca} />
+          </g>
+          {f >= N3.vozA - 3 ? (
+            enA ? (
+              <g transform={`translate(520,1112) scale(${globoA}) translate(-520,-1112)`}>
+                <Globo x={420} y={790} w={620} h={210} letra={44} cola={[520, 344, 1112]} lineas={[
+                  linea(la, 'No tienes por qué aguantar'), linea(lb, 'a un mecánico que'), linea(lc, 'te cobra de más.'),
+                ]} />
+              </g>
+            ) : (
+              <g transform={`translate(520,1112) scale(${0.85 + 0.15 * cambio}) translate(-520,-1112)`}>
+                <Globo x={420} y={790} w={620} h={210} letra={50} cola={[520, 344, 1112]} lineas={['Cuenta tu falla', 'en RepuesTop.']} />
+              </g>
+            )
+          ) : null}
+        </g>
+      </svg>
+      {/* la pantalla real de Fallas sale del celular de Repuestin y se agranda */}
+      {f >= N3.pantalla ? (
+        <AbsoluteFill style={{ transformOrigin: '500px 1290px', transform: `scale(${panel}) rotate(${(1 - panel) * 14}deg)` }}>
+          <div style={{ position: 'absolute', left: 70, top: 160, width: 920, border: `10px solid ${L}`, borderRadius: 42, overflow: 'hidden', background: '#fff', boxShadow: `12px 12px 0 ${L}`, lineHeight: 0 }}>
+            <Img src={staticFile('comic/fallas_arriba.png')} style={{ width: 920, display: 'block' }} />
+          </div>
+        </AbsoluteFill>
+      ) : null}
+      {f >= asiente ? (
+        <div style={{ position: 'absolute', left: 110, top: 628, background: AM, border: `7px solid ${L}`, padding: '4px 24px', fontSize: 36, fontWeight: 800, transform: `rotate(-2deg) scale(${direccion})`, boxShadow: `7px 7px 0 ${L}` }}>repuestop.cl/fallas</div>
+      ) : null}
+      <div style={{ position: 'absolute', left: 60, top: 712, width: 960, display: 'flex', justifyContent: 'center', gap: 10 }}>
+        <ChipN p={f >= N3.chips[0] ? rebote(N3.chips[0], 11, 220) : 0}>Talleres acreditados</ChipN>
+        <ChipN p={f >= N3.chips[1] ? rebote(N3.chips[1], 11, 220) : 0}>Con opiniones</ChipN>
+        <ChipN p={f >= N3.chips[2] ? rebote(N3.chips[2], 11, 220) : 0}>Agendas tu hora</ChipN>
+      </div>
+      <div style={{ position: 'absolute', right: 70, top: 96, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
     </AbsoluteFill>
   );
 };
