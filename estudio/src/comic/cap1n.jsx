@@ -160,7 +160,8 @@ export const Escena7N = () => (
 /* ---------- auto de Seba con el capo cerrado, andando (hatchback tipo Yaris, proporciones de una foto real de lado:
    largo = 2,35 x alto, rueda = 38 % del alto, entre ejes = 70 % del largo). (0,0) = suelo bajo el parachoques; mira a la derecha ---------- */
 /* capo: capo levantado con el motor a la vista (escenas 1, 2 y 7). quieto: sin humo, sin lineas y sin nadie adentro */
-export const AutoAndando = ({ color = '#3F86C9', sombra = '#2F6DA8', habla = null, uid = 'a', capo = false, quieto = false }) => {
+// giro: grados que giran las ruedas (para animar; 0 = dibujo aprobado)
+export const AutoAndando = ({ color = '#3F86C9', sombra = '#2F6DA8', habla = null, uid = 'a', capo = false, quieto = false, giro = 0 }) => {
   const cuerpo = 'M-12 -80 Q6 -92 2 -150 L-6 -250 Q-14 -300 -64 -326 L-400 -400 L-584 -533 Q-860 -566 -1131 -522 L-1215 -508 L-1232 -470 L-1280 -340 L-1294 -230 L-1292 -100 Q-1288 -76 -1260 -74 L-1245 -74 A128 128 0 0 1 -989 -74 L-333 -74 A128 128 0 0 1 -77 -74 Z';
   const vidrioDel = 'M-444 -352 L-574 -506 Q-650 -518 -746 -520 L-746 -356 Z';
   const vidrioTras = 'M-770 -520 Q-920 -529 -1046 -517 L-1046 -373 L-770 -358 Z';
@@ -226,7 +227,7 @@ export const AutoAndando = ({ color = '#3F86C9', sombra = '#2F6DA8', habla = nul
         <g key={x}>
           <circle cx={x} cy={-104} r={104} fill="#26262E" />
           <circle cx={x} cy={-104} r={60} fill="#D9DEE8" />
-          {[0, 72, 144, 216, 288].map((r) => <path key={r} d={`M${x} -120 L${x} -152`} transform={`rotate(${r + 20} ${x} -104)`} strokeWidth={13} stroke="#7B8798" />)}
+          {[0, 72, 144, 216, 288].map((r) => <path key={r} d={`M${x} -120 L${x} -152`} transform={`rotate(${r + 20 + giro} ${x} -104)`} strokeWidth={13} stroke="#7B8798" />)}
           <circle cx={x} cy={-104} r={18} fill="#7B8798" />
           {quieto ? null : <path d={`M${x - 132} -54 A140 140 0 0 1 ${x - 104} -178`} fill="none" stroke="#fff" strokeWidth={10} />}
         </g>

@@ -41,6 +41,8 @@ ESCENAS = {
     # Don Lucho y Don Cobra (matraca, choque con las cajas y caida; Don Cobra no habla)
     "n7": (112 / 30, [("v7l", 12 / 30)], [("clic", 1 / 30, -13), ("clic", 47 / 30, -17), ("pop", 9 / 30, -17),
                                          ("sello", 52 / 30, -7), ("papel", 54 / 30, -12), ("sello", 96 / 30, -17)]),
+    # Seba enciende el auto y se va; Repuestin cierra con el mensaje
+    "n8": (134 / 30, [("n8_repuestin", 20 / 30)], [("motor", 0, -16), ("pop", 6 / 30, -15), ("pop", 18 / 30, -17), ("whoosh_auto", 104 / 30, -11)]),
 }
 
 

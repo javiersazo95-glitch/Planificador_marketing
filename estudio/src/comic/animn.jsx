@@ -351,3 +351,52 @@ export const Cap1N7 = () => {
     </AbsoluteFill>
   );
 };
+
+/* ---------- escena 8 nueva: Seba enciende el auto y se va; Repuestin cierra: «Con RepuesTop, encuentra talleres acreditados.» ---------- */
+export const N8 = { total: 134, repuestin: 6, globo: 18, voz: 20, sale: 106 };
+
+export const Cap1N8 = () => {
+  useFuente();
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const rebote = (desde, damping = 12, stiffness = 180) => spring({ frame: f - desde, fps, config: { damping, stiffness, mass: 0.7 } });
+  const t = (en, a) => tramo(f, en, a);
+  const habla = boca('n8_repuestin', f, N8.voz);
+  // el auto arranca (tiembla), anda en su lugar con las ruedas girando y al final sale por la derecha
+  const arranque = f < 10 ? 5 * Math.sin(f * 3.1) * (1 - f / 10) : 0;
+  const traqueteo = 4 * Math.abs(Math.sin(f * 0.9));
+  const sale = t([N8.sale, N8.sale + 22], [0, 1]) ** 2;
+  const xAuto = 1062 + 980 * sale;
+  const giro = f * 26;
+  // Repuestin aparece con el pulgar arriba; la capa flamea y asiente al hablar
+  const aparece = rebote(N8.repuestin, 11, 170);
+  const vuelo = 0.25 * Math.sin(f / 5) + 0.15;
+  const salto = f >= N8.repuestin && f < N8.repuestin + 12 ? -30 * Math.sin(((f - N8.repuestin) / 12) * Math.PI) : 0;
+  const globo = rebote(N8.globo, 17, 220);
+  const cartel = rebote(-4, 12, 170);
+  const zoom = 1 + 0.02 * t([0, N8.total], [0, 1]);
+  return (
+    <AbsoluteFill style={{ fontFamily: FUENTE, color: L, background: '#BFE0F7' }}>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+        <g transform={`translate(540,1500) scale(${zoom}) translate(-540,-1500)`}>
+          <Entrada />
+          <g transform={`translate(${xAuto + arranque},${1450 - traqueteo}) scale(0.64)`}><AutoAndando uid="n8" giro={giro} /></g>
+          {f >= N8.repuestin ? (
+            <g transform={`translate(170,${1890 + salto}) scale(${0.6 * (0.7 + 0.3 * aparece)})`}>
+              <Repuestin uid="n8" habla={habla} vuelo={vuelo} />
+            </g>
+          ) : null}
+          {f >= N8.globo ? (
+            <g transform={`translate(200,1318) scale(${globo}) translate(-200,-1318)`}>
+              <Globo x={26} y={880} w={680} h={190} letra={44} cola={[200, 196, 1318]} lineas={['Con RepuesTop, encuentra', 'talleres acreditados.']} />
+            </g>
+          ) : null}
+        </g>
+      </svg>
+      <AbsoluteFill style={{ transform: `scale(${0.9 + 0.1 * cartel})`, transformOrigin: '540px 290px' }}>
+        <Cartel top={200}>Seba ya anda<br /><span style={{ color: AZ, fontStyle: 'italic' }}>tranquilo.</span></Cartel>
+      </AbsoluteFill>
+      <div style={{ position: 'absolute', right: 90, top: 410, fontSize: 26, fontWeight: 700, background: '#ffffffcc', padding: '4px 14px', borderRadius: 10 }}>Recreación</div>
+    </AbsoluteFill>
+  );
+};
