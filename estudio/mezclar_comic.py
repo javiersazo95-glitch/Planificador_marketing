@@ -44,7 +44,7 @@ ESCENAS = {
     # Seba enciende el auto y se va; Repuestin cierra con el mensaje
     "n8": (134 / 30, [("n8_repuestin", 20 / 30)], [("motor", 0, -16), ("pop", 6 / 30, -15), ("pop", 18 / 30, -17), ("whoosh_auto", 104 / 30, -11)]),
     # sonido real (BigSoundBank, CC0): A = ralenti y partida del mismo auto; B = arranca y se aleja
-    "n8a": (134 / 30, [("n8_repuestin", 20 / 30)], [("real:auto_ralenti", 0, -8), ("real:auto_sale", 98 / 30, -1), ("pop", 6 / 30, -15), ("pop", 18 / 30, -17)]),
+    "n8a": (222 / 30, [("n8_repuestin", 20 / 30), ("n8_repuestin_b", 118 / 30)], [("real:auto_ralenti", 0, -8), ("real:auto_sale", 98 / 30, -1), ("pop", 6 / 30, -15), ("pop", 18 / 30, -17), ("pop", 116 / 30, -16)]),
     "n8b": (134 / 30, [("n8_repuestin", 20 / 30)], [("real:auto_parte", 0, -5), ("pop", 6 / 30, -15), ("pop", 18 / 30, -17)]),
 }
 
