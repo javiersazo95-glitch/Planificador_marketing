@@ -13,7 +13,7 @@ const AZ = '#0F4EC2', AM = '#F8C805', ROJO = '#D7263D';
 const S = { stroke: L, strokeWidth: G, strokeLinejoin: 'round', strokeLinecap: 'round' };
 
 /* fajo de billetes y monedas (para la nube de pensamiento) */
-const Plata = ({ x, y, s = 1 }) => (
+export const Plata = ({ x, y, s = 1 }) => (
   <g transform={`translate(${x},${y}) scale(${s})`} {...S} strokeWidth={5}>
     {[0, 1, 2].map((i) => (
       <g key={i} transform={`translate(${i * 6},${-i * 16})`}>
@@ -27,7 +27,7 @@ const Plata = ({ x, y, s = 1 }) => (
 );
 
 /* nube de pensamiento con burbujitas hacia la cabeza */
-const Nube = ({ x, y, w, h, hacia, children }) => {
+export const Nube = ({ x, y, w, h, hacia, children }) => {
   const r = h / 2;
   const bordes = [[x + r * 0.9, y + r], [x + w * 0.3, y + r * 0.55], [x + w * 0.55, y + r * 0.45], [x + w * 0.78, y + r * 0.6], [x + w - r * 0.9, y + r], [x + w * 0.7, y + h - r * 0.45], [x + w * 0.42, y + h - r * 0.4], [x + w * 0.2, y + h - r * 0.55]];
   return (
@@ -41,11 +41,12 @@ const Nube = ({ x, y, w, h, hacia, children }) => {
 };
 
 /* la lista de Don Cobra, en una hoja sobre un atril */
-const Lista = () => {
-  const item = (y, titulo, nota) => (
+// marcas / total: para animar (por defecto, todo visible = dibujo aprobado)
+export const Lista = ({ marcas = 3, total = 1 }) => {
+  const item = (y, titulo, nota, k) => (
     <g>
       <rect x={28} y={y - 34} width={42} height={42} rx={6} fill="#fff" stroke={L} strokeWidth={5} />
-      <path d={`M34 ${y - 14} L48 ${y} L76 ${y - 44}`} fill="none" stroke={ROJO} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
+      {marcas > k ? <path d={`M34 ${y - 14} L48 ${y} L76 ${y - 44}`} fill="none" stroke={ROJO} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" /> : null}
       <text x={92} y={y - 4} fontFamily={MANO} fontWeight={700} fontSize={40} fill={L}>{titulo}</text>
       <text x={98} y={y + 30} fontFamily={MANO} fontSize={28} fill="#3B4A5E">{nota}</text>
     </g>
@@ -58,12 +59,12 @@ const Lista = () => {
         <rect x={0} y={0} width={420} height={440} rx={10} fill="#FFF8E6" {...S} />
         <text x={30} y={62} fontFamily={MANO} fontWeight={700} fontSize={50} fill={L}>Diagnóstico:</text>
         <path d="M30 78 L300 74" stroke={L} strokeWidth={5} strokeLinecap="round" />
-        {item(146, 'Falla grave', '(que no tiene)')}
-        {item(232, 'Piezas nuevas', '(que no necesita)')}
-        {item(318, 'Mano de obra', '(exagerada)')}
+        {item(146, 'Falla grave', '(que no tiene)', 0)}
+        {item(232, 'Piezas nuevas', '(que no necesita)', 1)}
+        {item(318, 'Mano de obra', '(exagerada)', 2)}
         <text x={30} y={414} fontFamily={MANO} fontWeight={700} fontSize={44} fill={L}>Total:</text>
         <text x={150} y={416} fontFamily={MANO} fontWeight={700} fontSize={50} fill={ROJO}>$$$$$</text>
-        <ellipse cx={218} cy={400} rx={92} ry={32} fill="none" stroke={ROJO} strokeWidth={6} transform="rotate(-4 218 400)" />
+        {total > 0 ? <ellipse cx={218} cy={400} rx={92} ry={32} fill="none" stroke={ROJO} strokeWidth={6} transform="rotate(-4 218 400)" pathLength={1} strokeDasharray={total < 1 ? `${total} 1` : undefined} /> : null}
       </g>
     </g>
   );

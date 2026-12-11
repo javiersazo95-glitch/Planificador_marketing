@@ -28,6 +28,9 @@ ESCENAS = {
     7: (134 / 30, [("v7l", 12 / 30), ("v7c", 62 / 30)], [("clic", 1 / 30, -13), ("clic", 47 / 30, -17), ("pop", 9 / 30, -17),
                                                        ("sello", 52 / 30, -7), ("papel", 54 / 30, -12), ("pop", 59 / 30, -17),
                                                        ("sello", 96 / 30, -17)]),
+    # enfoque nuevo (10-dic): Don Cobra marca su lista y dice «Esto le va a salir caro.»
+    "n1": (118 / 30, [("n1_cobra", 40 / 30)], [("sello", 5 / 30, -14), ("deslizar", 6 / 30, -14), ("clic", 16 / 30, -10), ("clic", 22 / 30, -10),
+                                              ("clic", 28 / 30, -10), ("papel", 33 / 30, -14), ("pop", 36 / 30, -15), ("pop", 38 / 30, -16)]),
 }
 
 
@@ -49,4 +52,5 @@ def mezclar(n):
 
 
 if __name__ == "__main__":
-    mezclar(int(sys.argv[1]))
+    n = sys.argv[1]
+    mezclar(int(n) if n.isdigit() else n)
