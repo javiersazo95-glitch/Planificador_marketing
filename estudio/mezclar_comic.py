@@ -38,6 +38,9 @@ ESCENAS = {
     "n3": (186 / 30, [("n3_repuestin_a", 20 / 30), ("n3_repuestin_b", 118 / 30)],
            [("deslizar", 0, -10), ("deslizar", 16 / 30, -13), ("pop", 17 / 30, -17), ("pop", 116 / 30, -16), ("ding", 144 / 30, -15),
             ("pop", 150 / 30, -15), ("pop", 156 / 30, -15), ("pop", 162 / 30, -15)]),
+    # Don Lucho y Don Cobra (matraca, choque con las cajas y caida; Don Cobra no habla)
+    "n7": (112 / 30, [("v7l", 12 / 30)], [("clic", 1 / 30, -13), ("clic", 47 / 30, -17), ("pop", 9 / 30, -17),
+                                         ("sello", 52 / 30, -7), ("papel", 54 / 30, -12), ("sello", 96 / 30, -17)]),
 }
 
 
