@@ -1,0 +1,25 @@
+{
+  "id": "20261211-81b7",
+  "creada": "2026-12-11T20:05:05.864Z",
+  "fecha": "2026-12-15",
+  "tipo": "imagen",
+  "titulo": "Post filtros de aire desde $3.500 (San Agustin)",
+  "red": "instagram,facebook,tiktok",
+  "publico": "compradores",
+  "estado": "lista",
+  "archivos": [
+    "contenido/2026-12-11-posts-repuestos/sa-filtros-aire"
+  ],
+  "notas": "Precios al 11-dic. Texto en texto_post.md",
+  "resultado": null,
+  "historial": [
+    {
+      "fecha": "2026-12-11",
+      "estado": "propuesta"
+    },
+    {
+      "fecha": "2026-12-11",
+      "estado": "lista"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "20261211-2884",
+  "creada": "2026-12-11T20:05:05.950Z",
+  "fecha": "2026-12-16",
+  "tipo": "imagen",
+  "titulo": "Post Subaru: amortiguadores XV, Outback, Legacy",
+  "red": "instagram,facebook,tiktok",
+  "publico": "compradores",
+  "estado": "lista",
+  "archivos": [
+    "contenido/2026-12-11-posts-repuestos/atd-subaru"
+  ],
+  "notas": "Precios al 11-dic. Texto en texto_post.md",
+  "resultado": null,
+  "historial": [
+    {
+      "fecha": "2026-12-11",
+      "estado": "propuesta"
+    },
+    {
+      "fecha": "2026-12-11",
+      "estado": "lista"
+    }
+  ]
+}

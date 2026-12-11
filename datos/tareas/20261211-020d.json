@@ -6,7 +6,7 @@
   "titulo": "Post Amortiguadores (tienda 4) con precios al 11-dic",
   "red": "instagram,facebook,tiktok",
   "publico": "compradores",
-  "estado": "propuesta",
+  "estado": "lista",
   "archivos": [
     "contenido/2026-12-11-posts-repuestos/atd-amortiguadores"
   ],
@@ -16,6 +16,10 @@
     {
       "fecha": "2026-12-11",
       "estado": "propuesta"
+    },
+    {
+      "fecha": "2026-12-11",
+      "estado": "lista"
     }
   ]
 }

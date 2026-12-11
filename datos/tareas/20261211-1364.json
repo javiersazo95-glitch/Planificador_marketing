@@ -1,0 +1,25 @@
+{
+  "id": "20261211-1364",
+  "creada": "2026-12-11T20:05:05.775Z",
+  "fecha": "2026-12-14",
+  "tipo": "imagen",
+  "titulo": "Post SUV: amortiguadores traseros Explorer, CX-5, RAV4",
+  "red": "instagram,facebook,tiktok",
+  "publico": "compradores",
+  "estado": "lista",
+  "archivos": [
+    "contenido/2026-12-11-posts-repuestos/atd-suv"
+  ],
+  "notas": "Precios al 11-dic. Texto en texto_post.md",
+  "resultado": null,
+  "historial": [
+    {
+      "fecha": "2026-12-11",
+      "estado": "propuesta"
+    },
+    {
+      "fecha": "2026-12-11",
+      "estado": "lista"
+    }
+  ]
+}

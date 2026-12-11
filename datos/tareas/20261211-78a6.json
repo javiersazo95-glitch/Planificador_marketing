@@ -1,0 +1,25 @@
+{
+  "id": "20261211-78a6",
+  "creada": "2026-12-11T20:05:06.041Z",
+  "fecha": "2026-12-17",
+  "tipo": "imagen",
+  "titulo": "Post termostatos: Se calienta el motor? (San Agustin)",
+  "red": "instagram,facebook,tiktok",
+  "publico": "compradores",
+  "estado": "lista",
+  "archivos": [
+    "contenido/2026-12-11-posts-repuestos/sa-termostatos"
+  ],
+  "notas": "Precios al 11-dic. Texto en texto_post.md",
+  "resultado": null,
+  "historial": [
+    {
+      "fecha": "2026-12-11",
+      "estado": "propuesta"
+    },
+    {
+      "fecha": "2026-12-11",
+      "estado": "lista"
+    }
+  ]
+}

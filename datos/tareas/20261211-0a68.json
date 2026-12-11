@@ -6,7 +6,7 @@
   "titulo": "Post Maxus T60 y MG ZS: Repuestos San Agustin (Chillan)",
   "red": "instagram,facebook,tiktok",
   "publico": "compradores",
-  "estado": "propuesta",
+  "estado": "lista",
   "archivos": [
     "contenido/2026-12-11-posts-repuestos/sanagustin-chillan"
   ],
@@ -16,6 +16,10 @@
     {
       "fecha": "2026-12-11",
       "estado": "propuesta"
+    },
+    {
+      "fecha": "2026-12-11",
+      "estado": "lista"
     }
   ]
 }
