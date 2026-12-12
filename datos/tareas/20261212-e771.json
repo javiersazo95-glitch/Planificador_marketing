@@ -1,0 +1,22 @@
+{
+  "id": "20261212-e771",
+  "creada": "2026-12-12T15:07:27.174Z",
+  "fecha": "2026-12-12",
+  "tipo": "merch",
+  "titulo": "Polera de running RepuesTop con QR (hermano, carreras del sur)",
+  "red": "presencial",
+  "publico": "compradores",
+  "estado": "propuesta",
+  "archivos": [
+    "contenido/polera-running/polera_frente_y_espalda.png",
+    "contenido/polera-running/FICHA_IMPRESION.md"
+  ],
+  "notas": "Diseño Ruta Sur: azul + ruta amarilla + curvas de nivel. QR a https://repuestop.cl verificado. Falta aprobación del usuario y enviar a imprenta.",
+  "resultado": null,
+  "historial": [
+    {
+      "fecha": "2026-12-12",
+      "estado": "propuesta"
+    }
+  ]
+}
