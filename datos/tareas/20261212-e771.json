@@ -6,7 +6,7 @@
   "titulo": "Polera de running RepuesTop con QR (hermano, carreras del sur)",
   "red": "presencial",
   "publico": "compradores",
-  "estado": "propuesta",
+  "estado": "lista",
   "archivos": [
     "contenido/polera-running/polera_frente_y_espalda.png",
     "contenido/polera-running/FICHA_IMPRESION.md"
@@ -17,6 +17,10 @@
     {
       "fecha": "2026-12-12",
       "estado": "propuesta"
+    },
+    {
+      "fecha": "2026-12-13",
+      "estado": "lista"
     }
   ]
 }
