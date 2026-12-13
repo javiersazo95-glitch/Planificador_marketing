@@ -52,3 +52,10 @@ El pecho bajo y el estómago quedan libres: ahí va el **dorsal** (número de ca
 | `logo_repuestop_claro` / `_azul` / `_transparente` | Logo con nombre (fondo blanco, fondo azul, sin fondo) |
 
 Los SVG son vectoriales: se agrandan sin perder calidad. Los PNG van en alta resolución.
+
+## Logo de Revolution Sport
+La polera es de **Revolution Sport**: su logo lo pone la misma marca. RepuesTop va como auspiciador.
+Ubicaciones sugeridas (ver imágenes de referencia):
+- `referencia_revolution_sport_pecho.png`: su logo en el pecho, al lado del ícono de RepuesTop, y chico bajo el cuello atrás.
+- `referencia_revolution_sport_mangas.png`: su logo en una manga y bajo el cuello atrás (el frente de RepuesTop no cambia).
+No poner nada encima del QR ni de su borde blanco.
