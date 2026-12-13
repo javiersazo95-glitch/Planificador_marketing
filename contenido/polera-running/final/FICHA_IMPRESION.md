@@ -11,7 +11,7 @@ escalar todo en la misma proporción.
 | Mangas raglán y cuello | Azul RepuesTop | #0F4EC2 |
 | Filete en costura de manga, cuello y puño | Amarillo | #F8C805 |
 | "Repues" | Gris | #3B4A5E |
-| "Top", ícono y lema | Azul RepuesTop | #0F4EC2 (el ícono lleva también gris #3B4A5E) |
+| "Top", ícono, lema e Instagram | Azul RepuesTop | #0F4EC2 (el ícono lleva también gris #3B4A5E) |
 | QR | Azul noche sobre blanco | #1B2440 |
 
 Letras: **Montserrat Bold** (RepuesTop) y **Barlow Condensed ExtraBold Italic** (lema).
@@ -33,6 +33,9 @@ El pecho bajo y el estómago quedan libres: ahí va el **dorsal** (número de ca
 | Cuadro blanco del QR | 25 × 25 cm | Empieza a 24 cm bajo el cuello |
 | QR | 23 × 23 cm | Dentro del cuadro, con borde blanco alrededor |
 | "MOVEMOS CHILE JUNTOS" | 32 cm | Bajo el QR |
+| Ícono de Instagram + "@repuestop_oficial" | 23,5 cm (alto ≈ 2,6 cm) | Bajo el lema, a unos 58 cm bajo el cuello |
+
+La línea de Instagram es solo texto: no lleva otro QR (uno solo, para no confundir).
 
 ## El QR
 - Lleva a **https://repuestop.cl** (probado con lector: funciona).
@@ -58,4 +61,4 @@ La polera es de **Revolution Sport**: su logo lo pone la misma marca. RepuesTop 
 Ubicaciones sugeridas (ver imágenes de referencia):
 - `referencia_revolution_sport_pecho.png`: su logo en el pecho, al lado del ícono de RepuesTop, y chico bajo el cuello atrás.
 - `referencia_revolution_sport_mangas.png`: su logo en una manga y bajo el cuello atrás (el frente de RepuesTop no cambia).
-No poner nada encima del QR ni de su borde blanco.
+No poner nada encima del QR ni de su borde blanco. (Esas 2 imágenes son de antes de agregar Instagram: la espalda real es `arte_espalda`.)
