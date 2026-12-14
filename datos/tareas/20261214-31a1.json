@@ -11,7 +11,13 @@
     "contenido/polera-corporativa/gemini_ronda2/las_8_opciones_ronda2.png"
   ],
   "notas": "Ronda 1 (6 opciones agy) rechazada. Ronda 2 en lookbook con modelo. Capturas de revision; full-res en Gemini cuenta repuestopback.",
-  "resultado": null,
+  "resultado": {
+    "medido": "2026-12-14",
+    "vistas": 0,
+    "interacciones": 0,
+    "clics": 0,
+    "notas": ""
+  },
   "historial": [
     {
       "fecha": "2026-12-14",
