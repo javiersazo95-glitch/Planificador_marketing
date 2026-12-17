@@ -4,7 +4,7 @@ out/puerta/puerta_mudo.mp4 (Remotion, entrada src/puerta_index.jsx) + narración
 -> out/puerta/puerta_audio.mp4 -> cierre L2 -> out/puerta/puerta_final.mp4
 Render: npx remotion render src/puerta_index.jsx ReelPuerta out/puerta/puerta_mudo.mp4
         --browser-executable="C:/Program Files/Google/Chrome/Application/chrome.exe" --gl=angle --concurrency=4 --timeout=120000
-Uso (desde estudio/):  python -I sonido_puerta.py  y  python -I mezclar_puerta.py
+Uso (desde estudio/):  python preparar_puerta2.py, python -I sonido_puerta.py  y  python -I mezclar_puerta.py
 """
 import sys
 from pathlib import Path
@@ -18,29 +18,29 @@ import cierre_reels as cr  # noqa: E402
 SFX, PROPIO, REAL = SKILL / "plantillas/sfx", AQUI / "public/sfx_puerta", AQUI / "public/comic/sfx"
 OUT = AQUI / "out" / "puerta"
 MUSICA = cr.ED / "musica" / "pixabay_bombinsound_happy-ukulele_512480.mp3"
-TOTAL, V0 = 45.2, 0.35
+TOTAL, V0 = 49.3, 0.0   # la narración v2 ya trae su silencio inicial
 LINEA = "Registra tu tienda hoy"   # sin «gratis» ni precios: los planes de tiendas cambian pronto (16-dic)
 
-EFECTOS = [  # (carpeta, nombre, segundo, dB)
+EFECTOS = [  # (carpeta, nombre, segundo, dB)  ·  v2, 17-dic
     (SFX, "pop", 0.05, -14), (REAL, "auto_sale", 0.9, -24),
-    (SFX, "pop", 5.2, -10), (SFX, "pop", 5.45, -10), (SFX, "sello", 6.1, -13),
-    (SFX, "zoom", 7.2, -13), (SFX, "sting", 8.3, -15),
-    (SFX, "corte", 9.25, -15), (SFX, "pop", 10.15, -14), (SFX, "papel", 11.5, -12),
-    (SFX, "corte", 13.2, -15), (PROPIO, "cortina_baja", 13.95, -8), (PROPIO, "grillos", 15.2, -23),
-    (PROPIO, "cortina_baja", 16.95, -11), (SFX, "zoom", 18.1, -14), (PROPIO, "campanilla", 19.2, -10), (SFX, "pop", 20.25, -13),
-    (SFX, "corte", 21.6, -15), (PROPIO, "grillos", 21.75, -24), (SFX, "deslizar", 24.0, -12),
-    (SFX, "tecla", 24.5, -14), (SFX, "tecla", 24.72, -14), (SFX, "tecla", 24.94, -14), (SFX, "tecla", 25.16, -14), (SFX, "clic", 25.65, -9),
-    (SFX, "ding", 26.1, -13),
-    (SFX, "corte", 27.47, -15), (SFX, "vibrar", 28.7, -11), (SFX, "ding", 28.8, -10), (SFX, "sello", 30.0, -10),
-    (SFX, "corte", 30.57, -15), (SFX, "deslizar", 30.75, -14), (SFX, "clic", 33.6, -8), (SFX, "enviado", 34.1, -11),
-    (SFX, "corte", 35.25, -15), (SFX, "pop", 36.2, -12), (SFX, "ding", 37.3, -14), (SFX, "zoom", 38.3, -15), (PROPIO, "cortina_sube", 39.1, -13),
-    (SFX, "corte", 40.57, -15), (SFX, "pop", 40.85, -13), (SFX, "pop", 41.5, -12), (PROPIO, "campanilla", 43.1, -9), (SFX, "sello", 43.55, -12),
+    (SFX, "pop", 5.2, -10), (SFX, "pop", 5.45, -10), (SFX, "sello", 6.1, -13), (SFX, "zoom", 7.2, -13), (SFX, "sting", 8.3, -15),
+    (SFX, "corte", 9.0, -15), (SFX, "pop", 9.9, -14), (SFX, "papel", 11.1, -12),
+    (SFX, "corte", 12.5, -15), (PROPIO, "cortina_baja", 13.35, -9), (PROPIO, "cortina_baja", 16.0, -11), (PROPIO, "grillos", 15.0, -23),
+    (SFX, "corte", 16.95, -15), (PROPIO, "campanilla", 18.75, -10), (SFX, "pop", 19.8, -13), (SFX, "zoom", 20.5, -11),
+    (SFX, "deslizar", 21.25, -11), (SFX, "deslizar", 22.27, -11), (SFX, "deslizar", 23.25, -11), (SFX, "deslizar", 24.25, -11),
+    (SFX, "ding", 22.75, -15), (SFX, "corte", 25.15, -14),
+    *[(SFX, "pop", x, -14) for x in (26.5, 26.7, 26.9, 27.1, 27.35, 27.6)], (SFX, "pop", 28.45, -9), (SFX, "pop", 29.05, -9), (SFX, "ding", 29.7, -13),
+    (SFX, "corte", 29.95, -15), (SFX, "deslizar", 30.65, -13), (SFX, "tecla", 30.95, -14), (SFX, "tecla", 31.1, -14), (SFX, "tecla", 31.25, -14), (SFX, "clic", 31.62, -9), (SFX, "ding", 31.98, -12),
+    (SFX, "corte", 33.27, -15), (SFX, "vibrar", 33.95, -11), (SFX, "ding", 34.05, -10), (SFX, "sello", 34.85, -10),
+    (SFX, "corte", 35.57, -15), (SFX, "deslizar", 35.75, -14), (SFX, "clic", 38.4, -8), (SFX, "enviado", 38.8, -11),
+    (SFX, "corte", 39.9, -15), (SFX, "pop", 40.6, -12), (SFX, "ding", 41.5, -14), (SFX, "zoom", 42.25, -15), (PROPIO, "cortina_sube", 43.1, -13),
+    (SFX, "corte", 44.7, -15), (SFX, "pop", 44.95, -13), (SFX, "pop", 45.75, -12), (PROPIO, "campanilla", 47.2, -9), (SFX, "sello", 47.75, -12),
 ]
 
 
 def mezclar(video, salida):
     fmt = "aformat=sample_rates=48000:channel_layouts=stereo"
-    ent = ["-i", video, "-i", MUSICA, "-i", AQUI / "public/voz_puerta/narracion.mp3"]
+    ent = ["-i", video, "-i", MUSICA, "-i", AQUI / "public/voz_puerta2/narracion.wav"]
     ms = int(V0 * 1000)
     fil = [f"[1:a]atrim=0:{TOTAL},asetpts=PTS-STARTPTS,{fmt},volume=-19dB,afade=t=in:d=0.3,afade=t=out:st={TOTAL - 0.9}:d=0.9[mus]",
            f"[2:a]{fmt},adelay={ms}|{ms},loudnorm=I=-17:TP=-2:LRA=7,aresample=48000,apad=whole_dur={TOTAL},asplit=3[voz][l1][l2]"]
