@@ -9,7 +9,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-ORIGEN = Path(r"C:\ProyectoRepuestop\Repuestop_Market\public\planes\repuestin-saluda.webp")
+ORIGEN = Path(__file__).resolve().parent / "public" / "repuestin_app" / "base_repuestop.png"   # misma imagen de la app con «RepuesTop» en gorra y parche (gorra_repuestin.py)
 SAL = Path(__file__).resolve().parent / "public" / "repuestin_app"
 im = cv2.imdecode(np.fromfile(str(ORIGEN), np.uint8), cv2.IMREAD_UNCHANGED)
 X0, X1, Y0, Y1 = 318, 432, 290, 402           # zona de la boca

@@ -1,5 +1,5 @@
-"""Opción B de Repuestín: la misma imagen de la app, con «RepuesTop» en vez de «RepuestoTop» en gorra y parche (17-dic, por decidir).
--> out/puerta/repuestin_corregido.png y la comparación out/puerta/gorra_a_b.png. Uso (desde estudio/): python -I gorra_repuestin.py"""
+"""Opción B de Repuestín: la misma imagen de la app, con «RepuesTop» en vez de «RepuestoTop» en gorra y parche (elegida por el usuario el 17-dic).
+-> public/repuestin_app/base_repuestop.png (la usa repuestin_app.py) y la comparación out/puerta/gorra_a_b.png. Uso (desde estudio/): python -I gorra_repuestin.py"""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import math
 F='C:/Windows/Fonts/Montserrat-Bold.otf'
@@ -19,8 +19,8 @@ texto(X+322,Y+268,95,7.3)
 X,Y=1280-660,1500
 cubrir([(X+716,Y+156),(X+1034,Y+143),(X+1034,Y+196),(X+716,Y+212)],im.getpixel((X+712,Y+130)))
 texto(X+874,Y+174,55,2.4)
-im.resize((W0,H0),Image.LANCZOS).save('out/puerta/repuestin_corregido.png')
+im.resize((W0,H0),Image.LANCZOS).save('public/repuestin_app/base_repuestop.png')
 def med(i):
     b=Image.new('RGBA',(700,740),(15,78,194,255)); b.alpha_composite(i,(21,30)); return b
-c=Image.new('RGB',(1440,830),'white'); c.paste(med(o).convert('RGB'),(10,80)); c.paste(med(Image.open('out/puerta/repuestin_corregido.png')).convert('RGB'),(730,80))
+c=Image.new('RGB',(1440,830),'white'); c.paste(med(o).convert('RGB'),(10,80)); c.paste(med(Image.open('public/repuestin_app/base_repuestop.png')).convert('RGB'),(730,80))
 d=ImageDraw.Draw(c); f=ImageFont.truetype(F,44); d.text((30,14),'A · Original: RepuestoTop',font=f,fill='#1B2440'); d.text((750,14),'B · Corregido: RepuesTop',font=f,fill='#0F4EC2'); c.save('out/puerta/gorra_a_b.png')
