@@ -1,0 +1,25 @@
+{
+  "id": "20261217-a1b2",
+  "creada": "2026-12-17T15:28:25.863Z",
+  "fecha": "2026-12-17",
+  "tipo": "reel",
+  "titulo": "Reel tiendas «La segunda puerta» (don Luis y doña Carmen, narra Repuestín)",
+  "red": "tiktok,instagram,facebook",
+  "publico": "Dueños de tiendas de repuestos",
+  "estado": "en_produccion",
+  "archivos": [
+    "Drive: contenido/2026-12-17-reel-segunda-puerta/final/reel_segunda_puerta_v1.mp4"
+  ],
+  "notas": "Pedido del 17-dic, inspirado en el contraste del reel de Escalo. v1 de 51 s en revision. Sin precios ni gratis por los planes aprobados el 16-dic. Codigo: estudio/src/reel_puerta.jsx. Falta: aprobacion, voz con plan pagado y si para publicar.",
+  "resultado": null,
+  "historial": [
+    {
+      "fecha": "2026-12-17",
+      "estado": "propuesta"
+    },
+    {
+      "fecha": "2026-12-17",
+      "estado": "en_produccion"
+    }
+  ]
+}

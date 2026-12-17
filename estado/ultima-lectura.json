@@ -2,16 +2,16 @@
   "repos": {
     "monorepo": {
       "produccion": "e9b93b49",
-      "trabajo": "c9f62f66"
+      "trabajo": "957fa7f1"
     },
     "market": {
       "produccion": "66d8d811",
-      "trabajo": "0fc136f6"
+      "trabajo": "ab3e766a"
     },
     "panel": {
       "produccion": "d841bcfe",
-      "trabajo": "6cdde4dd"
+      "trabajo": "0f544132"
     }
   },
-  "actualizado": "2026-12-11T19:59:01.126Z"
+  "actualizado": "2026-12-17T14:40:45.620Z"
 }
