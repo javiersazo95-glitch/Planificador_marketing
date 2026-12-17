@@ -210,6 +210,12 @@ const Carmen = ({ e, pose, habla, id, mirada }) => {
       <rect x={46} y={-478} width={46} height={28} rx={6} fill="#fff" {...S} strokeWidth={4} /><rect x={54} y={-468} width={30} height={8} rx={4} fill={AZ} />
       {br.b}
       {pose === 'muestra' ? tablet : null}
+      {/* lapiz que atraviesa el tomate: va por detras y asoman la goma (arriba) y la punta (abajo). Corregido el 17-dic */}
+      <g transform="translate(-84,-880) rotate(-38)">
+        <rect x={-104} y={-11} width={196} height={22} fill={AM} {...S} strokeWidth={6} />
+        <path d="M-104 -11 L-136 0 L-104 11 Z" fill="#F2D8B0" {...S} strokeWidth={6} /><path d="M-124 -4 L-136 0 L-124 4 Z" fill={L} stroke={L} strokeWidth={4} />
+        <rect x={78} y={-11} width={14} height={22} fill="#C7CDD8" {...S} strokeWidth={5} /><rect x={92} y={-11} width={24} height={22} rx={7} fill="#F08A9B" {...S} strokeWidth={6} />
+      </g>
       {/* mono (tomate) */}
       <circle cx={-84} cy={-880} r={62} fill={pelo} {...S} />
       <path d="M-122 -886 Q-96 -930 -54 -906" {...linea} stroke="#96495B" strokeWidth={7} />
@@ -217,7 +223,6 @@ const Carmen = ({ e, pose, habla, id, mirada }) => {
       <Oreja x={-90} y={-726} piel={piel} s={0.9} />
       <circle cx={-98} cy={-690} r={13} fill={AM} {...S} strokeWidth={5} />
       <path d="M-100 -720 C-138 -850 -66 -908 14 -902 C96 -906 140 -846 112 -776 C96 -826 66 -838 40 -846 C26 -806 -30 -792 -58 -794 C-76 -776 -70 -738 -100 -720 Z" fill={pelo} {...S} />
-      <path d="M-70 -848 L-18 -944" {...linea} stroke={L} strokeWidth={18} /><path d="M-70 -848 L-18 -944" {...linea} stroke={AM} strokeWidth={9} />
       <Ojos x={-6} y={-746} rx={34} ry={40} sep={68} piel={piel} e={e} id={id} mirada={mirada} pestanas />
       <Cejas x={-8} y={-806} sep={70} e={e} color={pelo} h={10} />
       {/* anteojos */}

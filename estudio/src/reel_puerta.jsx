@@ -18,12 +18,12 @@ const s = (x) => Math.round(x * FPS);
 export const TP = { calle: 0, interior: 9.4, cierra: 13.35, ciudad: 21.75, pedido: 27.62, encargo: 30.72, manana: 35.4, final: 40.72, total: 45.2 };
 export const PUERTA_FRAMES = s(TP.total);
 
-const tr = (f, a, b, x = 0, y = 1, e = Easing.inOut(Easing.cubic)) => interpolate(f, [a, b], [x, y], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e });
-const salta = (f, desde, damping = 11, stiffness = 170) => (f < desde ? 0 : spring({ frame: f - desde, fps: FPS, config: { damping, stiffness } }));
+export const tr = (f, a, b, x = 0, y = 1, e = Easing.inOut(Easing.cubic)) => interpolate(f, [a, b], [x, y], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e });
+export const salta = (f, desde, damping = 11, stiffness = 170) => (f < desde ? 0 : spring({ frame: f - desde, fps: FPS, config: { damping, stiffness } }));
 const boca = (g) => { const v = DATOS.habla[g]; return v === undefined ? null : v; };
 const parpadeo = (f, cada = 83, off = 20) => { const d = (f + off) % cada; return d < 4 ? [0.6, 1, 1, 0.5][d] : 0; };
 
-const useFuente = () => {
+export const useFuente = () => {
   const [espera] = useState(() => delayRender('fuentes'));
   useEffect(() => {
     Promise.all([600, 700, 800].map((w) => new FontFace('Plus Jakarta Sans', `url(${staticFile(`fuentes/PJS-${w}.ttf`)})`, { weight: String(w) }).load().then((x) => document.fonts.add(x))))
@@ -76,7 +76,7 @@ const Luis = ({ expresion = 'neutro', habla = null, uid = 'l', mirada = [0.35, 0
 };
 
 /* Carmen y Seba con parpadeo: se usa la expresión base y se tapa el ojo con una expresión de párpado alto solo 4 cuadros */
-const Carmen = (p) => <Personaje quien="carmen" {...p} />;
+export const Carmen = (p) => <Personaje quien="carmen" {...p} />;
 
 /* ===================== Objetos ===================== */
 const CajaRep = ({ x, y, w, h, c }) => (
@@ -194,7 +194,7 @@ const Nubes = ({ f }) => (
 );
 
 /* noche 0..1 = oscurece todo; lo iluminado se dibuja después (encima) */
-const Calle = ({ f, cam = [540, 960, 1], noche = 0, cortL = 0, cortC = 0, puerta = null, children = null, encima = null, amanece = 0 }) => {
+export const Calle = ({ f, cam = [540, 960, 1], noche = 0, cortL = 0, cortC = 0, puerta = null, children = null, encima = null, amanece = 0 }) => {
   const [cx, cy, z] = cam;
   const luces = noche > 0.4;
   return (
@@ -243,16 +243,16 @@ const Calle = ({ f, cam = [540, 960, 1], noche = 0, cortL = 0, cortC = 0, puerta
 };
 
 /* ===================== Textos ===================== */
-const Pildora = ({ top, e, children, color = AM, tinta = NOCHE, size = 46, rot = 0, left = 0, right = 0, borde = L }) => (
+export const Pildora = ({ top, e, children, color = AM, tinta = NOCHE, size = 46, rot = 0, left = 0, right = 0, borde = L }) => (
   <div style={{ position: 'absolute', top, left, right, display: 'flex', justifyContent: 'center', transform: `scale(${e}) rotate(${rot}deg)`, opacity: Math.min(1, e * 1.5) }}>
     <div style={{ background: color, color: tinta, border: `7px solid ${borde}`, fontFamily: F, fontWeight: 800, fontSize: size, lineHeight: 1.12, padding: '14px 34px', borderRadius: 999, boxShadow: '0 9px 0 rgba(27,36,64,0.35)', whiteSpace: 'nowrap' }}>{children}</div>
   </div>
 );
 
-export const Subtitulos = () => {
+export const Subtitulos = ({ grupos = DATOS.grupos }) => {
   const f = useCurrentFrame();
   const t = f / FPS;
-  const gs = DATOS.grupos;
+  const gs = grupos;
   let k = -1;
   for (let i = 0; i < gs.length; i++) if (t >= gs[i][0][1] - 0.06) k = i;
   if (k < 0) return null;
@@ -430,7 +430,7 @@ const Ciudad = ({ f }) => (
     <rect x={-20} y={1240} width={1120} height={120} fill="#3A4668" {...S} /><rect x={-20} y={1360} width={1120} height={600} fill="#2A3350" {...S} />
   </svg>
 );
-const AutoLado = () => (
+export const AutoLado = () => (
   <g {...S}>
     <path d="M-330 -70 L-330 -170 Q-320 -190 -280 -194 L-210 -200 L-140 -296 Q-124 -312 -96 -312 L96 -312 Q122 -312 140 -294 L218 -200 L300 -184 Q336 -176 338 -140 L338 -70 Z" fill="#3F86C9" />
     <path d="M-178 -202 L-120 -280 L-14 -280 L-14 -202 Z M14 -202 L14 -280 L96 -280 L166 -202 Z" fill="#CDE8FA" />
