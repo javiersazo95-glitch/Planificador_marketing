@@ -208,18 +208,20 @@ const EscenaBusqueda = () => {
   const zoom = 1;
   const PASOS = ['Pones tu patente', 'Reconoce tu auto', 'Solo lo que le sirve'];
   return (
-    <AbsoluteFill style={{ background: 'linear-gradient(180deg,#0F4EC2,#0B3C98)' }}>
-      <AbsoluteFill style={{ opacity: 0.12, backgroundImage: 'radial-gradient(#fff 3px, transparent 3px)', backgroundSize: '64px 64px' }} />
+    <AbsoluteFill style={{ background: 'radial-gradient(ellipse 90% 70% at 55% 38%, #2C6BE0 0%, #1453C8 38%, #0A3486 100%)' }}>
+      <AbsoluteFill style={{ opacity: 0.08, backgroundImage: 'radial-gradient(#fff 2.5px, transparent 2.5px)', backgroundSize: '56px 56px', transform: `translateY(${-f * 0.6}px)` }} />
+      <AbsoluteFill style={{ background: 'linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.10) 48%, rgba(255,255,255,0) 62%)' }} />
       <div style={{ position: 'absolute', left: 20, right: 20, top: 236, display: 'flex', gap: 8, justifyContent: 'center' }}>
         {PASOS.map((p, i) => {
           const e = salta(f, [A, B, C][i], 12, 170), on = i === paso;
           return <div key={p} style={{ transform: `scale(${e})`, background: on ? AM : '#fff', color: NOCHE, border: `6px solid ${L}`, borderRadius: 999, fontFamily: F, fontWeight: 800, fontSize: 27, padding: '8px 14px', whiteSpace: 'nowrap', boxShadow: '0 6px 0 rgba(11,20,54,0.4)' }}><span style={{ display: 'inline-block', width: 34, height: 34, lineHeight: '34px', borderRadius: 17, background: on ? NOCHE : AZ, color: '#fff', textAlign: 'center', marginRight: 8, fontSize: 22 }}>{i + 1}</span>{p}</div>;
         })}
       </div>
-      <div style={{ position: 'absolute', left: (1080 - W) / 2, top: 350 + (1 - sube) * 1500, width: W, height: H, borderRadius: 72, background: '#0B1220', padding: 15, boxSizing: 'border-box', boxShadow: '0 40px 90px rgba(0,0,0,0.45)', transform: `scale(${zoom})`, transformOrigin: '50% 75%' }}>
+      <div style={{ position: 'absolute', left: (1080 - W) / 2, top: 350 + (1 - sube) * 1500, width: W, height: H, borderRadius: 72, background: 'linear-gradient(145deg,#3A4766,#0B1220 35%,#0B1220 70%,#2A3554)', padding: 15, boxSizing: 'border-box', boxShadow: '0 50px 100px rgba(3,10,40,0.6), inset 0 0 0 3px rgba(255,255,255,0.10)', transform: `scale(${zoom})`, transformOrigin: '50% 75%' }}>
         <div style={{ position: 'relative', width: '100%', height: '100%', borderRadius: 58, overflow: 'hidden', background: '#fff' }}>
           <Sequence from={0} durationInFrames={B}><OffthreadVideo src={staticFile('patente_prod.mp4')} startFrom={s(1.0)} playbackRate={1.25} muted style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} /></Sequence>
           <Sequence from={B}><OffthreadVideo src={staticFile('patente_prod.mp4')} startFrom={s(8.15)} playbackRate={0.62} muted style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} /></Sequence>
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,0.14) 50%,rgba(255,255,255,0) 60%)', pointerEvents: 'none' }} />
           {marca > 0 ? <div style={{ position: 'absolute', left: 8, right: 8, top: 262, height: 48, border: `7px solid ${AM}`, borderRadius: 16, boxShadow: '0 0 0 9999px rgba(11,20,54,0.25)', opacity: Math.min(1, marca * 1.4) * (1 - tr(f, C, C + s(0.3))), transform: `scale(${0.9 + 0.1 * marca})` }} /> : null}
         </div>
       </div>
@@ -230,6 +232,7 @@ const EscenaBusqueda = () => {
         </div>
       ) : null}
       <RepuestinApp x={30} y={1110} w={300} f={g} habla={habla('rep', g)} medalla e={salta(f, 2, 13, 140)} />
+      <Vineta fuerza={0.45} color="3,12,45" /><Grano />
     </AbsoluteFill>
   );
 };
@@ -258,13 +261,14 @@ const EscenaSumo = () => {
         if (e <= 0) return null;
         return (
           <div key={src} style={{ position: 'absolute', left: (1080 - AN) / 2, top: 300 + i * 360, transform: `translateY(${(1 - e) * 700}px) rotate(${[-1.4, 1.2][i]}deg)` }}>
-            <div style={{ background: '#fff', border: `8px solid ${L}`, borderRadius: 34, overflow: 'hidden', boxShadow: '0 18px 40px rgba(11,20,54,0.35)' }}>
-              <div style={{ background: color, color: tinta, borderBottom: `8px solid ${L}`, fontFamily: F, fontWeight: 800, fontSize: 54, padding: '12px 32px 18px' }}>{tit}</div>
+            <div style={{ background: '#fff', borderRadius: 34, overflow: 'hidden', boxShadow: '0 40px 80px rgba(20,14,30,0.45)' }}>
+              <div style={{ background: color, color: tinta, fontFamily: F, fontWeight: 800, fontSize: 52, padding: '16px 34px 18px' }}>{tit}</div>
               <Img src={staticFile(`vistas/${src}`)} style={{ width: AN, height: (AN * h) / w, display: 'block' }} />
             </div>
           </div>
         );
       })}
+      <Grano />
     </AbsoluteFill>
   );
 };
@@ -299,11 +303,11 @@ const EscenaFinal = () => {
   return (
     <AbsoluteFill style={{ background: AZ }}>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
-        <defs><radialGradient id="fondo4" cx="0.6" cy="0.4"><stop offset="0" stopColor="#2E6BE0" /><stop offset="1" stopColor="#0B3C98" /></radialGradient></defs>
+        <defs><radialGradient id="fondo4" cx="0.6" cy="0.4"><stop offset="0" stopColor="#2F6FE4" /><stop offset="0.45" stopColor="#1453C8" /><stop offset="1" stopColor="#0A3486" /></radialGradient></defs>
         <rect width={1080} height={1920} fill="url(#fondo4)" />
-        <g opacity={0.16} transform={`translate(700,800) rotate(${f * 0.5})`}>{Array.from({ length: 12 }).map((_, i) => <path key={i} d="M0 0 L-90 -1500 L90 -1500 Z" fill="#fff" transform={`rotate(${i * 30})`} />)}</g>
+        <g opacity={0.09} transform={`translate(700,800) rotate(${f * 0.3})`}>{Array.from({ length: 12 }).map((_, i) => <path key={i} d="M0 0 L-90 -1500 L90 -1500 Z" fill="#fff" transform={`rotate(${i * 30})`} />)}</g>
       </svg>
-      <div style={{ position: 'absolute', left: 470, top: 300 + (1 - tel) * 1400, width: 470, height: 1010, borderRadius: 66, background: '#0B1220', padding: 14, boxSizing: 'border-box', boxShadow: '0 40px 90px rgba(0,0,0,0.45)', transform: 'rotate(4deg)' }}>
+      <div style={{ position: 'absolute', left: 470, top: 300 + (1 - tel) * 1400, width: 470, height: 1010, borderRadius: 66, background: 'linear-gradient(145deg,#3A4766,#0B1220 35%,#0B1220 70%,#2A3554)', padding: 14, boxSizing: 'border-box', boxShadow: '0 50px 100px rgba(3,10,40,0.6), inset 0 0 0 3px rgba(255,255,255,0.10)', transform: 'rotate(4deg)' }}>
         <div style={{ width: '100%', height: '100%', borderRadius: 52, overflow: 'hidden', background: '#fff' }}><Img src={staticFile('v4/app_patente.png')} style={{ width: '100%', display: 'block' }} /></div>
       </div>
       <div style={{ position: 'absolute', left: 120, top: 760, transform: `scale(${gp}) rotate(-3deg)`, transformOrigin: 'left center' }}><Img src={staticFile('v4/google_play_es.png')} style={{ width: 440, display: 'block', filter: 'drop-shadow(0 10px 0 rgba(11,20,54,0.35))' }} /></div>
@@ -312,6 +316,7 @@ const EscenaFinal = () => {
       </div>
       <RepuestinApp x={60} y={950} w={430} f={g} habla={habla('rep', g)} medalla e={salta(f, 0, 13, 150)} />
       <div style={{ position: 'absolute', bottom: 286, left: 0, right: 0, textAlign: 'center', fontFamily: F, fontWeight: 600, fontSize: 28, color: 'rgba(255,255,255,0.8)' }}>Historia ilustrativa</div>
+      <Vineta fuerza={0.45} color="3,12,45" /><Grano />
     </AbsoluteFill>
   );
 };
@@ -346,9 +351,9 @@ const Subtitulos = () => {
 };
 
 const Cambio = ({ en }) => {
-  const f = useCurrentFrame() - s(en) + 5;
-  if (f < 0 || f > 11) return null;
-  return <AbsoluteFill style={{ transform: `translateX(${interpolate(f, [0, 11], [-125, 125])}%) skewX(-8deg)` }}><AbsoluteFill style={{ background: AZ, left: '-12%', right: '-12%', width: 'auto', borderLeft: `46px solid ${AM}`, borderRight: `46px solid ${AM}` }} /></AbsoluteFill>;
+  const f = useCurrentFrame() - s(en);
+  if (f < -4 || f > 4) return null;
+  return <AbsoluteFill style={{ background: '#0B1024', opacity: 1 - Math.abs(f) / 4.5 }} />;
 };
 
 const ESC = [[T4.luis, T4.carmen, EscenaLuis], [T4.carmen, T4.ventas, EscenaCarmen], [T4.ventas, T4.busqueda, EscenaVentas], [T4.busqueda, T4.sumo, EscenaBusqueda],
