@@ -24,7 +24,7 @@ export const PUERTA_FRAMES = s(TP.total);
 export const tr = (f, a, b, x = 0, y = 1, e = Easing.inOut(Easing.cubic)) => interpolate(f, [a, b], [x, y], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e });
 export const salta = (f, desde, damping = 11, stiffness = 170) => (f < desde ? 0 : spring({ frame: f - desde, fps: FPS, config: { damping, stiffness } }));
 const boca = (g) => { const v = DATOS.habla[g]; return v === undefined ? null : v; };
-const parpadeo = (f, cada = 83, off = 20) => { const d = (f + off) % cada; return d < 4 ? [0.6, 1, 1, 0.5][d] : 0; };
+export const parpadeo = (f, cada = 83, off = 20) => { const d = (f + off) % cada; return d < 4 ? [0.6, 1, 1, 0.5][d] : 0; };
 
 export const useFuente = () => {
   const [espera] = useState(() => delayRender('fuentes'));
@@ -36,7 +36,7 @@ export const useFuente = () => {
 
 /* ===================== DON LUIS (personaje nuevo, mismo estilo del elenco) ===================== */
 const PIEL_L = '#E9B48A', CHALECO = '#8A6B3D', CAMISA_L = '#E9EDF5', PELO_L = '#7A6A5E';
-const Luis = ({ expresion = 'neutro', habla = null, uid = 'l', mirada = [0.35, 0], a, b, piernas = true, cabeza = 0, parp = 0 }) => {
+export const Luis = ({ expresion = 'neutro', habla = null, uid = 'l', mirada = [0.35, 0], a, b, piernas = true, cabeza = 0, parp = 0 }) => {
   const e0 = EXPRESIONES[expresion];
   const e = parp ? { ...e0, parpado: Math.max(e0.parpado, parp) } : e0;
   const h = [[-98, -545], [104, -545]];
@@ -82,11 +82,11 @@ const Luis = ({ expresion = 'neutro', habla = null, uid = 'l', mirada = [0.35, 0
 export const Carmen = (p) => <Personaje quien="carmen" {...p} />;
 
 /* ===================== Objetos ===================== */
-const CajaRep = ({ x, y, w, h, c }) => (
+export const CajaRep = ({ x, y, w, h, c }) => (
   <g><rect x={x} y={y - h} width={w} height={h} rx={5} fill={c} {...S} strokeWidth={4} /><rect x={x + 8} y={y - h * 0.62} width={w - 16} height={7} rx={3} fill={L} opacity={0.5} /></g>
 );
 const COL = [AM, ROJO, '#fff', '#7FB2FF', '#9AD1B0'];
-const Disco = ({ x, y, r = 60 }) => (
+export const Disco = ({ x, y, r = 60 }) => (
   <g transform={`translate(${x},${y}) scale(${r / 60})`} {...S}>
     <circle r={60} fill="#AEB8C8" /><circle r={44} fill="none" strokeWidth={4} opacity={0.5} /><circle r={26} fill="#E3E8F0" /><circle r={9} fill={L} />
     {[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={0} cy={-17} r={3.5} fill={L} stroke="none" transform={`rotate(${a})`} />)}
@@ -95,7 +95,7 @@ const Disco = ({ x, y, r = 60 }) => (
 const Etiqueta = ({ x, y, texto, w = 150, color = '#fff', tinta = L, size = 34 }) => (
   <g transform={`translate(${x},${y})`}><rect x={-w / 2} y={-32} width={w} height={64} rx={32} fill={color} {...S} strokeWidth={6} /><text y={size * 0.36} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={size} fill={tinta}>{texto}</text></g>
 );
-const Paquete = ({ x, y, k = 1 }) => (
+export const Paquete = ({ x, y, k = 1 }) => (
   <g transform={`translate(${x},${y}) scale(${k})`} {...S}>
     <path d="M-80 -50 L0 -74 L80 -50 L80 46 L0 74 L-80 46 Z" fill="#D9A766" /><path d="M-80 -50 L0 -24 L80 -50 M0 -24 L0 74" fill="none" strokeWidth={5} />
     <path d="M-44 -62 L38 -36 L38 -8 L20 -14 L20 -30 L-60 -56 Z" fill={AM} strokeWidth={5} />
