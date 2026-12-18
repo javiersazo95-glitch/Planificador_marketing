@@ -9,6 +9,7 @@ import { LogoOficial } from './comic/nuevos.jsx';
 import { Luis, Paquete, Disco, CajaRep, Pildora, useFuente, salta, tr, parpadeo } from './reel_puerta.jsx';
 import { RepuestinApp } from './repuestin_app.jsx';
 import D from './v4_datos.json';
+import { DefsPro, Grano, Vineta } from './pro.jsx';
 
 const FPS = 30, s = (x) => Math.round(x * FPS);
 const AZ = '#0F4EC2', NOCHE = '#1B2440', GR = '#3B4A5E', AM = '#F8C805', VERDE = '#1FA463', ROJO = '#E5483A', MORADO = '#7B4FA3';
@@ -19,48 +20,90 @@ const habla = (q, g) => { const v = D.habla[q][g]; return v ? v : null; };
 // segundo en que la voz dice una palabra (de la frase n, a partir de la aparición k)
 const dice = (n, palabra, k = 0) => D.frases[n].pal.filter((p) => p[0].toLowerCase().replace(/[¿¡,.:?!…]/g, '') === palabra)[k][1];
 
-/* ---------- local de don Luis (interior) ---------- */
-const Local = ({ f, luz = 0, children, delante = null, cam = [540, 960, 1] }) => {
-  const pasa = (off) => ((f * 5.2 + off) % 900) - 150;
-  const ang = f * (luz ? 1.2 : 5);
-  const [cx, cy, z] = cam;
+/* ---------- local de don Luis en capas (v4 pro, 17-dic): fondo con luz de ventana y desenfoque, personajes con luz, mesón al frente ---------- */
+const camara = ([cx, cy, z], k = 1) => `translate(540,960) scale(${1 + (z - 1) * k}) translate(${-(540 + (cx - 540) * k)},${-(960 + (cy - 960) * k)})`;
+const CAJAS = ['#C9A66B', '#B5776A', '#E9E1CF', '#8FA6C4', '#9DB59F', '#D9B44A'];
+const Fondo = ({ f, luz, ang }) => {
+  const pasa = (off) => ((f * 4.2 + off) % 900) - 150;
   return (
-    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
-      <g transform={`translate(540,960) scale(${z}) translate(${-cx},${-cy})`}>
-        <rect x={-300} y={-200} width={1700} height={1600} fill={luz ? '#F1E6CC' : '#E3D8C2'} />
-        <rect x={-300} y={1120} width={1700} height={900} fill="#B9AA8C" />
-        {[0, 1, 2].map((r) => (
-          <g key={r}>
-            {[0, 1, 2, 3, 4].map((i) => <CajaRep key={i} x={40 + i * 88} y={452 + r * 210} w={70} h={70 + ((i * 5 + r * 3) % 4) * 18} c={['#C9B27A', '#B98B7C', '#E8E2D4', '#9FB0C6', '#A9BBAA'][(i + r) % 5]} />)}
-            <rect x={10} y={452 + r * 210} width={490} height={20} rx={5} fill="#8A6B3D" {...S} />
+    <g>
+      <defs>
+        <linearGradient id="muro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={luz ? '#E8D9BC' : '#D9CBB0'} /><stop offset="1" stopColor={luz ? '#F7ECD6' : '#EADFC8'} /></linearGradient>
+        <linearGradient id="calle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#CFE8F8" /><stop offset="1" stopColor="#EAF5FC" /></linearGradient>
+      </defs>
+      <rect x={-300} y={-200} width={1700} height={1600} fill="url(#muro)" />
+      <rect x={-300} y={860} width={1700} height={300} fill="#C8B28C" opacity={0.55} />
+      <path d="M-300 860 H1400" stroke="#A88F68" strokeWidth={10} />
+      {[0, 1, 2].map((r) => (
+        <g key={r}>
+          <rect x={14} y={452 + r * 210 + 20} width={486} height={10} fill="#5A4026" opacity={0.25} />
+          {[0, 1, 2, 3, 4].map((i) => {
+            const h = 70 + ((i * 5 + r * 3) % 4) * 18, x = 40 + i * 88, y = 452 + r * 210;
+            return <g key={i}><rect x={x} y={y - h} width={70} height={h} rx={6} fill={CAJAS[(i + r) % 6]} stroke="#3B2A22" strokeWidth={4} /><rect x={x} y={y - h} width={20} height={h} rx={6} fill="#000" opacity={0.12} /><rect x={x + 12} y={y - h * 0.6} width={46} height={8} rx={4} fill="#3B2A22" opacity={0.35} /></g>;
+          })}
+          <rect x={10} y={452 + r * 210} width={490} height={20} rx={5} fill="#8A6B3D" stroke="#3B2A22" strokeWidth={5} />
+        </g>
+      ))}
+      <rect x={580} y={330} width={440} height={800} rx={10} fill="#7A5C34" stroke="#3B2A22" strokeWidth={6} />
+      <clipPath id="vidrioP"><rect x={606} y={356} width={388} height={774} /></clipPath>
+      <rect x={606} y={356} width={388} height={774} fill="url(#calle)" />
+      <g clipPath="url(#vidrioP)">
+        <rect x={606} y={1010} width={388} height={130} fill="#C3CAD6" />
+        <rect x={640} y={420} width={140} height={600} fill="#BFD0E2" /><rect x={810} y={500} width={160} height={520} fill="#B2C5DA" />
+        {[[0, '#8C9BB5', 1], [430, '#A3AFC4', 0.92]].map(([o, c, k], i) => (
+          <g key={i} transform={`translate(${570 + pasa(o)},${1050 + Math.abs(Math.sin((f + o) / 5)) * -8}) scale(${k})`} fill={c} opacity={0.85}>
+            <circle cx={0} cy={-470} r={52} /><path d="M-62 -390 Q0 -430 62 -390 L54 -190 L-54 -190 Z" />
+            <path d={`M-22 -200 L${-22 + Math.sin(f / 4 + i) * 44} 0 M22 -200 L${22 - Math.sin(f / 4 + i) * 44} 0`} stroke={c} strokeWidth={40} strokeLinecap="round" />
           </g>
         ))}
-        <rect x={580} y={330} width={440} height={800} rx={10} fill="#8A6B3D" {...S} />
-        <clipPath id="vidrio4"><rect x={606} y={356} width={388} height={774} /></clipPath>
-        <rect x={606} y={356} width={388} height={774} fill={luz ? '#DDF0FC' : '#CFE7F8'} />
-        <g clipPath="url(#vidrio4)">
-          <rect x={606} y={1010} width={388} height={130} fill="#B9C0CE" />
-          {[[0, '#8C9BB5', 1], [430, '#A3AFC4', 0.92]].map(([o, c, k], i) => (
-            <g key={i} transform={`translate(${570 + pasa(o)},${1050 + Math.abs(Math.sin((f + o) / 5)) * -8}) scale(${k})`} fill={c}>
-              <circle cx={0} cy={-470} r={52} /><path d="M-62 -390 Q0 -430 62 -390 L54 -190 L-54 -190 Z" />
-              <path d={`M-22 -200 L${-22 + Math.sin(f / 4 + i) * 44} 0 M22 -200 L${22 - Math.sin(f / 4 + i) * 44} 0`} stroke={c} strokeWidth={40} strokeLinecap="round" />
-            </g>
-          ))}
-        </g>
-        <rect x={606} y={356} width={388} height={774} fill="none" {...S} /><path d="M800 356 V1130" stroke={L} strokeWidth={10} />
-        <path d="M640 420 L710 420 L650 560 Z" fill="#fff" opacity={0.4} />
-        <g transform="translate(540,236)"><circle r={70} fill="#fff" {...S} /><path d="M0 0 L0 -44" stroke={L} strokeWidth={8} strokeLinecap="round" transform={`rotate(${ang})`} /><path d="M0 0 L0 -28" stroke={ROJO} strokeWidth={9} strokeLinecap="round" transform={`rotate(${ang / 12 + 120})`} /><circle r={7} fill={L} /></g>
-        {children}
-        <rect x={-300} y={1180} width={1700} height={60} rx={8} fill="#A8793F" {...S} />
-        <rect x={-300} y={1240} width={1700} height={800} fill="#7F5A2C" {...S} />
-        {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={-220 + i * 330} y={1290} width={280} height={420} rx={14} fill="#8F6836" {...S} strokeWidth={5} />)}
-        {delante}
       </g>
-    </svg>
+      <path d="M800 356 V1130" stroke="#3B2A22" strokeWidth={10} />
+      <path d="M640 420 L700 420 L650 540 Z M880 600 L920 600 L890 680 Z" fill="#fff" opacity={0.5} />
+      <g transform="translate(540,236)"><circle r={72} fill="#3B2A22" opacity={0.18} cx={8} cy={8} /><circle r={70} fill="#FDFBF5" stroke="#3B2A22" strokeWidth={7} />
+        {Array.from({ length: 12 }).map((_, i) => <rect key={i} x={-3} y={-60} width={6} height={12} rx={3} fill="#3B2A22" transform={`rotate(${i * 30})`} />)}
+        <path d="M0 0 L0 -44" stroke="#3B2A22" strokeWidth={8} strokeLinecap="round" transform={`rotate(${ang})`} /><path d="M0 0 L0 -28" stroke={ROJO} strokeWidth={9} strokeLinecap="round" transform={`rotate(${ang / 12 + 120})`} /><circle r={7} fill="#3B2A22" /></g>
+    </g>
+  );
+};
+const Meson = ({ children }) => (
+  <g>
+    <defs><linearGradient id="tapa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#C4955A" /><stop offset="1" stopColor="#9C7140" /></linearGradient>
+      <linearGradient id="frente" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#5E4122" /><stop offset="0.6" stopColor="#7F5A2C" /><stop offset="1" stopColor="#8E6633" /></linearGradient></defs>
+    <rect x={-300} y={1172} width={1700} height={30} fill="#2A1A10" opacity={0.25} />
+    <rect x={-300} y={1180} width={1700} height={60} rx={8} fill="url(#tapa)" stroke={L} strokeWidth={G} />
+    <path d="M-300 1190 H1400" stroke="#E2BC82" strokeWidth={5} opacity={0.8} />
+    <rect x={-300} y={1240} width={1700} height={800} fill="url(#frente)" stroke={L} strokeWidth={G} />
+    <rect x={-300} y={1240} width={1700} height={26} fill="#000" opacity={0.22} />
+    {[0, 1, 2, 3, 4].map((i) => <g key={i}><rect x={-220 + i * 330} y={1290} width={280} height={420} rx={14} fill="#8F6836" stroke={L} strokeWidth={5} /><rect x={-208 + i * 330} y={1302} width={256} height={14} rx={6} fill="#fff" opacity={0.12} /></g>)}
+    {children}
+  </g>
+);
+/* personajes: van entre el fondo y el mesón, con luz y sombra en cada pieza */
+const Local = ({ f, luz = 0, children, delante = null, cam = [540, 960, 1], desenfoque = 2.2 }) => {
+  const ang = f * (luz ? 1.2 : 5);
+  return (
+    <AbsoluteFill>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, filter: `blur(${desenfoque}px) saturate(0.92)` }}>
+        <g transform={camara(cam, 0.8)}><Fondo f={f} luz={luz} ang={ang} />
+          <path d="M1020 330 L1400 330 L760 1180 L380 1180 Z" fill="url(#haz)" opacity={0.55} style={{ mixBlendMode: 'screen' }} /></g>
+        <DefsPro />
+      </svg>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+        <DefsPro />
+        <g transform={camara(cam)}>
+          <ellipse cx={420} cy={1190} rx={330} ry={40} fill="url(#sombraPiso)" />
+          <g className="cel">{children}</g>
+          <Meson>{delante}</Meson>
+        </g>
+      </svg>
+      <Vineta fuerza={0.36} />
+      <Grano />
+    </AbsoluteFill>
   );
 };
 const Cuaderno = ({ x, y }) => (
   <g transform={`translate(${x},${y}) rotate(-3)`}>
+    <ellipse cx={8} cy={26} rx={190} ry={22} fill="#2A1A10" opacity={0.25} />
     <path d="M-170 20 L-150 -58 Q-70 -84 0 -56 Q70 -84 150 -58 L170 20 Q80 -6 0 22 Q-80 -6 -170 20 Z" fill="#B23A2E" {...S} transform="translate(0,12)" />
     <path d="M-166 12 L-146 -62 Q-70 -86 0 -58 L0 16 Q-80 -14 -166 12 Z" fill="#FFFDF5" {...S} /><path d="M166 12 L146 -62 Q70 -86 0 -58 L0 16 Q80 -14 166 12 Z" fill="#FFFDF5" {...S} />
     {[0, 1, 2].map((i) => <g key={i} fill="none" strokeLinecap="round"><path d={`M${-128 - i * 5} ${-52 + i * 20} q44 -12 ${88 - i * 8} 0`} stroke="#6B7A90" strokeWidth={6} /><path d={`M28 ${-58 + i * 20} q44 -12 ${88 - i * 12} 4`} stroke="#6B7A90" strokeWidth={6} /></g>)}
@@ -76,11 +119,10 @@ const EscenaLuis = () => {
   const tit = salta(f, 0, 12, 140);
   return (
     <AbsoluteFill>
-      <Local f={f} cam={[540, 980 - 40 * tr(f, 0, s(5)), 1.02 + 0.08 * tr(f, 0, s(5), 0, 1, Easing.linear)]}>
+      <Local f={f} cam={[540, 980 - 40 * tr(f, 0, s(5)), 1.02 + 0.08 * tr(f, 0, s(5), 0, 1, Easing.linear)]} delante={<Cuaderno x={690} y={1196} />}>
         <g transform={`translate(400,${1500 + Math.sin(f / 16) * 3}) scale(1.08)`}>
           <Luis piernas={false} expresion="preocupado" habla={habla('luis', g)} uid="v1" mirada={sube > 0.5 ? [0.2, -0.6] : [0.4, 0.9]} cabeza={6 - 10 * sube} parp={parpadeo(f, 70, 30)} {...brazosApoyado} />
         </g>
-        <Cuaderno x={690} y={1196} />
       </Local>
       <div style={{ position: 'absolute', top: 236, left: 50, right: 50, textAlign: 'center', transform: `scale(${tit})`, opacity: Math.min(1, tit * 1.5) }}>
         <div style={{ display: 'inline-block', background: '#fff', border: `8px solid ${L}`, borderRadius: 40, padding: '22px 44px 28px', boxShadow: '0 12px 0 rgba(27,36,64,0.35)', fontFamily: F, fontWeight: 800, fontSize: 76, lineHeight: 1.06, color: NOCHE }}>
@@ -94,77 +136,69 @@ const EscenaLuis = () => {
 /* ---------- 2 · Llega doña Carmen ---------- */
 const EscenaCarmen = () => {
   const f = useCurrentFrame(), g = f + s(T4.carmen);
-  const entra = spring({ frame: f, fps: FPS, config: { damping: 16, stiffness: 90 } });
-  const vib = f < s(1.2) ? Math.sin(f * 2.4) * 5 : 0;
+  const entra = spring({ frame: f, fps: FPS, config: { damping: 17, stiffness: 80 } });
+  const paso = Math.abs(Math.sin(f / 3.2)) * (1 - entra) * 14;
   return (
     <AbsoluteFill>
-      <Local f={f + 160} cam={[540, 980, 1.02]}
-        delante={<g transform={`translate(${1280 - 450 * entra},${1990 + Math.abs(Math.sin(f / 4)) * -12 * (1 - entra)}) scale(1.06)`}><g transform={`rotate(${vib * 0.2})`}><Personaje quien="carmen" expresion="feliz" pose="muestra" habla={habla('carmen', g)} uid="v2" mirada={[-0.8, -0.3]} espejo /></g></g>}>
-        <g transform={`translate(330,${1500 + Math.sin(f / 16) * 3}) scale(1.08)`}>
-          <Luis piernas={false} expresion={f < s(0.9) ? 'sorpresa' : 'neutro'} uid="v2" mirada={[0.9, 0.1]} parp={parpadeo(f, 75, 10)} {...brazosApoyado} />
+      <Local f={f + 160} cam={[560, 990, 1.06]} delante={<Cuaderno x={560} y={1196} />}>
+        <g transform={`translate(320,${1500 + Math.sin(f / 16) * 3}) scale(1.05)`}>
+          <Luis piernas={false} expresion={f < s(0.9) ? 'sorpresa' : 'neutro'} uid="v2" mirada={[0.9, 0.1]} cabeza={-3} parp={parpadeo(f, 75, 10)} {...brazosApoyado} />
         </g>
-        <Cuaderno x={640} y={1196} />
+        <g transform={`translate(${1230 - 440 * entra},${1590 - paso}) scale(1.05)`}>
+          <Personaje quien="carmen" expresion="feliz" pose="muestra" habla={habla('carmen', g)} uid="v2" mirada={[-0.9, -0.1]} espejo />
+        </g>
       </Local>
       {f < s(1.3) ? <Pildora top={300} left={430} right={0} e={salta(f, 2, 9, 220)} size={50} rot={4} color="#fff">📳 ¡Bzz! ¡Bzz!</Pildora> : null}
     </AbsoluteFill>
   );
 };
 
-/* ---------- 3 · Las ventas de Carmen: en el local y por internet ---------- */
-const PEDIDOS = [['Filtro de aceite', 'Antofagasta'], ['Pastillas de freno', 'Temuco'], ['Amortiguador trasero', 'Puerto Montt'], ['Correa de distribución', 'Arica'],
-  ['Disco de freno', 'La Serena'], ['Kit de embrague', 'Punta Arenas'], ['Bujías', 'Rancagua'], ['Termostato', 'Coyhaique'], ['Filtro de aire', 'Talca'], ['Bomba de agua', 'Iquique']];
+/* ---------- 3 · Las ventas de Carmen esta semana: en el local y por internet (creíble, sin cifras de resultado) ---------- */
+const SEMANA = [['Lun 09:40', 'Batería 45 Ah', 'En el local', 0], ['Lun 22:15', 'Pastillas de freno', 'Temuco', 1], ['Mar 11:05', 'Aceite 10W-40', 'En el local', 0],
+  ['Mié 07:50', 'Filtro de aceite', 'Antofagasta', 1], ['Jue 18:30', 'Amortiguador trasero', 'Concepción', 1]];
 const EscenaVentas = () => {
   const f = useCurrentFrame(), g = f + s(T4.ventas);
-  const sube = spring({ frame: f, fps: FPS, config: { damping: 15, stiffness: 110 } });
-  const t0 = dice(2, 'internet') - T4.ventas - 0.9;
-  const n = (t) => Math.max(0, Math.floor((f / FPS - t0) / 0.42) + 1);
-  const vistos = Math.min(PEDIDOS.length, n(0));
-  const W = 640, FILA = 132;
-  const tab = tr(f, s(dice(2, 'internet') - T4.ventas - 1.1), s(dice(2, 'internet') - T4.ventas - 0.8));
+  const sube = spring({ frame: f, fps: FPS, config: { damping: 16, stiffness: 100 } });
+  const W = 640, t0 = 0.55, PASO = 0.95;
+  const marca = tr(f, s(dice(2, 'internet') - T4.ventas - 0.2), s(dice(2, 'internet') - T4.ventas + 0.3));
   return (
-    <AbsoluteFill style={{ background: 'linear-gradient(180deg,#EAF1FF,#C9DBFB)' }}>
-      {Array.from({ length: 40 }).map((_, i) => <div key={i} style={{ position: 'absolute', left: 60 + (i % 8) * 138, top: 180 + Math.floor(i / 8) * 150, width: 12, height: 12, borderRadius: 9, background: '#B9CDF5' }} />)}
-      <div style={{ position: 'absolute', left: (1080 - W) / 2, top: 230 + (1 - sube) * 1500, width: W, height: 1170, borderRadius: 74, background: '#0B1220', padding: 16, boxSizing: 'border-box', boxShadow: '0 40px 90px rgba(11,20,54,0.45)' }}>
+    <AbsoluteFill>
+      <div style={{ position: 'absolute', inset: 0, filter: 'blur(14px)', transform: 'scale(1.08)' }}><Local f={f + 260} cam={[560, 990, 1.06]} desenfoque={0}>
+        <g transform="translate(320,1500) scale(1.05)"><Luis piernas={false} expresion="neutro" uid="v3" {...brazosApoyado} /></g>
+      </Local></div>
+      <AbsoluteFill style={{ background: 'rgba(20,14,30,0.35)' }} />
+      <div style={{ position: 'absolute', left: (1080 - W) / 2 + 40, top: 230 + (1 - sube) * 1500, width: W, height: 1150, borderRadius: 74, background: 'linear-gradient(145deg,#2B3550,#0B1220 40%)', padding: 16, boxSizing: 'border-box', boxShadow: '0 50px 90px rgba(0,0,0,0.55), inset 0 0 0 3px rgba(255,255,255,0.08)', transform: 'rotate(2deg)' }}>
         <div style={{ position: 'relative', width: '100%', height: '100%', borderRadius: 60, overflow: 'hidden', background: '#F3F6FC', fontFamily: F }}>
-          <div style={{ background: AZ, color: '#fff', padding: '56px 34px 22px' }}>
+          <div style={{ background: AZ, color: '#fff', padding: '58px 34px 26px' }}>
             <div style={{ fontSize: 26, fontWeight: 700, opacity: 0.85 }}>Repuestos Carmen</div>
-            <div style={{ fontSize: 48, fontWeight: 800 }}>Mis ventas de hoy</div>
-            <div style={{ display: 'flex', gap: 12, marginTop: 18 }}>
-              {['En el local', 'Por internet'].map((x, i) => {
-                const on = i === 0 ? 1 - tab : tab;
-                return <div key={x} style={{ flex: 1, textAlign: 'center', padding: '12px 0', borderRadius: 999, fontSize: 30, fontWeight: 800, background: on > 0.5 ? '#fff' : 'rgba(255,255,255,0.18)', color: on > 0.5 ? AZ : '#fff' }}>{x}</div>;
-              })}
-            </div>
+            <div style={{ fontSize: 50, fontWeight: 800 }}>Mis ventas</div>
+            <div style={{ fontSize: 28, fontWeight: 600, opacity: 0.9, marginTop: 4 }}>Esta semana</div>
           </div>
-          <div style={{ position: 'absolute', left: 22, right: 22, top: 300, bottom: 0, overflow: 'hidden' }}>
-            {tab < 0.5 ? (
-              [['Batería 45 Ah', 'Mesón'], ['Aceite 10W-40', 'Mesón'], ['Ampolleta H4', 'Mesón']].map(([p, c], i) => (
-                <div key={p} style={{ display: 'flex', alignItems: 'center', gap: 18, background: '#fff', borderRadius: 26, padding: '18px 22px', marginBottom: 14, boxShadow: '0 4px 12px rgba(27,36,64,0.08)', opacity: salta(f, 4 + i * 5) }}>
-                  <div style={{ width: 70, height: 70, borderRadius: 18, background: '#FFF4CC', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 36 }}>🏪</div>
-                  <div style={{ flex: 1 }}><div style={{ fontSize: 32, fontWeight: 800, color: NOCHE }}>{p}</div><div style={{ fontSize: 26, fontWeight: 600, color: GR }}>Venta en el {c.toLowerCase()}</div></div>
+          <div style={{ padding: '22px 22px 0' }}>
+            {SEMANA.map(([cuando, p, donde, web], i) => {
+              const e = salta(f, s(t0 + i * PASO), 13, 170);
+              const realce = web ? marca : 0;
+              return (
+                <div key={p} style={{ display: 'flex', alignItems: 'center', gap: 16, background: '#fff', borderRadius: 24, padding: '16px 18px', marginBottom: 14, boxShadow: `0 4px 12px rgba(27,36,64,0.08), 0 0 0 ${realce * 5}px ${AM}`, transform: `translateX(${(1 - e) * 120}px)`, opacity: Math.min(1, e * 1.4) }}>
+                  <div style={{ width: 66, height: 66, borderRadius: 18, background: web ? '#E6EEFC' : '#FFF4CC', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 34 }}>{web ? <svg width={52} height={52} viewBox="-26 -26 52 52"><LogoOficial x={0} y={0} w={46} /></svg> : '🏪'}</div>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontSize: 30, fontWeight: 800, color: NOCHE, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p}</div>
+                    <div style={{ fontSize: 24, fontWeight: 700, color: GR }}>{cuando} · {web ? `📍 ${donde}` : donde}</div>
+                  </div>
+                  <div style={{ background: web ? VERDE : '#E9EDF5', color: web ? '#fff' : GR, fontSize: 22, fontWeight: 800, padding: '8px 14px', borderRadius: 999, whiteSpace: 'nowrap' }}>{web ? 'Por internet' : 'Mesón'}</div>
                 </div>
-              ))
-            ) : (
-              <div style={{ transform: `translateY(${-Math.max(0, vistos - 6) * FILA + (vistos > 6 ? (1 - salta(f, s(t0 + (vistos - 1) * 0.42), 16, 160)) * -FILA : 0)}px)` }}>
-                {PEDIDOS.slice(0, vistos).reverse().map(([p, c], i) => {
-                  const k = vistos - 1 - i, e = salta(f, s(t0 + k * 0.42), 12, 190);
-                  return (
-                    <div key={p} style={{ display: 'flex', alignItems: 'center', gap: 18, background: '#fff', borderRadius: 26, padding: '16px 22px', marginBottom: 14, height: FILA - 14, boxSizing: 'border-box', boxShadow: '0 4px 12px rgba(27,36,64,0.08)', transform: `scale(${0.6 + 0.4 * e})`, opacity: Math.min(1, e * 1.4) }}>
-                      <svg width={72} height={72} viewBox="-36 -36 72 72"><rect x={-34} y={-34} width={68} height={68} rx={18} fill="#E6EEFC" /><LogoOficial x={0} y={0} w={54} /></svg>
-                      <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontSize: 31, fontWeight: 800, color: NOCHE, whiteSpace: 'nowrap', overflow: 'hidden' }}>{p}</div><div style={{ fontSize: 26, fontWeight: 700, color: GR }}>📍 {c}</div></div>
-                      <div style={{ background: VERDE, color: '#fff', fontSize: 24, fontWeight: 800, padding: '8px 16px', borderRadius: 999 }}>✓ Pagado</div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
+              );
+            })}
           </div>
+          <div style={{ position: 'absolute', top: 0, left: '-30%', width: '60%', height: '100%', background: 'linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.18) 50%,rgba(255,255,255,0) 100%)', transform: 'rotate(8deg)' }} />
         </div>
       </div>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
-        <g transform={`translate(${-60 + 220 * salta(f, 3, 14, 120)},1960) scale(0.82)`}><Personaje quien="carmen" expresion="feliz" pose="senala" habla={habla('carmen', g)} uid="v3" mirada={[0.7, -0.6]} /></g>
+        <DefsPro />
+        <g className="cel" transform={`translate(${-80 + 230 * salta(f, 3, 15, 120)},1960) scale(0.86)`}><Personaje quien="carmen" expresion="feliz" pose="senala" habla={habla('carmen', g)} uid="v3" mirada={[0.7, -0.6]} /></g>
       </svg>
-      <div style={{ position: 'absolute', bottom: 286, left: 0, right: 0, textAlign: 'center', fontFamily: F, fontWeight: 600, fontSize: 28, color: GR }}>Historia ilustrativa</div>
+      <div style={{ position: 'absolute', bottom: 286, left: 0, right: 0, textAlign: 'center', fontFamily: F, fontWeight: 600, fontSize: 28, color: 'rgba(255,255,255,0.85)' }}>Historia ilustrativa</div>
+      <Vineta fuerza={0.3} /><Grano />
     </AbsoluteFill>
   );
 };
@@ -221,12 +255,11 @@ const EscenaSumo = () => {
   return (
     <AbsoluteFill>
       <div style={{ position: 'absolute', inset: 0, filter: `blur(${cards * 12}px)`, transform: `scale(${1 + cards * 0.05})` }}>
-        <Local f={f + 300} cam={[540, 980, 1.02]}
-          delante={<g transform="translate(830,1990) scale(1.06)"><Personaje quien="carmen" expresion="feliz" pose="muestra" habla={habla('carmen', g)} uid="v5" mirada={[-0.8, -0.3]} espejo /></g>}>
-          <g transform={`translate(330,${1500 + Math.sin(f / 16) * 3}) scale(1.08)`}>
+        <Local f={f + 300} cam={[560, 990, 1.06]} delante={<Cuaderno x={560} y={1196} />}>
+          <g transform="translate(790,1590) scale(1.05)"><Personaje quien="carmen" expresion="feliz" pose="muestra" habla={habla('carmen', g)} uid="v5" mirada={[-0.9, -0.1]} espejo /></g>
+          <g transform={`translate(320,${1500 + Math.sin(f / 16) * 3}) scale(1.05)`}>
             <Luis piernas={false} expresion={habla('luis', g) !== null ? 'sorpresa' : 'neutro'} habla={habla('luis', g)} uid="v5" mirada={[0.9, 0.1]} cabeza={-4} parp={parpadeo(f, 75, 10)} {...brazosApoyado} />
           </g>
-          <Cuaderno x={640} y={1196} />
         </Local>
       </div>
       {cards > 0 ? <AbsoluteFill style={{ background: `rgba(234,241,255,${cards * 0.55})` }} /> : null}
@@ -260,13 +293,13 @@ const EscenaMes = () => {
         </g>
       </Local>
       <Pildora top={236} e={salta(f, 1, 12, 150)} size={60} color="#fff">🗓️ Un mes después</Pildora>
-      {[0, 1, 2].map((i) => {
-        const e = salta(f, s(0.9 + i * 0.55), 11, 170);
+      {[0, 1].map((i) => {
+        const e = salta(f, s(0.9 + i * 0.9), 11, 170);
         return e > 0 ? (
           <div key={i} style={{ position: 'absolute', left: 520 - i * 18, right: 40 + i * 18, top: 400 + i * 120, transform: `translateX(${(1 - e) * 500}px)`, opacity: 1 - i * 0.12 }}>
             <div style={{ background: '#fff', border: `6px solid ${L}`, borderRadius: 28, padding: '14px 22px', display: 'flex', gap: 14, alignItems: 'center', fontFamily: F, boxShadow: '0 8px 0 rgba(27,36,64,0.3)' }}>
               <svg width={62} height={62} viewBox="-31 -31 62 62"><rect x={-30} y={-30} width={60} height={60} rx={16} fill="#E6EEFC" /><LogoOficial x={0} y={0} w={46} /></svg>
-              <div><div style={{ fontSize: 30, fontWeight: 800, color: NOCHE }}>¡Nuevo pedido!</div><div style={{ fontSize: 24, fontWeight: 700, color: VERDE }}>✓ Pagado · por internet</div></div>
+              <div><div style={{ fontSize: 30, fontWeight: 800, color: NOCHE }}>¡Nuevo pedido!</div><div style={{ fontSize: 24, fontWeight: 700, color: VERDE }}>✓ Pagado · por internet · {['10:12', '16:40'][i]}</div></div>
             </div>
           </div>
         ) : null;
