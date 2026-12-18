@@ -153,51 +153,41 @@ const EscenaCarmen = () => {
   );
 };
 
-/* ---------- 3 · Las ventas de Carmen esta semana: en el local y por internet (creíble, sin cifras de resultado) ---------- */
-const SEMANA = [['Lun 09:40', 'Batería 45 Ah', 'En el local', 0], ['Lun 22:15', 'Pastillas de freno', 'Temuco', 1], ['Mar 11:05', 'Aceite 10W-40', 'En el local', 0],
-  ['Mié 07:50', 'Filtro de aceite', 'Antofagasta', 1], ['Jue 18:30', 'Amortiguador trasero', 'Concepción', 1]];
+/* ---------- 3 · Las ventas de Carmen: avisos y tarjetas REALES de «Pedidos recibidos» (sitio de pruebas; nombres inventados, teléfonos tapados) ---------- */
+const TARJETAS = [['venta_bujias.png', [545, 343, 376, 36]], ['venta_distribucion.png', [545, 343, 338, 36]]];
 const EscenaVentas = () => {
   const f = useCurrentFrame(), g = f + s(T4.ventas);
-  const sube = spring({ frame: f, fps: FPS, config: { damping: 16, stiffness: 100 } });
-  const W = 640, t0 = 0.55, PASO = 0.95;
-  const marca = tr(f, s(dice(2, 'internet') - T4.ventas - 0.2), s(dice(2, 'internet') - T4.ventas + 0.3));
+  const loc = (x) => s(x - T4.ventas);
+  const tPed = dice(2, 'pedidos') - 0.25, tChi = dice(2, 'chile') - 0.35;
+  const avis = salta(f, 4, 15, 120) * (1 - tr(f, loc(tPed) - 4, loc(tPed) + 6));
+  const AN = 960, K = AN / 1113;
   return (
     <AbsoluteFill>
       <div style={{ position: 'absolute', inset: 0, filter: 'blur(14px)', transform: 'scale(1.08)' }}><Local f={f + 260} cam={[560, 990, 1.06]} desenfoque={0}>
         <g transform="translate(320,1500) scale(1.05)"><Luis piernas={false} expresion="neutro" uid="v3" {...brazosApoyado} /></g>
       </Local></div>
-      <AbsoluteFill style={{ background: 'rgba(20,14,30,0.35)' }} />
-      <div style={{ position: 'absolute', left: (1080 - W) / 2 + 40, top: 230 + (1 - sube) * 1500, width: W, height: 1150, borderRadius: 74, background: 'linear-gradient(145deg,#2B3550,#0B1220 40%)', padding: 16, boxSizing: 'border-box', boxShadow: '0 50px 90px rgba(0,0,0,0.55), inset 0 0 0 3px rgba(255,255,255,0.08)', transform: 'rotate(2deg)' }}>
-        <div style={{ position: 'relative', width: '100%', height: '100%', borderRadius: 60, overflow: 'hidden', background: '#F3F6FC', fontFamily: F }}>
-          <div style={{ background: AZ, color: '#fff', padding: '58px 34px 26px' }}>
-            <div style={{ fontSize: 26, fontWeight: 700, opacity: 0.85 }}>Repuestos Carmen</div>
-            <div style={{ fontSize: 50, fontWeight: 800 }}>Mis ventas</div>
-            <div style={{ fontSize: 28, fontWeight: 600, opacity: 0.9, marginTop: 4 }}>Esta semana</div>
-          </div>
-          <div style={{ padding: '22px 22px 0' }}>
-            {SEMANA.map(([cuando, p, donde, web], i) => {
-              const e = salta(f, s(t0 + i * PASO), 13, 170);
-              const realce = web ? marca : 0;
-              return (
-                <div key={p} style={{ display: 'flex', alignItems: 'center', gap: 16, background: '#fff', borderRadius: 24, padding: '16px 18px', marginBottom: 14, boxShadow: `0 4px 12px rgba(27,36,64,0.08), 0 0 0 ${realce * 5}px ${AM}`, transform: `translateX(${(1 - e) * 120}px)`, opacity: Math.min(1, e * 1.4) }}>
-                  <div style={{ width: 66, height: 66, borderRadius: 18, background: web ? '#E6EEFC' : '#FFF4CC', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 34 }}>{web ? <svg width={52} height={52} viewBox="-26 -26 52 52"><LogoOficial x={0} y={0} w={46} /></svg> : '🏪'}</div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: 30, fontWeight: 800, color: NOCHE, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p}</div>
-                    <div style={{ fontSize: 24, fontWeight: 700, color: GR }}>{cuando} · {web ? `📍 ${donde}` : donde}</div>
-                  </div>
-                  <div style={{ background: web ? VERDE : '#E9EDF5', color: web ? '#fff' : GR, fontSize: 22, fontWeight: 800, padding: '8px 14px', borderRadius: 999, whiteSpace: 'nowrap' }}>{web ? 'Por internet' : 'Mesón'}</div>
-                </div>
-              );
-            })}
-          </div>
-          <div style={{ position: 'absolute', top: 0, left: '-30%', width: '60%', height: '100%', background: 'linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.18) 50%,rgba(255,255,255,0) 100%)', transform: 'rotate(8deg)' }} />
+      <AbsoluteFill style={{ background: 'rgba(20,14,30,0.4)' }} />
+      {avis > 0.01 ? (
+        <div style={{ position: 'absolute', left: 120, top: 270, width: 840, transform: `translateY(${(1 - Math.min(1, avis * 1.1)) * -500}px) rotate(-1deg)`, opacity: Math.min(1, avis * 1.5) }}>
+          <Img src={staticFile('v4/notif_ventas.png')} style={{ width: '100%', display: 'block', borderRadius: 34, boxShadow: '0 40px 80px rgba(0,0,0,0.45)' }} />
         </div>
-      </div>
+      ) : null}
+      {TARJETAS.map(([src, tag], i) => {
+        const e = salta(f, loc(tPed) + i * 12, 15, 140);
+        if (e <= 0) return null;
+        const brillo = tag ? tr(f, loc(tChi) + i * 4, loc(tChi) + i * 4 + 8) : 0;
+        return (
+          <div key={src} style={{ position: 'absolute', left: (1080 - AN) / 2, top: 300 + i * 450, width: AN, transform: `translateX(${(1 - e) * 1100}px) rotate(${[-1.2, 0.9][i]}deg)` }}>
+            <Img src={staticFile(`v4/${src}`)} style={{ width: '100%', display: 'block', borderRadius: 30, boxShadow: '0 30px 70px rgba(0,0,0,0.45)' }} />
+            {brillo > 0 ? <div style={{ position: 'absolute', left: tag[0] * K - 8, top: tag[1] * K - 8, width: tag[2] * K + 16, height: tag[3] * K + 16, border: `6px solid ${AM}`, borderRadius: 999, boxShadow: `0 0 ${24 * brillo}px ${AM}`, opacity: brillo, transform: `scale(${0.85 + 0.15 * brillo})` }} /> : null}
+          </div>
+        );
+      })}
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
         <DefsPro />
         <g className="cel" transform={`translate(${-80 + 230 * salta(f, 3, 15, 120)},1960) scale(0.86)`}><Personaje quien="carmen" expresion="feliz" pose="senala" habla={habla('carmen', g)} uid="v3" mirada={[0.7, -0.6]} /></g>
       </svg>
-      <div style={{ position: 'absolute', bottom: 286, left: 0, right: 0, textAlign: 'center', fontFamily: F, fontWeight: 600, fontSize: 28, color: 'rgba(255,255,255,0.85)' }}>Historia ilustrativa</div>
+      <div style={{ position: 'absolute', bottom: 286, left: 0, right: 0, textAlign: 'center', fontFamily: F, fontWeight: 600, fontSize: 28, color: 'rgba(255,255,255,0.85)' }}>Historia ilustrativa · pantallas reales de RepuesTop</div>
       <Vineta fuerza={0.3} /><Grano />
     </AbsoluteFill>
   );
@@ -293,17 +283,9 @@ const EscenaMes = () => {
         </g>
       </Local>
       <Pildora top={236} e={salta(f, 1, 12, 150)} size={60} color="#fff">🗓️ Un mes después</Pildora>
-      {[0, 1].map((i) => {
-        const e = salta(f, s(0.9 + i * 0.9), 11, 170);
-        return e > 0 ? (
-          <div key={i} style={{ position: 'absolute', left: 520 - i * 18, right: 40 + i * 18, top: 400 + i * 120, transform: `translateX(${(1 - e) * 500}px)`, opacity: 1 - i * 0.12 }}>
-            <div style={{ background: '#fff', border: `6px solid ${L}`, borderRadius: 28, padding: '14px 22px', display: 'flex', gap: 14, alignItems: 'center', fontFamily: F, boxShadow: '0 8px 0 rgba(27,36,64,0.3)' }}>
-              <svg width={62} height={62} viewBox="-31 -31 62 62"><rect x={-30} y={-30} width={60} height={60} rx={16} fill="#E6EEFC" /><LogoOficial x={0} y={0} w={46} /></svg>
-              <div><div style={{ fontSize: 30, fontWeight: 800, color: NOCHE }}>¡Nuevo pedido!</div><div style={{ fontSize: 24, fontWeight: 700, color: VERDE }}>✓ Pagado · por internet · {['10:12', '16:40'][i]}</div></div>
-            </div>
-          </div>
-        ) : null;
-      })}
+      <div style={{ position: 'absolute', left: 470, top: 380, width: 560, height: 560 * 365 / 618, overflow: 'hidden', borderRadius: 30, boxShadow: '0 30px 70px rgba(0,0,0,0.4)', transform: `translateX(${(1 - salta(f, s(0.9), 13, 140)) * 700}px) rotate(2deg)` }}>
+        <Img src={staticFile('v4/notif_ventas.png')} style={{ width: '100%', display: 'block' }} />
+      </div>
     </AbsoluteFill>
   );
 };
