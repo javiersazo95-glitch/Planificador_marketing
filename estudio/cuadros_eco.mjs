@@ -16,7 +16,7 @@ const segs = process.argv.slice(2).map(Number);
 const nav = await openBrowser('chrome', { browserExecutable: EDGE, chromiumOptions: { gl: 'angle' } });
 for (const t of segs) {
   const frame = Math.min(comp.durationInFrames - 1, Math.round(t * 30));
-  await renderStill({ composition: comp, serveUrl, frame, output: path.join(OUT, `t${String(t).replace('.', '_')}.png`), browserExecutable: EDGE, chromiumOptions: { gl: 'angle' }, scale: 0.5, puppeteerInstance: nav });
+  await renderStill({ composition: comp, serveUrl, frame, output: path.join(OUT, `t${String(t).replace('.', '_')}.png`), browserExecutable: EDGE, chromiumOptions: { gl: 'angle' }, scale: Number(process.env.ESCALA || 0.5), puppeteerInstance: nav });
   console.log('ok', t);
 }
 await nav.close();
