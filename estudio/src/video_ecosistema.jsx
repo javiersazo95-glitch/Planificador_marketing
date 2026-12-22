@@ -56,7 +56,7 @@ const Marco = ({ toma, f }) => {
     );
   }
   if (toma.tipo === 'tarjeta') {
-    return <div style={{ width: toma.ancho || 900, borderRadius: 22, overflow: 'hidden', background: '#fff', boxShadow: '0 34px 70px rgba(16,30,70,0.26)', border: '1px solid #E1E6EF' }}>{img({ transform: 'none' })}</div>;
+    return <div style={{ width: toma.ancho || 900, maxHeight: 600, borderRadius: 22, overflow: 'hidden', background: '#fff', boxShadow: '0 34px 70px rgba(16,30,70,0.26)', border: '1px solid #E1E6EF' }}>{img({ transform: 'none' })}</div>;
   }
   // celular: app recortada (1080x2093) o web de celular (1170 de ancho, se ve la parte de arriba)
   return (
@@ -80,7 +80,7 @@ const Tomas = ({ tomas, dur, x, y }) => {
         const dy = (1 - entra(f, a, 16)) * 40;
         const cel = t.tipo !== 'web' && t.tipo !== 'tarjeta';
         const left = t.x ?? (cel ? x + 300 : t.tipo === 'tarjeta' ? x + 540 - (t.ancho || 900) / 2 : x);
-        const top = t.y ?? (cel ? y - 10 : t.tipo === 'tarjeta' ? y + 160 : y + 90);
+        const top = t.y ?? (cel ? y - 10 : t.tipo === 'tarjeta' ? y + 110 : y + 90);
         return <div key={i} style={{ position: 'absolute', left, top: top + dy, opacity: op }}><Marco toma={{ ...t, dur: (b - a) / FPS }} f={f - a} /></div>;
       })}
     </>
@@ -119,14 +119,14 @@ const Textos = ({ escena, rotulo, lineas, desde }) => {
   const f = useCurrentFrame();
   const frases = D.frases.filter((x) => x.escena === escena);
   return (
-    <div style={{ position: 'absolute', left: 110, top: 200, width: 640, fontFamily: F }}>
+    <div style={{ position: 'absolute', left: 110, top: lineas.length > 4 ? 150 : 200, width: 640, fontFamily: F }}>
       <div style={{ display: 'inline-block', background: AZ, color: '#fff', fontWeight: 800, fontSize: 22, letterSpacing: 2, padding: '8px 18px', borderRadius: 30, textTransform: 'uppercase', opacity: entra(f, 0, 10) }}>{rotulo}</div>
       {lineas.map((l, i) => {
         const a = s((frases[Math.min(i, frases.length - 1)]?.ini ?? 0) - desde - 0.1) + (i >= frases.length ? s(1.2) : 0);
         const o = entra(f, a, 12);
         const activa = i === lineas.length - 1 || f < s((frases[i + 1]?.ini ?? 999) - desde - 0.1);
         return (
-          <div key={i} style={{ marginTop: i === 0 ? 34 : 22, opacity: o * (activa ? 1 : 0.42), transform: `translateX(${(1 - o) * -30}px)`, fontSize: i === 0 ? 62 : 44, fontWeight: 800, lineHeight: 1.12, color: NOCHE, letterSpacing: -0.8 }}>
+          <div key={i} style={{ marginTop: i === 0 ? 34 : lineas.length > 4 ? 14 : 22, opacity: o * (activa ? 1 : 0.42), transform: `translateX(${(1 - o) * -30}px)`, fontSize: i === 0 ? 62 : lineas.length > 4 ? 38 : 44, fontWeight: 800, lineHeight: 1.12, color: NOCHE, letterSpacing: -0.8 }}>
             {l}
             {i === 0 ? <div style={{ width: interpolate(o, [0, 1], [0, 150]), height: 10, background: AM, borderRadius: 5, marginTop: 14 }} /> : null}
           </div>
@@ -172,7 +172,7 @@ const Ecosistema = ({ f, cx = 960, cy = 520, rx = 430, ry = 250, lineas = 1, luz
     <g transform={`translate(${cx},${cy}) scale(${k})`}>
       {NODOS.map(([id, , sx, sy], i) => {
         const largo = Math.hypot(rx, ry);
-        return <line key={id} x1={0} y1={0} x2={sx * rx} y2={sy * ry} stroke={luz ? AM : '#9DB6E6'} strokeWidth={luz ? 8 : 6} strokeDasharray={luz ? 'none' : '4 16'} strokeLinecap="round" opacity={0.95} strokeDashoffset={luz ? 0 : -f * 1.2} style={{ clipPath: 'none' }} pathLength={1} />;
+        return <line key={id} x1={0} y1={0} x2={sx * rx} y2={sy * ry} stroke={luz ? AM : '#9DB6E6'} strokeWidth={luz ? 8 : 6} strokeDasharray={luz ? 'none' : '4 16'} strokeLinecap="round" opacity={0.95 * interpolate(lineas, [i / 4, i / 4 + 0.25], [0, 1], cl)} strokeDashoffset={luz ? 0 : -f * 1.2} style={{ clipPath: 'none' }} pathLength={1} />;
       })}
       {quinto > 0 ? (
         <g opacity={quinto}>
@@ -372,12 +372,12 @@ const ESCENAS = {
   patente: { rotulo: 'Conductores', lineas: ['Pon tu patente', 'Ve lo que le sirve a tu auto', 'Compara tiendas en un solo lugar'], tomas: [cel('web_patente_escrita', 0), cel('web_patente_auto', 0.28), cel('app_repuestos', 0.6)] },
   encargos: { rotulo: 'Conductores', lineas: ['¿No lo encuentras?', 'Repuestín les escribe a las tiendas', 'Encargos: las tiendas te ofertan'], tomas: [web('web_encargar', 0), cel('app_encargos', 0.55)], burbuja: ['Le escribí a 3 casas de repuestos 👍', 0.12, 0.5] },
   compra: { rotulo: 'Conductores', lineas: ['Conversa con la tienda', 'Pagas seguro con Flow', 'Retiras con tu código'], tomas: [tar('vistas/cotizacion.png', 0, 980), web('web_ficha', 0.4)] },
-  fallas: { rotulo: 'Conductores', lineas: ['¿Tu auto suena raro?', 'Los talleres te responden', 'Agenda tu hora ahí mismo'], tomas: [cel('app_fallas', 0), cel('web_falla12', 0.3), tar('talleres/diag_ver.png', 0.55, 860), web('web_taller_arriba', 0.8)] },
-  garage: { rotulo: 'Tu Garage', lineas: ['La salud de tu auto', 'Todo su historial en un lugar', 'Si lo vendes, su historia se va con él', 'Planifica tu viaje'], tomas: [cel('app_garage', 0), cel('app_funciones', 0.13), cel('app_inspeccion', 0.24), cel('app_historial', 0.35), cel('app_documentos', 0.45, { zoom: 1.32 }), cel('app_vender', 0.57, { zoom: 1.5, origen: '50% 100%' }), cel('app_viaje_rutas', 0.7), cel('app_viaje_resumen', 0.83, { zoom: 1.25, origen: '50% 100%' })] },
+  fallas: { rotulo: 'Conductores', lineas: ['¿Tu auto suena raro?', 'Los talleres te responden', 'Agenda tu hora ahí mismo'], tomas: [cel('web_fallas', 0), cel('web_falla12', 0.3), tar('talleres/diag_ver.png', 0.55, 860), web('web_taller_arriba', 0.8)] },
+  garage: { rotulo: 'Tu Garage', lineas: ['La salud de tu auto', 'Todo su historial en un lugar', 'Si lo vendes, su historia se va con él', 'Planifica tu viaje'], tomas: [cel('app_garage', 0), cel('app_funciones', 0.13), cel('app_inspeccion', 0.24), cel('app_historial', 0.33), cel('app_documentos', 0.42, { zoom: 1.32 }), cel('app_vender', 0.51), cel('app_viaje_rutas', 0.61), cel('app_viaje_resumen', 0.78, { zoom: 1.25, origen: '50% 100%' })] },
   comunidad: { rotulo: 'Comunidad', lineas: ['Pregunta, comparte y participa', 'Concursos y autos en venta'], tomas: [cel('app_comunidad', 0), cel('web_concursos', 0.5)] },
   tiendas: { rotulo: 'Tiendas de repuestos', lineas: ['Tu propia tienda', 'Sube tu catálogo desde tu Excel', 'Te encuentran por el auto del cliente', 'Cotizaciones, encargos y ventas', 'Mira quién te visita'], tomas: [web('web_tienda_arriba', 0), tar('vistas/excel.png', 0.2, 860), web('web_tienda_promos', 0.36), tar('vistas/cotizacion.png', 0.53, 980), tar('tiendas/encargo_titulo.jpg', 0.64, 900), tar('v4/venta_embrague.png', 0.74, 980), tar('v4/notif_ventas.png', 0.86, 700)] },
   talleres: { rotulo: 'Talleres', lineas: ['Te encuentran en tu comuna', 'Respondes fallas', 'Recibes citas en tu agenda', 'Compras repuestos por patente'], tomas: [web('web_taller_arriba', 0), web('web_taller_servicios', 0.2), tar('talleres/diag_form.png', 0.4, 940), cel('app_funciones', 0.6), cel('web_patente_auto', 0.8)] },
-  automotoras: { rotulo: 'Automotoras', lineas: ['Tu flota en un solo lugar', 'El comprador ve el Garage del auto'], tomas: [web('web_automotoras', 0), web('web_automotoras_funciones', 0.3), cel('app_vender', 0.55, { zoom: 1.5, origen: '50% 100%' }), cel('web_vehiculos', 0.78)] },
+  automotoras: { rotulo: 'Automotoras', lineas: ['Tu flota en un solo lugar', 'El comprador ve el Garage del auto'], tomas: [web('web_automotoras', 0), web('web_automotoras_funciones', 0.3), cel('app_vender', 0.55), cel('web_vehiculos', 0.78)] },
 };
 
 const TARJETAS = { patente: [1, 'Conductores', 'conductores'], tiendas: [2, 'Tiendas de repuestos', 'tiendas'], talleres: [3, 'Talleres', 'talleres'], automotoras: [4, 'Automotoras', 'automotoras'] };
