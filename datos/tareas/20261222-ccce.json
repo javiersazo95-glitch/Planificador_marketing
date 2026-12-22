@@ -6,7 +6,7 @@
   "titulo": "Video Así funciona RepuesTop: ecosistema en 3 min (narra Repuestín)",
   "red": "youtube,facebook",
   "publico": "público general, inversionistas, empresas, tiendas, talleres y automotoras",
-  "estado": "en_produccion",
+  "estado": "lista",
   "archivos": [
     "contenido/2026-12-21-video-ecosistema/guion.md"
   ],
@@ -20,6 +20,10 @@
     {
       "fecha": "2026-12-22",
       "estado": "en_produccion"
+    },
+    {
+      "fecha": "2026-12-22",
+      "estado": "lista"
     }
   ]
 }
