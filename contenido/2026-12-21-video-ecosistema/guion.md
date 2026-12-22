@@ -118,3 +118,10 @@ En Facebook, el mismo texto con `utm_source=facebook`. En reuniones se usa el ar
 | Talleres | Agenda del taller con citas y horas bloqueadas; avance del trabajo por fases | Taller (Mecánica Tres Bujías) |
 | Automotoras | Panel, flota y bandeja de una automotora; un aviso con «Ver su Garage» | Automotora de prueba (no existe aún en dev) |
 | Datos de prueba | La tienda «Repuestos Prueba Avanzado 9dic» y el código «PRUEBA-API-001» se ven en la ficha del repuesto: usar un producto de Mabe Repuestos | Equipo |
+
+## v2 visual (21-dic-2026)
+El usuario encontró la v1 «demasiado hecha por IA». La v2 cambia solo lo visual (misma voz y tiempos): azul noche con luz de taller y grano,
+capítulos como patentes chilenas («CO·ND·01», «TI·EN·02», «TA·LL·03», «AU·TO·04»), ecosistema como mapa de caminos con línea central amarilla,
+equipos en perspectiva con sombra de contacto, gancho con ambientes (calle, mesón, taller), sin emojis ni píldoras. Estilo aprobado con
+cuadros antes de renderizar (`final/estilo_antes_despues.jpg`). Video: `final/video_ecosistema_v2.mp4`. El código de la v1 quedó en
+`estudio/src/video_ecosistema_v1.jsx`. Ojo: si Edge se está actualizando, renderizar con Brave (`--browser-executable` de Brave).
