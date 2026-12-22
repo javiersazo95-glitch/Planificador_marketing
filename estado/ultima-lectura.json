@@ -1,17 +1,17 @@
 {
   "repos": {
     "monorepo": {
-      "produccion": "e9b93b49",
-      "trabajo": "957fa7f1"
+      "produccion": "cffb66b0",
+      "trabajo": "dbe2bd8b"
     },
     "market": {
-      "produccion": "66d8d811",
-      "trabajo": "ab3e766a"
+      "produccion": "2125945b",
+      "trabajo": "0d16ce33"
     },
     "panel": {
-      "produccion": "d841bcfe",
-      "trabajo": "0f544132"
+      "produccion": "f4e6dbe8",
+      "trabajo": "f7ef9830"
     }
   },
-  "actualizado": "2026-12-17T14:40:45.620Z"
+  "actualizado": "2026-12-21T18:00:17.081Z"
 }
