@@ -96,3 +96,25 @@ En Facebook, el mismo texto con `utm_source=facebook`. En reuniones se usa el ar
 - Música con licencia anotada.
 - No se dicen cifras de tiendas, usuarios ni repuestos; no se habla de planes, precios ni de «gratis»; no se dice «envíos a todo Chile» ni «100 % compatible».
 - «Sí» explícito para publicar, red por red.
+
+## Producción v1 (21-dic-2026) — versión de prueba
+- **Voz:** imitación local de Repuestín (Chatterbox con `C:/voz/referencia_repuestin.wav`, sin créditos). La frase final se regeneró
+  (semilla 21) porque la primera se alargó con ruido. El lema del cierre va con el audio del cierre L2 aprobado (motor y El Faraon).
+  Alternativa lista: voz neural chilena «Lorenzo» (`C:/voz/ecosistema/neural/`), más clara pero no es Repuestín.
+- **Duración:** 2:49 (voz con respiros para que se vean las pantallas).
+- **Música:** pista propia sintetizada (`capturas-tmp/video/musica_alegre.wav`), sin licencias. Baja sola bajo la voz.
+- **Código:** `estudio/src/video_ecosistema.jsx` (entrada `eco_index.jsx`), `preparar_ecosistema.py` (voz y tiempos),
+  `preparar_eco_imagenes.py` (recortes, patentes cambiadas por «AB·CD·12»), `mezclar_ecosistema.py`, `cuadros_eco.mjs` (cuadros de revisión).
+- **Capturas:** `capturas/web/` (web de pruebas, sin sesión) y `capturas/app/` (app de pruebas en el celular, comprador con 3 autos).
+  En la edición se quitó la barra del celular, el aviso de almacenamiento y la ventana de planes con precio.
+
+### Tomas que conviene regrabar con sesión (para la v2)
+| Escena | Qué falta | Cuenta |
+|---|---|---|
+| Encargos | Chat real con Repuestín buscando un repuesto («Le escribí a 3 casas») | Comprador |
+| Compra | Pago con Flow y código de retiro en el detalle del pedido | Comprador con un pedido de prueba |
+| Garage / viaje | Modo Conductor con Repuestín hablando (abrirlo inicia un viaje real en la cuenta) | Comprador, con su permiso |
+| Tiendas | Visitas de la tienda y «qué buscan tus clientes»; pedidos recibidos de la tienda de grabación | Tienda (Mabe Repuestos) |
+| Talleres | Agenda del taller con citas y horas bloqueadas; avance del trabajo por fases | Taller (Mecánica Tres Bujías) |
+| Automotoras | Panel, flota y bandeja de una automotora; un aviso con «Ver su Garage» | Automotora de prueba (no existe aún en dev) |
+| Datos de prueba | La tienda «Repuestos Prueba Avanzado 9dic» y el código «PRUEBA-API-001» se ven en la ficha del repuesto: usar un producto de Mabe Repuestos | Equipo |
