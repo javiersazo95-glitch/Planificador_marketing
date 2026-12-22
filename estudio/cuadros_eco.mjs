@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const raiz = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(raiz, 'out/eco_cuadros');
 mkdirSync(OUT, { recursive: true });
-const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+const EDGE = process.env.NAVEGADOR || 'C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe';
 const serveUrl = await bundle({ entryPoint: path.join(raiz, 'src/eco_index.jsx'), publicDir: path.join(raiz, 'public') });
 const comp = await selectComposition({ serveUrl, id: 'Ecosistema', browserExecutable: EDGE, chromiumOptions: { gl: 'angle' } });
 const segs = process.argv.slice(2).map(Number);
